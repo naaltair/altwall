@@ -12,13 +12,13 @@
 
 [![Latest release](https://img.shields.io/github/v/release/naaltair/altwall?style=for-the-badge&color=1ED760&labelColor=0d1117)](https://github.com/naaltair/altwall/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D6?style=for-the-badge&labelColor=0d1117)](#download)
-[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=for-the-badge&logo=rust&labelColor=0d1117)](#features)
-[![License](https://img.shields.io/badge/License-Freeware-1ED760?style=for-the-badge&labelColor=0d1117)](LICENSE)
+[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=for-the-badge&logo=rust&labelColor=0d1117)](#build-from-source)
+[![License](https://img.shields.io/github/license/naaltair/altwall?style=for-the-badge&labelColor=0d1117)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/naaltair/altwall/total?style=for-the-badge&labelColor=0d1117)](https://github.com/naaltair/altwall/releases)
 
 <br/>
 
-[**Download**](#download) · [**Screenshots**](#screenshots) · [**Features**](#features) · [**System Requirements**](#system-requirements)
+[**Download**](#download) · [**Screenshots**](#screenshots) · [**Features**](#features) · [**System Requirements**](#system-requirements) · [**Build from Source**](#build-from-source)
 
 <br/>
 
@@ -230,9 +230,35 @@ Grab the latest ready-to-run Windows release from the [**GitHub Releases**](http
 
 <div align="center">
 
+<h1><a id="build-from-source"></a>Build from Source</h1>
+
+</div>
+
+### Prerequisites
+- Windows 10 (1903+) or Windows 11 (21H2–26H2+) 64-bit
+- [Rust toolchain](https://rustup.rs/) (`x86_64-pc-windows-msvc`) + Visual Studio C++ Build Tools
+- Microsoft Edge WebView2 Runtime
+
+### Build Standalone Installer (`dist\altwall-v1.0-setup.exe`)
+```powershell
+git clone https://github.com/naaltair/altwall.git
+cd altwall
+.\scripts\build-installer.ps1
+```
+
+### Build Release Binaries Only
+```powershell
+cargo build --release --manifest-path tap\Cargo.toml
+cargo build --release --bin altwall --bin uninstall
+```
+
+---
+
+<div align="center">
+
 <h1>License</h1>
 
-Freeware for personal use — see [LICENSE](LICENSE) for full terms. Source code is proprietary and not publicly distributed.
+Released under the [MIT License](LICENSE).
 
 <br/>
 
