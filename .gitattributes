@@ -1,0 +1,2 @@
+# Exclude build helper scripts from GitHub Linguist language statistics
+scripts/*.ps1 linguist-vendored
