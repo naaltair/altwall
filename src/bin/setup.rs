@@ -37,12 +37,13 @@ use windows::Win32::UI::Shell::{
     ShellLink, KF_FLAG_DEFAULT, SHCNE_CREATE, SHCNF_PATHW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    AdjustWindowRectEx, CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW,
-    GetMessageW, GetSystemMetrics, GetWindowTextLengthW, GetWindowTextW, LoadCursorW, LoadIconW,
-    MessageBoxW, PostQuitMessage, RegisterClassExW, SendMessageW, SetWindowTextW, ShowWindow,
-    TranslateMessage, BM_GETCHECK, BM_SETCHECK, BS_AUTOCHECKBOX, BS_OWNERDRAW, CS_HREDRAW,
-    CS_VREDRAW, ES_AUTOHSCROLL, HMENU, IDC_ARROW, MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MSG,
-    SM_CXSCREEN, SM_CYSCREEN, SW_SHOW, WINDOW_EX_STYLE, WINDOW_STYLE, WM_COMMAND, WM_CREATE,
+    AdjustWindowRectEx, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyWindow,
+    DispatchMessageW, DrawIconEx, GetMessageW, GetSystemMetrics, GetWindowTextLengthW,
+    GetWindowTextW, LoadCursorW, LoadIconW, LoadImageW, MessageBoxW, PostQuitMessage,
+    RegisterClassExW, SendMessageW, SetWindowTextW, ShowWindow, TranslateMessage, BM_GETCHECK,
+    BM_SETCHECK, BS_AUTOCHECKBOX, BS_OWNERDRAW, CS_HREDRAW, CS_VREDRAW, DI_NORMAL, ES_AUTOHSCROLL,
+    HICON, HMENU, IDC_ARROW, IMAGE_ICON, LR_DEFAULTCOLOR, MB_ICONERROR, MB_ICONINFORMATION, MB_OK,
+    MSG, SM_CXSCREEN, SM_CYSCREEN, SW_SHOW, WINDOW_EX_STYLE, WINDOW_STYLE, WM_COMMAND, WM_CREATE,
     WM_CTLCOLORBTN, WM_CTLCOLOREDIT, WM_CTLCOLORSTATIC, WM_DESTROY, WM_DRAWITEM, WM_PAINT,
     WM_SETFONT, WNDCLASSEXW, WS_BORDER, WS_CAPTION, WS_CHILD, WS_MINIMIZEBOX, WS_SYSMENU,
     WS_TABSTOP, WS_VISIBLE,
@@ -80,7 +81,7 @@ thread_local! {
     static FONT_BOLD: Cell<isize> = const { Cell::new(0) };
     static FONT_BODY: Cell<isize> = const { Cell::new(0) };
     static FONT_SMALL: Cell<isize> = const { Cell::new(0) };
-    static FONT_LOGO: Cell<isize> = const { Cell::new(0) };
+    static HEADER_ICON: Cell<isize> = const { Cell::new(0) };
     static H_EDIT_INSTALL: Cell<isize> = const { Cell::new(0) };
     static H_EDIT_WALL: Cell<isize> = const { Cell::new(0) };
     static H_CHK_DESKTOP: Cell<isize> = const { Cell::new(0) };
@@ -285,12 +286,20 @@ unsafe extern "system" fn wnd_proc(
             let f_bold = make_font(14, FW_SEMIBOLD.0 as i32);
             let f_body = make_font(14, FW_NORMAL.0 as i32);
             let f_small = make_font(12, FW_NORMAL.0 as i32);
-            let f_logo = make_font(9, FW_BOLD.0 as i32);
+            let hdr_ico = LoadImageW(
+                hinst,
+                PCWSTR(1 as *const u16),
+                IMAGE_ICON,
+                s(40),
+                s(40),
+                LR_DEFAULTCOLOR,
+            )
+            .unwrap_or_default();
             FONT_TITLE.with(|c| c.set(f_title.0 as isize));
             FONT_BOLD.with(|c| c.set(f_bold.0 as isize));
             FONT_BODY.with(|c| c.set(f_body.0 as isize));
             FONT_SMALL.with(|c| c.set(f_small.0 as isize));
-            FONT_LOGO.with(|c| c.set(f_logo.0 as isize));
+            HEADER_ICON.with(|c| c.set(hdr_ico.0 as isize));
 
             let edit_cls = to_wide("EDIT");
             let btn_cls = to_wide("BUTTON");
@@ -526,44 +535,28 @@ unsafe extern "system" fn wnd_proc(
             };
             let _ = FillRect(hdc, &accent_bar, gbr);
 
-            // Brand logo tile (rounded 40x40 green tile + black top-left dot + bottom-left "altwall")
-            let gpen = CreatePen(PS_SOLID, 1, COLORREF(0x0060D71E));
-            let old_p = SelectObject(hdc, HGDIOBJ(gpen.0));
-            let old_b = SelectObject(hdc, HGDIOBJ(gbr.0));
-            let _ = RoundRect(hdc, s(24), s(20), s(64), s(60), s(10), s(10));
-            SelectObject(hdc, old_b);
-            SelectObject(hdc, old_p);
-            let _ = DeleteObject(HGDIOBJ(gpen.0));
-
-            let dot_br = CreateSolidBrush(COLORREF(0x000A0A0A));
-            let dot_rc = RECT {
-                left: s(28),
-                top: s(24),
-                right: s(33),
-                bottom: s(29),
-            };
-            let _ = FillRect(hdc, &dot_rc, dot_br);
-            let _ = DeleteObject(HGDIOBJ(dot_br.0));
+            // Brand logo icon (40x40 multi-res app icon from embedded altwall.ico)
+            let hdr_ico = HEADER_ICON.with(|c| c.get());
+            if hdr_ico != 0 {
+                let _ = DrawIconEx(
+                    hdc,
+                    s(24),
+                    s(20),
+                    HICON(hdr_ico as *mut _),
+                    s(40),
+                    s(40),
+                    0,
+                    None,
+                    DI_NORMAL,
+                );
+            }
 
             let f_t = HFONT(FONT_TITLE.with(|c| c.get()) as *mut _);
             let f_b = HFONT(FONT_BODY.with(|c| c.get()) as *mut _);
             let f_s = HFONT(FONT_SMALL.with(|c| c.get()) as *mut _);
-            let f_l = HFONT(FONT_LOGO.with(|c| c.get()) as *mut _);
-            let old = SelectObject(hdc, HGDIOBJ(f_l.0));
-
-            SetTextColor(hdc, COLORREF(0x000A0A0A));
-            let mut ltxt = to_wide("altwall");
-            ltxt.pop();
-            let mut lrc = RECT {
-                left: s(28),
-                top: s(46),
-                right: s(62),
-                bottom: s(58),
-            };
-            let _ = DrawTextW(hdc, &mut ltxt, &mut lrc, DT_LEFT | DT_SINGLELINE);
 
             // Title & subtitle
-            SelectObject(hdc, HGDIOBJ(f_t.0));
+            let old = SelectObject(hdc, HGDIOBJ(f_t.0));
             SetTextColor(hdc, COLORREF(0x00F5F5F7));
             let mut t1 = to_wide("Install altwall v1.0");
             t1.pop();
@@ -730,11 +723,14 @@ unsafe extern "system" fn wnd_proc(
                 FONT_BOLD.with(|c| c.get()),
                 FONT_BODY.with(|c| c.get()),
                 FONT_SMALL.with(|c| c.get()),
-                FONT_LOGO.with(|c| c.get()),
             ] {
                 if f != 0 {
                     let _ = DeleteObject(HGDIOBJ(f as *mut _));
                 }
+            }
+            let hdr_ico = HEADER_ICON.with(|c| c.get());
+            if hdr_ico != 0 {
+                let _ = DestroyIcon(HICON(hdr_ico as *mut _));
             }
             PostQuitMessage(0);
             LRESULT(0)
