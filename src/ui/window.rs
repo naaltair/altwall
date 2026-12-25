@@ -60,7 +60,7 @@ impl ActiveUi {
         // Pair background_color=(0,0,0,0) + WebView2 transparent=true + DwmExtendFrameIntoClientArea(-1)
         // + DWMSBT_TRANSIENTWINDOW for true crystal-clear see-through Acrylic Glass!
         let window = WindowBuilder::new()
-            .with_title("altwall")
+            .with_title("ALTWALL")
             .with_inner_size(LogicalSize::new(1120.0, 720.0))
             .with_min_inner_size(LogicalSize::new(780.0, 520.0))
             .with_transparent(false)

@@ -106,7 +106,7 @@ fn main() {
         let x = ((sx - win_w) / 2).max(20);
         let y = ((sy - win_h) / 2).max(20);
 
-        let title = to_wide("Uninstall altwall");
+        let title = to_wide("Uninstall ALTWALL");
         let hwnd = CreateWindowExW(
             Default::default(),
             PCWSTR(cls.as_ptr()),
@@ -326,7 +326,7 @@ unsafe extern "system" fn wnd_proc(
             let f_t = HFONT(FONT_TITLE.with(|c| c.get()) as *mut _);
             let old = SelectObject(hdc, HGDIOBJ(f_t.0));
             SetTextColor(hdc, COLORREF(0x00F5F5F7));
-            let mut title = to_wide("Uninstall altwall");
+            let mut title = to_wide("Uninstall ALTWALL");
             title.pop();
             let mut rc_t = RECT {
                 left: s(24),
@@ -341,7 +341,7 @@ unsafe extern "system" fn wnd_proc(
             SelectObject(hdc, HGDIOBJ(f_b.0));
             SetTextColor(hdc, COLORREF(0x00A1A1A6));
             let mut desc = to_wide(
-                "Hapus altwall dari komputer ini, hentikan background service, dan kembalikan wallpaper serta taskbar bawaan Windows.",
+                "Hapus ALTWALL dari komputer ini, hentikan background service, dan kembalikan wallpaper serta taskbar bawaan Windows.",
             );
             desc.pop();
             let mut rc_d = RECT {
@@ -469,11 +469,11 @@ fn perform_uninstall(hwnd: HWND, delete_all_data: bool) {
     // 6. Inform user BEFORE spawning self-delete so uninstall.exe exits immediately afterwards
     unsafe {
         let msg = if delete_all_data {
-            to_wide("altwall beserta semua data & pengaturannya berhasil dihapus.\nFolder koleksi wallpapermu tetap aman.")
+            to_wide("ALTWALL beserta semua data & pengaturannya berhasil dihapus.\nFolder koleksi wallpapermu tetap aman.")
         } else {
-            to_wide("altwall berhasil dihapus (data pengaturan di folder aplikasi tetap disimpan).")
+            to_wide("ALTWALL berhasil dihapus (data pengaturan di folder aplikasi tetap disimpan).")
         };
-        let cap = to_wide("altwall Uninstall");
+        let cap = to_wide("ALTWALL Uninstall");
         let _ = MessageBoxW(
             hwnd,
             PCWSTR(msg.as_ptr()),
@@ -593,10 +593,10 @@ fn remove_shortcuts() {
     // Remove Desktop shortcut from real Known Folder (incl. OneDrive\Desktop) AND legacy %USERPROFILE%\Desktop
     let mut desk_candidates: Vec<PathBuf> = Vec::new();
     if let Some(d) = known(&FOLDERID_Desktop) {
-        desk_candidates.push(d.join("altwall.lnk"));
+        desk_candidates.push(d.join("ALTWALL.lnk"));
     }
     if let Ok(up) = std::env::var("USERPROFILE") {
-        desk_candidates.push(std::path::Path::new(&up).join("Desktop").join("altwall.lnk"));
+        desk_candidates.push(std::path::Path::new(&up).join("Desktop").join("ALTWALL.lnk"));
     }
     for lnk in desk_candidates {
         if lnk.exists() && fs::remove_file(&lnk).is_ok() {
@@ -615,7 +615,7 @@ fn remove_shortcuts() {
     // Remove Start Menu shortcuts folder from Known Folder AND legacy %APPDATA%
     let mut sm_candidates: Vec<PathBuf> = Vec::new();
     if let Some(p) = known(&FOLDERID_Programs) {
-        sm_candidates.push(p.join("altwall"));
+        sm_candidates.push(p.join("ALTWALL"));
     }
     if let Ok(ad) = std::env::var("APPDATA") {
         sm_candidates.push(
@@ -624,7 +624,7 @@ fn remove_shortcuts() {
                 .join("Windows")
                 .join("Start Menu")
                 .join("Programs")
-                .join("altwall"),
+                .join("ALTWALL"),
         );
     }
     for sm in sm_candidates {

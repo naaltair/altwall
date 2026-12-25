@@ -16,7 +16,7 @@ pub fn create_tray() -> Result<TrayHandles, String> {
         .map_err(|e| format!("Tray icon load failed: {e}"))?;
 
     let menu = Menu::new();
-    let item_open = MenuItem::new("Buka altwall", true, None);
+    let item_open = MenuItem::new("Buka ALTWALL", true, None);
     let item_pause = MenuItem::new("Jeda / Lanjut", true, None);
     let item_stop = MenuItem::new("Matikan Wallpaper", true, None);
     let item_quit = MenuItem::new("Keluar", true, None);
@@ -35,7 +35,7 @@ pub fn create_tray() -> Result<TrayHandles, String> {
 
     let tray = TrayIconBuilder::new()
         .with_menu(Box::new(menu))
-        .with_tooltip("altwall")
+        .with_tooltip("ALTWALL")
         .with_icon(icon)
         .build()
         .map_err(|e| format!("Tray build failed: {e}"))?;

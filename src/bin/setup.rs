@@ -19,8 +19,9 @@ use windows::Win32::Graphics::Gdi::{
     BeginPaint, CreateFontW, CreatePen, CreateSolidBrush, DeleteObject, DrawTextW, EndPaint,
     FillRect, FrameRect, GetDC, GetDeviceCaps, ReleaseDC, RoundRect, SelectObject, SetBkColor,
     SetBkMode, SetTextColor, CLEARTYPE_QUALITY, DEFAULT_CHARSET, DEFAULT_PITCH, DT_CENTER, DT_LEFT,
-    DT_SINGLELINE, DT_VCENTER, DT_WORDBREAK, FF_SWISS, FW_BOLD, FW_NORMAL, FW_SEMIBOLD, HBRUSH,
-    HDC, HFONT, HGDIOBJ, LOGPIXELSX, OUT_DEFAULT_PRECIS, PAINTSTRUCT, PS_SOLID, TRANSPARENT,
+    DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DT_WORDBREAK, FF_SWISS, FW_BOLD, FW_NORMAL,
+    FW_SEMIBOLD, HBRUSH, HDC, HFONT, HGDIOBJ, LOGPIXELSX, OUT_DEFAULT_PRECIS, PAINTSTRUCT,
+    PS_SOLID, TRANSPARENT,
 };
 use windows::Win32::System::Com::{
     CoCreateInstance, CoInitializeEx, CoTaskMemFree, IPersistFile, CLSCTX_INPROC_SERVER,
@@ -161,7 +162,7 @@ fn main() {
         let x = ((sx - win_w) / 2).max(20);
         let y = ((sy - win_h) / 2).max(20);
 
-        let title = to_wide("Install altwall v1.0");
+        let title = to_wide("Install ALTWALL v1.0");
         let hwnd = CreateWindowExW(
             Default::default(),
             PCWSTR(cls.as_ptr()),
@@ -428,7 +429,7 @@ unsafe extern "system" fn wnd_proc(
             let _ = SendMessageW(chk_sm, BM_SETCHECK, WPARAM(BST_CHECKED), LPARAM(0));
             H_CHK_STARTMENU.with(|c| c.set(chk_sm.0 as isize));
 
-            let c3_txt = to_wide("Jalankan altwall setelah selesai");
+            let c3_txt = to_wide("Jalankan ALTWALL setelah selesai");
             let chk_run = CreateWindowExW(
                 Default::default(),
                 PCWSTR(btn_cls.as_ptr()),
@@ -558,7 +559,7 @@ unsafe extern "system" fn wnd_proc(
             // Title & subtitle
             let old = SelectObject(hdc, HGDIOBJ(f_t.0));
             SetTextColor(hdc, COLORREF(0x00F5F5F7));
-            let mut t1 = to_wide("Install altwall v1.0");
+            let mut t1 = to_wide("Install ALTWALL v1.0");
             t1.pop();
             let mut r1 = RECT {
                 left: s(76),
@@ -566,7 +567,7 @@ unsafe extern "system" fn wnd_proc(
                 right: s(492),
                 bottom: s(44),
             };
-            let _ = DrawTextW(hdc, &mut t1, &mut r1, DT_LEFT);
+            let _ = DrawTextW(hdc, &mut t1, &mut r1, DT_LEFT | DT_NOPREFIX);
 
             SelectObject(hdc, HGDIOBJ(f_s.0));
             SetTextColor(hdc, COLORREF(0x008E8E93));
@@ -578,7 +579,7 @@ unsafe extern "system" fn wnd_proc(
                 right: s(492),
                 bottom: s(64),
             };
-            let _ = DrawTextW(hdc, &mut t2, &mut r2, DT_LEFT);
+            let _ = DrawTextW(hdc, &mut t2, &mut r2, DT_LEFT | DT_NOPREFIX);
 
             // Divider line
             let lbr = HBRUSH(BORDER_BRUSH.with(|c| c.get()) as *mut _);
@@ -686,10 +687,10 @@ unsafe extern "system" fn wnd_proc(
                     match perform_install(&install_dir, &wall_dir, mk_desk, mk_sm) {
                         Ok(exe_path) => {
                             let msg = to_wide(&format!(
-                                "altwall v1.0 berhasil dipasang di:\n{}",
+                                "ALTWALL v1.0 berhasil dipasang di:\n{}",
                                 install_dir
                             ));
-                            let cap = to_wide("Install altwall");
+                            let cap = to_wide("Install ALTWALL");
                             let _ = MessageBoxW(
                                 hwnd,
                                 PCWSTR(msg.as_ptr()),
@@ -702,8 +703,8 @@ unsafe extern "system" fn wnd_proc(
                             let _ = DestroyWindow(hwnd);
                         }
                         Err(err) => {
-                            let msg = to_wide(&format!("Gagal memasang altwall:\n{err}"));
-                            let cap = to_wide("Install altwall");
+                            let msg = to_wide(&format!("Gagal memasang ALTWALL:\n{err}"));
+                            let cap = to_wide("Install ALTWALL");
                             let _ = MessageBoxW(
                                 hwnd,
                                 PCWSTR(msg.as_ptr()),
@@ -852,22 +853,25 @@ fn perform_install(
     if make_desktop {
         if let Some(desk_dir) = resolve_desktop_dir() {
             let _ = fs::create_dir_all(&desk_dir);
-            let lnk = desk_dir.join("altwall.lnk");
-            if create_shortcut(&exe_path, &root, &lnk, "altwall Live Wallpaper Engine").is_ok() {
+            let lnk = desk_dir.join("ALTWALL.lnk");
+            let _ = fs::remove_file(&lnk);
+            if create_shortcut(&exe_path, &root, &lnk, "ALTWALL Live Wallpaper Engine").is_ok() {
                 notify_shell_created(&lnk);
             }
         }
     }
     if make_start_menu {
         if let Some(progs_dir) = resolve_start_menu_programs_dir() {
-            let sm_dir = progs_dir.join("altwall");
+            let sm_dir = progs_dir.join("ALTWALL");
             let _ = fs::create_dir_all(&sm_dir);
-            let lnk_app = sm_dir.join("altwall.lnk");
-            if create_shortcut(&exe_path, &root, &lnk_app, "altwall Live Wallpaper Engine").is_ok() {
+            let lnk_app = sm_dir.join("ALTWALL.lnk");
+            let _ = fs::remove_file(&lnk_app);
+            if create_shortcut(&exe_path, &root, &lnk_app, "ALTWALL Live Wallpaper Engine").is_ok() {
                 notify_shell_created(&lnk_app);
             }
-            let lnk_un = sm_dir.join("Uninstall altwall.lnk");
-            if create_shortcut(&un_path, &root, &lnk_un, "Uninstall altwall").is_ok() {
+            let lnk_un = sm_dir.join("Uninstall ALTWALL.lnk");
+            let _ = fs::remove_file(&lnk_un);
+            if create_shortcut(&un_path, &root, &lnk_un, "Uninstall ALTWALL").is_ok() {
                 notify_shell_created(&lnk_un);
             }
         }
@@ -978,7 +982,7 @@ fn register_uninstall_entry(root: &Path, exe: &Path, un: &Path, est_kb: u32) {
         {
             let un_cmd = format!("\"{}\"", un.to_string_lossy());
             let pairs = [
-                ("DisplayName", "altwall"),
+                ("DisplayName", "ALTWALL"),
                 ("DisplayVersion", "1.0"),
                 ("Publisher", "naaltair"),
                 ("DisplayIcon", &exe.to_string_lossy()),

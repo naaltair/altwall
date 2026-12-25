@@ -2,9 +2,9 @@
 
 <br/>
 
-<img src="docs/logo.png" alt="altwall app icon" width="144" />
+<img src="docs/logo.png" alt="ALTWALL app icon" width="144" />
 
-# altwall
+# ALTWALL
 
 ### Native Windows Live Wallpaper & Liquid Glass Taskbar Engine
 
@@ -25,15 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Windows Only** — `altwall` is built exclusively for **Windows 10 (64-bit)** and **Windows 11 (21H2–26H2+, 64-bit)** using native Win32, DirectX/Media Foundation, DWM, and Windows 11 XAML Diagnostics APIs. No Electron, no background browser process, and no external taskbar tools required.
+> **Windows Only** — `ALTWALL` is built exclusively for **Windows 10 (64-bit)** and **Windows 11 (21H2–26H2+, 64-bit)** using native Win32, DirectX/Media Foundation, DWM, and Windows 11 XAML Diagnostics APIs. No Electron, no background browser process, and no external taskbar tools required.
 
 ---
 
 <div align="center">
 
-<img src="docs/screenshots/live-dock-glass.png" alt="altwall Live 4K Wallpaper with OriginOS 7 Realistic Liquid Glass Floating Dock" width="100%" />
+<img src="docs/screenshots/live-dock-glass.png" alt="ALTWALL Live 4K Wallpaper with OriginOS 7 Realistic Liquid Glass Floating Dock" width="100%" />
 
-<sub><i>Live 4K desktop playback paired with altwall's Floating Dock in OriginOS 7 <b>Realistic</b> Liquid Glass — including Widgets, Utility Dock (Task Manager &amp; Taskbar Settings), centered Apps Dock with 120 fps macOS hover magnification, and System Tray.</i></sub>
+<sub><i>Live 4K desktop playback paired with ALTWALL's Floating Dock in OriginOS 7 <b>Realistic</b> Liquid Glass — including Widgets, Utility Dock (Task Manager &amp; Taskbar Settings), centered Apps Dock with 120 fps macOS hover magnification, and System Tray.</i></sub>
 
 </div>
 
@@ -92,7 +92,7 @@
 
 ### 1. Wallpaper Library & Active Preview
 <p align="center">
-  <img src="docs/screenshots/wallpaper-library.png" alt="altwall Wallpaper Library" width="92%" />
+  <img src="docs/screenshots/wallpaper-library.png" alt="ALTWALL Wallpaper Library" width="92%" />
 </p>
 The main <b>Wallpaper</b> workspace features a large YouTube-style <b>Active</b> preview card (with hover-to-play video preview, quick <b>Settings</b>, <b>Pause</b>, and <b>Stop</b> buttons) above a searchable, filterable <b>Collection</b> grid supporting All, Video, GIF, and Image media.
 
@@ -100,7 +100,7 @@ The main <b>Wallpaper</b> workspace features a large YouTube-style <b>Active</b>
 
 ### 2. Wallpaper Settings, Cropper & Auto-Pause
 <p align="center">
-  <img src="docs/screenshots/wallpaper-setting.png" alt="altwall Wallpaper Settings and Cropper" width="92%" />
+  <img src="docs/screenshots/wallpaper-setting.png" alt="ALTWALL Wallpaper Settings and Cropper" width="92%" />
 </p>
 Fine-tune any wallpaper with live video playback scrubbing, preset aspect <b>Ratio</b> or free 8-handle <b>Manual</b> cropping, smart downward-only resolution scaling (keeping native 4K/8K intact by default), playback speed, volume, and instant <b>Auto-pause on Fullscreen</b> / <b>Auto-pause on battery</b> switches.
 
@@ -108,7 +108,7 @@ Fine-tune any wallpaper with live video playback scrubbing, preset aspect <b>Rat
 
 ### 3. Taskbar & Floating Dock Customizer
 <p align="center">
-  <img src="docs/screenshots/taskbar-dock.png" alt="altwall Taskbar and Floating Dock Customizer" width="92%" />
+  <img src="docs/screenshots/taskbar-dock.png" alt="ALTWALL Taskbar and Floating Dock Customizer" width="92%" />
 </p>
 Configure your live Windows taskbar with real-time desktop-synced preview (automatically detects taskbar edge, alignment, and Widgets state). Switch between <b>Normal</b>, <b>Clear</b>, <b>Blur</b>, <b>Acrylic</b>, <b>Glass</b> (with OriginOS 7 <b>Realistic</b>, <b>Natural</b>, and <b>Soft</b> textures), and <b>Opaque</b>, toggle <b>Dock Style</b>, smooth slide-down <b>Auto-hide Dock</b>, <b>Hide edge border</b>, and optional <b>On Maximized</b> styles.
 
@@ -116,9 +116,9 @@ Configure your live Windows taskbar with real-time desktop-synced preview (autom
 
 ### 4. Settings & OriginOS 7 Glass Theme
 <p align="center">
-  <img src="docs/screenshots/settings-page.png" alt="altwall Settings with OriginOS 7 Realistic Glass Theme" width="92%" />
+  <img src="docs/screenshots/settings-page.png" alt="ALTWALL Settings with OriginOS 7 Realistic Glass Theme" width="92%" />
 </p>
-Personalize `altwall` itself across <b>14 languages</b>, <b>System / Light / Dark / Glass</b> themes (shown here in native Windows 11 translucent <b>Glass · Realistic</b> mode), <b>75%–150% UI Scale</b>, <b>Fast Boot at login</b>, <b>Instant Frame</b>, wallpaper folder &amp; cache management, and quick links.
+Personalize `ALTWALL` itself across <b>14 languages</b>, <b>System / Light / Dark / Glass</b> themes (shown here in native Windows 11 translucent <b>Glass · Realistic</b> mode), <b>75%–150% UI Scale</b>, <b>Fast Boot at login</b>, <b>Instant Frame</b>, wallpaper folder &amp; cache management, and quick links.
 
 ---
 
@@ -236,6 +236,6 @@ Freeware for personal use — see [LICENSE](LICENSE) for full terms. Source code
 
 <br/>
 
-<sub>© 2026 <b>altwall v1.0</b> · Crafted by <a href="https://github.com/naaltair"><b>naaltair</b></a></sub>
+<sub>© 2026 <b>ALTWALL v1.0</b> · Crafted by <a href="https://github.com/naaltair"><b>naaltair</b></a></sub>
 
 </div>
