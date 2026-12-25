@@ -1,0 +1,4 @@
+LIBRARY altwall_tap
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

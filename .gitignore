@@ -1,0 +1,19 @@
+# Rust build artifacts & packaged installers
+/target/
+/tap/target/
+/dist/
+/wallpapers/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Runtime user data / local install artifacts (never commit)
+/config/
+/cache/
+/backups/
+*.WebView2/
+*.log

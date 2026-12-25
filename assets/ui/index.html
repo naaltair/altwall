@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>altwall</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sf-font@1.0.0/stylesheet.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root,
+html[data-theme="dark"] {
+  --font: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Javanese Text', sans-serif;
+  --bg: #111111;
+  --side: #0c0c0c;
+  --card: #181818;
+  --card-hover: #1e1e20;
+  --ctrl: #202022;
+  --ctrl-hover: #28282b;
+  --pop: #222224;
+  --modal: #1c1c1e;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+  --seg-bg: rgba(255, 255, 255, 0.05);
+  --seg-act: rgba(255, 255, 255, 0.13);
+  --seg-act-ink: #f5f5f7;
+  --seg-shadow: none;
+  --nav-act: #1ed760;
+  --nav-act-ink: #0a0a0a;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-hi: rgba(255, 255, 255, 0.14);
+  --active-ring: #1ed760;
+  --text: #f5f5f7;
+  --text-2: #d1d1d6;
+  --muted: #8e8e93;
+  --dim: #636366;
+  --btn-ink: #0a0a0a;
+  --sw-off: rgba(255, 255, 255, 0.16);
+  --sl-track: rgba(255, 255, 255, 0.15);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  --green: #1ed760;
+  --green-hover: #26e068;
+  --glass-op: 0.52;
+}
+
+html[data-theme="light"] {
+  --bg: #f5f5f7;
+  --side: #ececef;
+  --card: #ffffff;
+  --card-hover: #f7f7fa;
+  --ctrl: #ffffff;
+  --ctrl-hover: #f0f0f4;
+  --pop: #ffffff;
+  --modal: #ffffff;
+  --surface: rgba(0, 0, 0, 0.055);
+  --surface-hover: rgba(0, 0, 0, 0.10);
+  --seg-bg: rgba(0, 0, 0, 0.06);
+  --seg-act: #ffffff;
+  --seg-act-ink: #1d1d1f;
+  --seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.11);
+  --nav-act: #1ed760;
+  --nav-act-ink: #0a0a0a;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-hi: rgba(0, 0, 0, 0.16);
+  --active-ring: #16a34a;
+  --text: #1d1d1f;
+  --text-2: #3a3a3c;
+  --muted: #6e6e73;
+  --dim: #86868b;
+  --btn-ink: #0a0a0a;
+  --sw-off: rgba(0, 0, 0, 0.17);
+  --sl-track: rgba(0, 0, 0, 0.15);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  --green: #1ed760;
+  --green-hover: #19c355;
+}
+
+/* OriginOS 7 Visual Texture Engine: Glass Theme (Realistic / Natural / Soft) */
+html[data-theme="glass"] {
+  --bg: transparent;
+  --side: rgba(24, 26, 34, calc(var(--glass-op) * 0.56));
+  --card: rgba(28, 30, 38, calc(var(--glass-op) * 0.54));
+  --card-hover: rgba(42, 44, 54, calc(var(--glass-op) * 0.68));
+  --ctrl: rgba(34, 36, 46, calc(var(--glass-op) * 0.64));
+  --ctrl-hover: rgba(48, 50, 62, calc(var(--glass-op) * 0.78));
+  --pop: rgba(28, 30, 38, 0.78);
+  --modal: rgba(26, 28, 36, 0.82);
+  --surface: rgba(255, 255, 255, 0.12);
+  --surface-hover: rgba(255, 255, 255, 0.20);
+  --seg-bg: rgba(255, 255, 255, 0.10);
+  --seg-act: rgba(255, 255, 255, 0.24);
+  --seg-act-ink: #ffffff;
+  --seg-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.30);
+  --nav-act: #1ed760;
+  --nav-act-ink: #0a0a0a;
+  --line: rgba(255, 255, 255, 0.18);
+  --line-hi: rgba(255, 255, 255, 0.32);
+  --active-ring: #1ed760;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.88);
+  --muted: rgba(255, 255, 255, 0.72);
+  --dim: rgba(255, 255, 255, 0.56);
+  --btn-ink: #0a0a0a;
+  --sw-off: rgba(255, 255, 255, 0.24);
+  --sl-track: rgba(255, 255, 255, 0.28);
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
+  --green: #1ed760;
+  --green-hover: #2ce06b;
+}
+
+/* 1. OriginOS 7 Realistic: Ultra-bening crystal-clear optical Liquid Glass + curved specular refraction rim */
+html[data-theme="glass"][data-glass-tex="realistic"] {
+  --side: rgba(20, 24, 34, 0.14);
+  --card: rgba(22, 26, 38, 0.12);
+  --card-hover: rgba(38, 44, 60, 0.22);
+  --ctrl: rgba(26, 32, 46, 0.18);
+  --ctrl-hover: rgba(42, 50, 68, 0.30);
+  --line: rgba(255, 255, 255, 0.34);
+  --line-hi: rgba(255, 255, 255, 0.56);
+}
+
+/* 2. OriginOS 7 Natural: Balanced satin frosted glass */
+html[data-theme="glass"][data-glass-tex="natural"] {
+  --side: rgba(24, 26, 34, 0.34);
+  --card: rgba(28, 30, 38, 0.32);
+  --card-hover: rgba(42, 44, 54, 0.44);
+  --ctrl: rgba(34, 36, 46, 0.40);
+  --ctrl-hover: rgba(48, 50, 62, 0.52);
+  --line: rgba(255, 255, 255, 0.20);
+  --line-hi: rgba(255, 255, 255, 0.34);
+}
+
+/* 3. OriginOS 7 Soft: Silky cloud-diffused matte frost (low glare, calm uniformity) */
+html[data-theme="glass"][data-glass-tex="soft"] {
+  --side: rgba(28, 30, 36, 0.56);
+  --card: rgba(32, 34, 40, 0.54);
+  --card-hover: rgba(44, 46, 54, 0.64);
+  --ctrl: rgba(38, 40, 48, 0.58);
+  --ctrl-hover: rgba(50, 52, 62, 0.68);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-hi: rgba(255, 255, 255, 0.18);
+  --seg-shadow: none;
+}
+
+/* Live Ambient Desktop Backdrop (visible ONLY in Glass mode on Win10 fallback!) */
+.glass-wall {
+  position: fixed; inset: 0; z-index: 0;
+  display: none; overflow: hidden; pointer-events: none;
+}
+html[data-theme="glass"] .glass-wall { display: block; }
+.glass-wall img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06);
+  filter: saturate(1.15) brightness(0.86);
+}
+html[data-theme="glass"] .app {
+  background: rgba(16, 18, 26, 0.16);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+html[data-theme="glass"][data-glass-tex="realistic"] .app {
+  background: rgba(12, 16, 24, 0.03);
+  backdrop-filter: blur(8px) saturate(215%) brightness(1.06);
+  -webkit-backdrop-filter: blur(8px) saturate(215%) brightness(1.06);
+}
+html[data-theme="glass"][data-glass-tex="soft"] .app {
+  background: rgba(22, 24, 30, 0.38);
+  backdrop-filter: blur(44px) saturate(135%);
+  -webkit-backdrop-filter: blur(44px) saturate(135%);
+}
+html.native-glass[data-theme="glass"] .glass-wall { display: none !important; }
+html.native-glass[data-theme="glass"] .app {
+  background: rgba(16, 18, 26, 0.14);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.native-glass[data-theme="glass"][data-glass-tex="realistic"] .app {
+  background: rgba(12, 16, 24, 0.02);
+}
+html.native-glass[data-theme="glass"][data-glass-tex="soft"] .app {
+  background: rgba(22, 24, 30, 0.36);
+}
+html[data-theme="glass"] .shell { background: transparent; }
+html[data-theme="glass"] .sidebar,
+html[data-theme="glass"] .card,
+html[data-theme="glass"] .credit-card,
+html[data-theme="glass"] .repo-card {
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 28px rgba(0, 0, 0, 0.20);
+}
+html[data-theme="glass"][data-glass-tex="realistic"] .sidebar,
+html[data-theme="glass"][data-glass-tex="realistic"] .card,
+html[data-theme="glass"][data-glass-tex="realistic"] .credit-card,
+html[data-theme="glass"][data-glass-tex="realistic"] .repo-card {
+  background-image: linear-gradient(164deg, rgba(255, 255, 255, 0.12) 0%, rgba(210, 238, 255, 0.015) 36%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(8px) saturate(215%) brightness(1.07);
+  -webkit-backdrop-filter: blur(8px) saturate(215%) brightness(1.07);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+    inset 1px 0 0 rgba(190, 238, 255, 0.28),
+    inset -1px 0 0 rgba(255, 224, 248, 0.20),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 30px rgba(0, 0, 0, 0.20);
+}
+html[data-theme="glass"][data-glass-tex="soft"] .sidebar,
+html[data-theme="glass"][data-glass-tex="soft"] .card,
+html[data-theme="glass"][data-glass-tex="soft"] .credit-card,
+html[data-theme="glass"][data-glass-tex="soft"] .repo-card {
+  background-image: none;
+  backdrop-filter: blur(48px) saturate(135%);
+  -webkit-backdrop-filter: blur(48px) saturate(135%);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.10), 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+html[data-theme="glass"] .pop-menu,
+html[data-theme="glass"] .lang-menu,
+html[data-theme="glass"] .modal-box,
+html[data-theme="glass"] .collapse-pill {
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.24), var(--shadow);
+}
+html[data-theme="glass"] .sel option { background: #1c1c20; color: #fff; }
+html[data-theme="light"] .sel option { background: #ffffff; color: #1d1d1f; }
+html[data-theme="dark"] .sel option { background: #202022; color: #f5f5f7; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+button, input, select { font-family: var(--font); }
+
+.app { display: flex; width: 100%; height: 100%; position: relative; z-index: 1; }
+
+/* ─── Sidebar: Compact Floating Card (Ends at Last Item, Zero Shift) ─── */
+.sidebar {
+  width: 212px; flex-shrink: 0;
+  align-self: flex-start;
+  height: auto;
+  margin-top: 16px;
+  margin-inline-start: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  transition: width 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: visible;
+  position: relative;
+  z-index: 20;
+}
+.sidebar.collapsed { width: 74px; }
+.side-inner {
+  width: 100%;
+  display: flex; flex-direction: column;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+/* Circular Expand/Collapse Pill right beside logo on the card edge (clean 9px gap!) */
+.collapse-pill {
+  position: absolute; top: 18px; inset-inline-end: -11px; z-index: 30;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--line-hi);
+  background: var(--modal); color: var(--muted);
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.collapse-pill:hover { background: var(--ctrl-hover); color: var(--text); border-color: var(--active-ring); }
+.collapse-pill svg { transition: transform 0.2s ease; transform: rotate(180deg); }
+.sidebar.collapsed .collapse-pill svg { transform: rotate(0deg); }
+html[dir="rtl"] .collapse-pill svg { transform: rotate(0deg); }
+html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg); }
+
+/* Fixed 58px top row — Logo centered at 36px inner axis (19 + 17 = 36) so it NEVER moves! */
+.side-top {
+  height: 58px; flex-shrink: 0;
+  display: flex; align-items: center;
+  padding-inline-start: 19px;
+}
+.brand {
+  display: flex; align-items: center; gap: 11px;
+  cursor: pointer; white-space: nowrap;
+}
+.brand-logo { width: 34px; height: 34px; flex-shrink: 0; display: block; }
+.brand-txt {
+  font-size: 16px; font-weight: 700; letter-spacing: -0.025em; color: var(--text);
+  transition: opacity 0.15s;
+}
+.sidebar.collapsed .brand-txt { opacity: 0; pointer-events: none; }
+
+/* Nav items pinned at exact same 36px inner axis (16 + 20 = 36) — ZERO shift on collapse! */
+.nav {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 16px 16px 16px;
+}
+.nav-item {
+  height: 38px; width: 100%;
+  display: flex; align-items: center;
+  border-radius: 9px; border: none; background: transparent;
+  color: var(--muted); font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em;
+  cursor: pointer; text-align: start; white-space: nowrap;
+  overflow: hidden;
+  transition: color 0.12s, background 0.12s;
+}
+.nav-ico {
+  width: 40px; height: 38px; flex-shrink: 0;
+  display: grid; place-items: center;
+}
+.nav-ico svg { width: 17px; height: 17px; }
+.nav-lbl { transition: opacity 0.12s; }
+.sidebar.collapsed .nav-lbl { opacity: 0; pointer-events: none; }
+.nav-item:hover { color: var(--text); background: var(--surface); }
+.nav-item.active { color: var(--nav-act-ink); background: var(--nav-act); font-weight: 600; }
+.nav-item.active:hover { color: var(--nav-act-ink); background: var(--green-hover); }
+
+/* Draggable edge resizer */
+.resizer {
+  width: 5px; cursor: col-resize;
+  position: absolute; top: 12px; bottom: 12px; inset-inline-end: -2px;
+  border-radius: 99px;
+  background: transparent; transition: background 0.12s;
+}
+.resizer:hover { background: var(--line-hi); }
+
+/* ─── Main Shell with Clean Floating Header Aligned with Sidebar Card ─── */
+.shell {
+  flex: 1; min-width: 0; height: 100%;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+}
+.topbar {
+  width: 100%;
+  height: 58px; flex-shrink: 0;
+  margin-top: 16px;
+  display: flex; align-items: center;
+  padding-inline: 22px 24px;
+}
+.top-title {
+  font-size: 17px; font-weight: 600; letter-spacing: -0.025em; color: var(--text);
+}
+
+.main {
+  flex: 1; min-height: 0; overflow-y: auto;
+}
+.main::-webkit-scrollbar { width: 6px; }
+.main::-webkit-scrollbar-thumb { background: var(--sl-track); border-radius: 99px; }
+
+.page { display: none; width: 100%; padding-block: 6px 36px; padding-inline: 22px 24px; }
+.page.active { display: block; }
+
+/* ─── Clean Surfaces (Zero AI Slop) ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 14px; font-weight: 600; letter-spacing: -0.015em; color: var(--text);
+  margin-bottom: 14px;
+}
+
+/* ─── Card 1: ACTIVE (YouTube-Style Large Preview + Hover Video + Info & 3-Row Actions Right) ─── */
+.active-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(230px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.active-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #0a0a0a;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.16s ease;
+}
+.active-card.is-on .active-thumb {
+  border: 3px solid var(--green);
+}
+.active-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hover-vid {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.hover-vid.playing { opacity: 1; }
+.active-side {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 24px; min-width: 0; padding: 2px 0;
+}
+.active-info {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+}
+.active-name {
+  font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--text);
+  line-height: 1.25; word-break: break-word;
+}
+.active-meta { font-size: 13px; color: var(--muted); letter-spacing: -0.005em; line-height: 1.45; }
+.active-actions {
+  display: flex; flex-direction: column; gap: 10px;
+  width: 100%; max-width: 280px;
+}
+.act-btn {
+  width: 100%; height: 40px; border-radius: 9px; font-size: 13.5px;
+}
+@media (max-width: 760px) {
+  .active-stage { grid-template-columns: 1fr; }
+  .active-actions { max-width: none; }
+}
+
+/* Cohesive Brand Green Primary Button */
+.btn-primary {
+  height: 33px; padding: 0 15px; border-radius: 8px; border: none;
+  background: var(--green); color: var(--btn-ink);
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background 0.12s;
+}
+.btn-primary:hover { background: var(--green-hover); }
+
+.btn-sec {
+  height: 33px; padding: 0 13px; border-radius: 8px; border: none;
+  background: var(--surface); color: var(--text);
+  font-size: 13px; font-weight: 500; letter-spacing: -0.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background 0.12s;
+}
+.btn-sec:hover { background: var(--surface-hover); }
+
+.btn-danger {
+  height: 33px; padding: 0 13px; border-radius: 8px; border: none;
+  background: rgba(255, 69, 58, 0.12); color: #ff6961;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background 0.12s;
+}
+.btn-danger:hover { background: rgba(255, 69, 58, 0.2); }
+
+/* ─── Card 2: COLLECTION ─── */
+.col-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 18px; flex-wrap: wrap;
+}
+.seg-bar {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--seg-bg); padding: 3px; border-radius: 8px;
+}
+.seg-item {
+  height: 27px; padding: 0 11px; border-radius: 6px; border: none;
+  background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+}
+.seg-item:hover { color: var(--text); }
+.seg-item.active { background: var(--seg-act); color: var(--seg-act-ink); font-weight: 600; box-shadow: var(--seg-shadow); }
+.seg-item:disabled, .seg-full button:disabled {
+  opacity: 0.32; cursor: not-allowed;
+  background: transparent !important; color: var(--muted) !important; box-shadow: none !important;
+}
+.row.is-disabled, .field.is-disabled { opacity: 0.42; pointer-events: none; }
+.row, .field { transition: opacity 0.14s ease; }
+
+.search {
+  display: flex; align-items: center; gap: 7px;
+  height: 33px; width: 185px; padding: 0 10px; border-radius: 8px;
+  background: var(--seg-bg);
+}
+.search svg { color: var(--dim); flex-shrink: 0; }
+.search input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 12.5px; min-width: 0; }
+.search input::placeholder { color: var(--dim); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.col-empty {
+  grid-column: 1 / -1;
+  padding: 40px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.col-empty-sub { font-size: 12px; color: var(--dim); word-break: break-all; }
+.col-empty-act { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.active-thumb.off { background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 12.5px; cursor: default; }
+.active-thumb.off img, .active-thumb.off video { display: none; }
+.active-empty { display: none; flex-direction: column; align-items: center; gap: 7px; color: var(--muted); font-size: 12.5px; }
+.active-thumb.off .active-empty { display: flex; }
+.btn-primary:disabled, .btn-sec:disabled, .btn-danger:disabled { opacity: 0.4; pointer-events: none; }
+.tile { cursor: pointer; display: flex; flex-direction: column; gap: 7px; position: relative; }
+.thumb {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 9px; overflow: hidden; background: #0e0e0e;
+  border: 1px solid var(--line);
+  transition: border-color 0.14s ease;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile.is-active .thumb { border: 3px solid var(--green); }
+.tile.is-active .tile-title { color: var(--text); font-weight: 600; }
+.thumb-hover {
+  position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 48%);
+  opacity: 0; transition: opacity 0.14s;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 8px; gap: 6px;
+}
+.tile:hover .thumb-hover { opacity: 1; }
+.fab-sm {
+  height: 27px; padding: 0 10px; border-radius: 7px; border: none;
+  background: rgba(24, 24, 26, 0.84); backdrop-filter: blur(10px);
+  color: #f5f5f7; font-size: 12px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.fab-play {
+  width: 28px; height: 28px; border-radius: 7px; border: none;
+  background: var(--green); color: #0a0a0a;
+  display: grid; place-items: center; cursor: pointer;
+}
+.fab-play:hover { background: var(--green-hover); }
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 1px; position: relative; }
+.tile-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tile-title {
+  font-size: 13px; font-weight: 500; color: var(--text); letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile-sub { font-size: 11.5px; color: var(--muted); }
+
+.more-wrap { position: relative; flex-shrink: 0; }
+.more-btn {
+  width: 26px; height: 26px; border-radius: 6px; border: none;
+  background: transparent; color: var(--muted);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.more-btn:hover, .more-btn.open { background: var(--surface); color: var(--text); }
+
+.pop-menu {
+  position: absolute; top: calc(100% + 4px); inset-inline-end: 0;
+  min-width: 136px; padding: 4px;
+  border-radius: 10px;
+  background: var(--pop);
+  border: 1px solid var(--line-hi);
+  box-shadow: var(--shadow);
+  z-index: 40;
+  display: none; flex-direction: column; gap: 2px;
+}
+.pop-menu.open { display: flex; }
+.pop-item {
+  height: 31px; padding: 0 10px; border-radius: 6px; border: none;
+  background: transparent; color: var(--text);
+  font-size: 12.5px; font-weight: 500; text-align: start;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+}
+.pop-item:hover { background: var(--surface); }
+.pop-item.danger { color: #ff453a; }
+.pop-item.danger:hover { background: rgba(255, 69, 58, 0.14); }
+.pop-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.85; }
+
+/* Minimal Native Modal (Detail & Confirm Delete) */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, 0.52);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 420px;
+  background: var(--modal); border: 1px solid var(--line-hi);
+  border-radius: 14px; padding: 20px;
+  box-shadow: var(--shadow);
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px;
+}
+.modal-title { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.modal-thumb {
+  width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden;
+  border: 1px solid var(--line); margin-bottom: 14px; background: #0a0a0a;
+}
+.modal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.det-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.det-row:last-of-type { border-bottom: none; }
+.det-k { color: var(--muted); flex-shrink: 0; }
+.det-v { color: var(--text); text-align: end; word-break: break-all; font-weight: 500; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* ─── Sub-view: Editor / Crop (Dynamic Resolution Downscale!) ─── */
+.crop-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+.crop-grid-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 22px; align-items: start; }
+@media (max-width: 860px) { .crop-grid-layout { grid-template-columns: 1fr; } }
+
+.viewport {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.stage {
+  position: relative; width: 100%;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--line);
+  line-height: 0; background: transparent;
+}
+.stage.portrait { width: auto; max-width: 100%; }
+.stage img, .stage video { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+.stage.portrait img, .stage.portrait video { width: auto; max-width: 100%; max-height: 440px; }
+
+.crop-mode-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.crop-dim { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.crop-box {
+  position: absolute; left: 13%; top: 0; width: 74%; height: 100%;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
+  cursor: move;
+}
+.crop-thirds {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent 33.2%, rgba(255,255,255,0.18) 33.3%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,0.18) 66.6%, transparent 66.8%),
+    linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,0.18) 33.3%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,0.18) 66.6%, transparent 66.8%);
+}
+/* Crisp Photo-Crop Handles (4 Corners + 4 Edges, Never Clipped at 0%/100%) */
+.ch { position: absolute; z-index: 4; }
+.ch-nw, .ch-ne, .ch-sw, .ch-se { width: 20px; height: 20px; }
+.ch-nw { top: 0; left: 0; cursor: nwse-resize; border-top: 3px solid #fff; border-left: 3px solid #fff; }
+.ch-ne { top: 0; right: 0; cursor: nesw-resize; border-top: 3px solid #fff; border-right: 3px solid #fff; }
+.ch-sw { bottom: 0; left: 0; cursor: nesw-resize; border-bottom: 3px solid #fff; border-left: 3px solid #fff; }
+.ch-se { bottom: 0; right: 0; cursor: nwse-resize; border-bottom: 3px solid #fff; border-right: 3px solid #fff; }
+
+.ch-n, .ch-s { left: 22px; right: 22px; height: 14px; cursor: ns-resize; display: flex; justify-content: center; align-items: center; }
+.ch-n { top: 0; }
+.ch-s { bottom: 0; }
+.ch-n::after, .ch-s::after { content: ""; width: 32px; height: 3px; border-radius: 2px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+
+.ch-w, .ch-e { top: 22px; bottom: 22px; width: 14px; cursor: ew-resize; display: flex; justify-content: center; align-items: center; }
+.ch-w { left: 0; }
+.ch-e { right: 0; }
+.ch-w::after, .ch-e::after { content: ""; height: 32px; width: 3px; border-radius: 2px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+
+.crop-box.mode-ratio .ch-n,
+.crop-box.mode-ratio .ch-s,
+.crop-box.mode-ratio .ch-w,
+.crop-box.mode-ratio .ch-e { display: none; }
+.inspector { display: flex; flex-direction: column; gap: 15px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.field-head b { color: var(--text); font-weight: 600; }
+.seg-full {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;
+  background: var(--seg-bg); padding: 3px; border-radius: 8px;
+}
+.seg-full button {
+  height: 28px; border-radius: 6px; border: none;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer;
+}
+.seg-full button.active { background: var(--seg-act); color: var(--seg-act-ink); font-weight: 600; box-shadow: var(--seg-shadow); }
+
+.sel {
+  width: 100%; height: 34px; padding: 0 10px;
+  border-radius: 8px; border: 1px solid var(--line);
+  background: var(--ctrl); color: var(--text);
+  font-size: 13px; font-weight: 500; outline: none; cursor: pointer;
+}
+.sel:focus { border-color: var(--active-ring); }
+
+input[type=range].sl {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 3px;
+  border-radius: 99px; background: var(--sl-track); outline: none; cursor: pointer;
+}
+input[type=range].sl::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--green);
+}
+
+/* ─── Taskbar & Settings Fluid Full-Width Responsive Layouts ─── */
+.narrow { width: 100%; }
+.tb-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: 16px;
+  align-items: start;
+}
+.tb-cards .card { margin-bottom: 0; }
+.tb-style-seg { flex-wrap: nowrap; max-width: 100%; }
+.tb-style-seg .seg-item { padding: 0 9px; font-size: 12px; white-space: nowrap; }
+.set-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+.set-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.set-col .card, .set-col .credit-card, .set-col .repo-card { margin-bottom: 0; }
+@media (max-width: 1080px) {
+  .tb-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .set-grid { grid-template-columns: 1fr; }
+}
+.tb-scene {
+  position: relative; height: 236px; border-radius: 13px; overflow: hidden; margin-bottom: 16px;
+  background: linear-gradient(135deg, #1b2838 0%, #2a3f57 50%, #16212c 100%);
+  border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.tb-prev-mode {
+  position: absolute; top: 10px; inset-inline-end: 10px; z-index: 5;
+  display: none; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 8px;
+  background: rgba(18, 18, 22, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+.tb-prev-mode.show { display: inline-flex; }
+.tb-prev-mode button {
+  height: 24px; padding: 0 9px; border-radius: 6px; border: none;
+  background: transparent; color: rgba(255, 255, 255, 0.72);
+  font-size: 11.5px; font-weight: 500; cursor: pointer;
+}
+.tb-prev-mode button:hover { color: #ffffff; }
+.tb-prev-mode button.active {
+  background: rgba(255, 255, 255, 0.20); color: #ffffff; font-weight: 600;
+}
+.tb-scene.pos-top { flex-direction: column; justify-content: flex-start; }
+.tb-scene.pos-left { flex-direction: row; justify-content: flex-start; }
+.tb-scene.pos-right { flex-direction: row; justify-content: flex-end; }
+.tb-scene-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center bottom;
+}
+.tb-scene.pos-top .tb-scene-bg { object-position: center top; }
+.tb-scene.pos-left .tb-scene-bg { object-position: left center; }
+.tb-scene.pos-right .tb-scene-bg { object-position: right center; }
+.tb-bar-wrap { position: relative; height: 48px; width: 100%; z-index: 2; flex-shrink: 0; }
+.tb-scene.pos-left .tb-bar-wrap,
+.tb-scene.pos-right .tb-bar-wrap { width: 52px; height: 100%; }
+.tb-backdrop { position: absolute; inset: 0; transition: all 0.18s ease; }
+.tb-icons-layer {
+  position: relative; z-index: 2; height: 100%; width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px;
+}
+.tb-icons-layer.left { justify-content: flex-start; }
+.tb-scene.pos-left .tb-icons-layer,
+.tb-scene.pos-right .tb-icons-layer {
+  flex-direction: column; gap: 4px; padding: 10px 0 38px;
+}
+.tb-scene.pos-left .tb-icons-layer.left,
+.tb-scene.pos-right .tb-icons-layer.left { justify-content: flex-start; }
+.tb-slot {
+  position: relative; width: 36px; height: 36px; border-radius: 6px;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.tb-slot.running { background: rgba(255, 255, 255, 0.08); }
+.tb-slot.running::after {
+  content: ""; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 2.5px; border-radius: 99px; background: #60cdff;
+}
+.tb-scene.pos-top .tb-slot.running::after { bottom: auto; top: 2px; }
+.tb-scene.pos-left .tb-slot.running::after {
+  bottom: auto; left: 2px; top: 50%; transform: translateY(-50%);
+  width: 2.5px; height: 14px;
+}
+.tb-scene.pos-right .tb-slot.running::after {
+  bottom: auto; left: auto; right: 2px; top: 50%; transform: translateY(-50%);
+  width: 2.5px; height: 14px;
+}
+.tb-slot svg { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
+.tb-search-pill {
+  height: 28px; width: 146px; padding: 0 11px; margin-inline: 2px 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  display: inline-flex; align-items: center; gap: 7px;
+  color: rgba(255, 255, 255, 0.9); font-size: 11.5px; font-weight: 400;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+.tb-scene.pos-left .tb-search-pill,
+.tb-scene.pos-right .tb-search-pill {
+  width: 34px; height: 34px; padding: 0; margin: 0;
+  border-radius: 6px; background: transparent; border-color: transparent;
+  backdrop-filter: none; justify-content: center;
+}
+.tb-scene.pos-left .tb-search-pill span,
+.tb-scene.pos-right .tb-search-pill span { display: none; }
+.tb-tray-right {
+  position: absolute; inset-inline-end: 14px;
+  display: flex; align-items: center; gap: 10px;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+.tb-scene.pos-left .tb-tray-right,
+.tb-scene.pos-right .tb-tray-right {
+  inset-inline-end: auto; bottom: 8px; left: 50%; transform: translateX(-50%);
+  flex-direction: column; gap: 2px;
+}
+.tb-tray-icos { display: flex; align-items: center; gap: 6px; opacity: 0.92; }
+.tb-scene.pos-left .tb-tray-icos,
+.tb-scene.pos-right .tb-tray-icos { display: none; }
+.tb-clock-stack {
+  display: flex; flex-direction: column; align-items: flex-end;
+  line-height: 1.18; font-size: 10.5px; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.tb-scene.pos-left .tb-clock-stack,
+.tb-scene.pos-right .tb-clock-stack { align-items: center; font-size: 10px; }
+.tb-scene.pos-left .tb-clock-date,
+.tb-scene.pos-right .tb-clock-date { display: none; }
+.tb-search-pill.mode-icon {
+  width: 34px; height: 34px; padding: 0; margin: 0;
+  border-radius: 6px; background: transparent; border-color: transparent;
+  backdrop-filter: none; justify-content: center;
+}
+.tb-search-pill.mode-icon span { display: none; }
+.tb-search-pill.mode-box { border-radius: 6px; width: 162px; }
+.tb-bar-wrap.light-tb .tb-search-pill {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(0, 0, 0, 0.10);
+  color: #1d1d1f;
+  text-shadow: none;
+}
+.tb-bar-wrap.light-tb .tb-tray-right { color: #1d1d1f; filter: none; }
+.tb-bar-wrap.light-tb .tb-widget-pill { color: #1d1d1f; filter: none; }
+.tb-bar-wrap.light-tb .tb-slot.running { background: rgba(0, 0, 0, 0.06); }
+.tb-bar-wrap.light-tb .tb-slot.running::after { background: #0067c0; }
+.tb-bar-wrap.auto-hide { opacity: 0.25; }
+
+/* MacBook-style 3-Card Floating Dock Preview */
+.tb-apps-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all 0.18s ease;
+}
+.tb-scene.pos-left .tb-apps-pill,
+.tb-scene.pos-right .tb-apps-pill { flex-direction: column; gap: 4px; }
+.tb-widget-pill {
+  position: absolute; inset-inline-start: 14px;
+  display: none; align-items: center; gap: 7px;
+  color: #ffffff; font-size: 11px; font-weight: 500;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  transition: all 0.18s ease;
+}
+.tb-bar-wrap.has-widgets .tb-widget-pill { display: inline-flex; }
+.tb-scene.pos-left .tb-widget-pill,
+.tb-scene.pos-right .tb-widget-pill {
+  inset-inline-start: auto; top: 8px; left: 50%; transform: translateX(-50%);
+}
+.tb-scene.pos-left .tb-widget-pill span,
+.tb-scene.pos-right .tb-widget-pill span { display: none; }
+.tb-bar-wrap.dock-mode {
+  height: 54px;
+  margin-bottom: 10px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+.tb-bar-wrap.dock-mode.dock-slide-hide {
+  transform: translateY(44px);
+  opacity: 0.55;
+}
+.tb-scene.pos-top .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateY(-44px); }
+.tb-scene.pos-left .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateX(-44px); }
+.tb-scene.pos-right .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateX(44px); }
+.tb-scene:hover .tb-bar-wrap.dock-mode.dock-slide-hide {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+.tb-scene.pos-top .tb-bar-wrap.dock-mode { margin-bottom: 0; margin-top: 10px; }
+.tb-scene.pos-left .tb-bar-wrap.dock-mode { height: 100%; width: 58px; margin-bottom: 0; margin-left: 10px; }
+.tb-scene.pos-right .tb-bar-wrap.dock-mode { height: 100%; width: 58px; margin-bottom: 0; margin-right: 10px; }
+.tb-bar-wrap.dock-mode .tb-icons-layer { padding: 0 12px; }
+.tb-bar-wrap.dock-mode .tb-apps-pill {
+  height: 50px; padding: 0 14px; border-radius: 11px; gap: 7px;
+}
+.tb-bar-wrap.dock-mode .tb-tray-right {
+  height: 50px; padding: 0 14px; border-radius: 11px; inset-inline-end: 12px;
+}
+.tb-bar-wrap.dock-mode .tb-widget-pill {
+  height: 50px; padding: 0 13px; border-radius: 11px; inset-inline-start: 12px;
+}
+.tb-util-pill {
+  position: absolute; inset-inline-start: 12px;
+  display: none; align-items: center; gap: 4px;
+  height: 50px; padding: 0 8px; border-radius: 11px;
+  color: #ffffff;
+  transition: all 0.18s ease;
+}
+.tb-bar-wrap.light-tb .tb-util-pill { color: #1d1d1f; }
+.tb-bar-wrap.dock-mode .tb-util-pill { display: inline-flex; }
+.tb-bar-wrap.dock-mode.has-widgets .tb-util-pill { inset-inline-start: 96px; }
+.tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-util-pill,
+.tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-util-pill {
+  inset-inline-start: auto; top: 8px; left: 50%; transform: translateX(-50%);
+  flex-direction: column; height: auto; width: 52px; padding: 6px 0;
+}
+.tb-scene.pos-left .tb-bar-wrap.dock-mode.has-widgets .tb-util-pill,
+.tb-scene.pos-right .tb-bar-wrap.dock-mode.has-widgets .tb-util-pill { top: 58px; }
+.tb-bar-wrap.dock-mode .tb-slot svg {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center 65%;
+}
+.tb-bar-wrap.dock-mode .tb-slot:hover svg {
+  transform: translateY(-3.5px) scale(1.44);
+}
+.tb-bar-wrap.dock-mode .tb-slot:has(+ .tb-slot:hover) svg,
+.tb-bar-wrap.dock-mode .tb-slot:hover + .tb-slot svg {
+  transform: translateY(-1.8px) scale(1.20);
+}
+.tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-apps-pill,
+.tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-apps-pill {
+  height: auto; width: 52px; padding: 12px 0;
+}
+.tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-tray-right,
+.tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-tray-right {
+  height: auto; width: 52px; padding: 10px 0; inset-inline-end: auto;
+}
+.tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-widget-pill,
+.tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-widget-pill {
+  height: 44px; width: 52px; padding: 0; justify-content: center; inset-inline-start: auto;
+}
+
+/* ─── Settings Lists, Languages, Credit ─── */
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; min-height: 46px; padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: none; }
+.row-lbl { font-size: 13.5px; color: var(--text); font-weight: 400; letter-spacing: -0.01em; }
+.row-stack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-val { font-size: 12.5px; color: var(--muted); }
+.scale-val {
+  min-width: 38px; padding: 2px 5px; border-radius: 5px; border: none;
+  background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 500;
+  text-align: end; cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: background 0.12s, color 0.12s;
+}
+.scale-val:hover { background: var(--surface); color: var(--text); }
+
+/* Authentic iOS/macOS Switch */
+.sw { position: relative; width: 38px; height: 22px; flex-shrink: 0; display: inline-block; cursor: pointer; }
+.sw input { opacity: 0; width: 0; height: 0; }
+.sw-t { position: absolute; inset: 0; border-radius: 99px; background: var(--sw-off); transition: background 0.16s; }
+.sw-t::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.16s; }
+.sw input:checked + .sw-t { background: var(--green); }
+.sw input:checked + .sw-t::after { transform: translateX(16px); }
+
+/* Minimal Scrollable Language Selector Dropdown (SVG Flags, Zero Emoji) */
+.lang-dd { position: relative; }
+.lang-trigger {
+  height: 33px; min-width: 184px; padding: 0 11px;
+  border-radius: 8px; border: 1px solid var(--line);
+  background: var(--ctrl); color: var(--text);
+  font-size: 13px; font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+  cursor: pointer; transition: background 0.12s, border-color 0.12s;
+}
+.lang-trigger:hover { background: var(--ctrl-hover); border-color: var(--line-hi); }
+.lang-trigger-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.lang-chev { color: var(--muted); flex-shrink: 0; transition: transform 0.15s; }
+.lang-dd.open .lang-chev { transform: rotate(180deg); }
+
+.lang-menu {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0;
+  width: 224px; max-height: 256px; overflow-y: auto;
+  padding: 5px; border-radius: 11px;
+  background: var(--pop); border: 1px solid var(--line-hi);
+  box-shadow: var(--shadow);
+  z-index: 60; display: none; flex-direction: column; gap: 2px;
+}
+.lang-dd.open .lang-menu { display: flex; }
+.lang-menu::-webkit-scrollbar { width: 5px; }
+.lang-menu::-webkit-scrollbar-thumb { background: var(--sl-track); border-radius: 99px; }
+
+.lang-opt {
+  min-height: 34px; padding: 0 10px; border-radius: 7px; border: none;
+  background: transparent; color: var(--text-2);
+  font-size: 13px; font-weight: 500; text-align: start;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  cursor: pointer; flex-shrink: 0;
+}
+.lang-opt:hover { background: var(--surface); color: var(--text); }
+.lang-opt.active { background: var(--nav-act); color: var(--nav-act-ink); font-weight: 600; }
+.lang-opt-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.flag { width: 20px; height: 14px; border-radius: 2px; overflow: hidden; flex-shrink: 0; display: block; box-shadow: 0 0 0 1px var(--line-hi); }
+
+.credit-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 16px;
+}
+.credit-lines { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.credit-name { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+.credit-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.credit-dev { font-size: 12.5px; color: var(--text-2); font-weight: 500; margin-top: 1px; }
+
+.repo-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  text-decoration: none; color: var(--text);
+  transition: background 0.12s, border-color 0.12s;
+}
+.repo-card:hover { background: var(--card-hover); border-color: var(--line-hi); }
+.repo-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.repo-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.repo-title { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.repo-url { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.repo-ext { color: var(--muted); flex-shrink: 0; }
+html[dir="rtl"] .repo-ext { transform: scaleX(-1); }
+
+html[dir="rtl"] .back-ico { transform: rotate(180deg); }
+</style>
+</head>
+<body>
+<div class="glass-wall"><img id="glassWallImg" src="" alt=""></div>
+<div class="app">
+  <!-- SIDEBAR: Logo + 3 Nav Items Only + Circular Arrow Pill beside Logo -->
+  <aside id="sidebar" class="sidebar">
+    <div class="side-inner">
+      <div class="side-top">
+        <div class="brand" onclick="go('library')" title="altwall">
+          <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="100" height="100" rx="14" fill="#1ED760"/>
+            <rect x="10" y="10" width="12" height="12" fill="#0A0A0A"/>
+            <text x="10" y="85" text-anchor="start" fill="#0A0A0A" font-family="'SF Pro Display', -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.5">altwall</text>
+          </svg>
+          <span class="brand-txt">altwall</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-p="library" onclick="go('library')" title="Wallpaper">
+          <span class="nav-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span class="nav-lbl" data-i18n="nav_wallpaper">Wallpaper</span>
+        </button>
+        <button class="nav-item" data-p="taskbar" onclick="go('taskbar')" title="Taskbar">
+          <span class="nav-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 15h20"/></svg>
+          </span>
+          <span class="nav-lbl" data-i18n="nav_taskbar">Taskbar</span>
+        </button>
+        <button class="nav-item" data-p="settings" onclick="go('settings')" title="Setelan">
+          <span class="nav-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span class="nav-lbl" data-i18n="nav_settings">Setelan</span>
+        </button>
+      </nav>
+    </div>
+
+    <button class="collapse-pill" onclick="toggleSidebar()" title="Sidebar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div id="resizer" class="resizer" title="Ubah lebar sidebar"></div>
+  </aside>
+
+  <!-- MAIN SHELL -->
+  <div class="shell">
+    <header class="topbar">
+      <span id="topTitle" class="top-title" data-i18n="nav_wallpaper">Wallpaper</span>
+    </header>
+
+    <main class="main">
+      <!-- PAGE 1: WALLPAPER (2 CARDS: ACTIVE TOP + COLLECTION BOTTOM) -->
+      <section id="p-library" class="page active">
+        <!-- CARD 1: ACTIVE -->
+        <div id="activeCard" class="card active-card">
+          <div class="card-title" data-i18n="active_card">Active</div>
+          <div class="active-stage">
+            <div id="actThumbBox" class="active-thumb off" onmouseenter="playActHover()" onmouseleave="stopActHover()" onclick="if(ACTIVE_ID) openEditor(ACTIVE_ID)">
+              <div class="active-empty">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:0.55;"><rect x="3" y="4" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m21 15-5-4.5L7 18"/></svg>
+                <span data-i18n="empty_active">Belum ada wallpaper aktif</span>
+              </div>
+              <img id="actThumb" src="" alt="">
+              <video id="actVid" class="hover-vid" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="active-side">
+              <div class="active-info">
+                <div id="actName" class="active-name">—</div>
+                <div id="actMeta" class="active-meta">—</div>
+              </div>
+              <div class="active-actions">
+                <button id="btnActEdit" class="btn-primary act-btn" onclick="if(ACTIVE_ID) openEditor(ACTIVE_ID)" disabled>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                  <span data-i18n="btn_edit">Setting</span>
+                </button>
+                <button id="btnPause" class="btn-sec act-btn" onclick="toggleP()" disabled>
+                  <svg id="pauseIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                  <span id="pauseTxt" data-i18n="btn_pause">Jeda</span>
+                </button>
+                <button id="btnStop" class="btn-danger act-btn" onclick="stopActive()" disabled>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                  <span data-i18n="btn_stop">Matikan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: COLLECTION -->
+        <div class="card">
+          <div class="col-bar">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span class="card-title" style="margin:0;" data-i18n="collection_card">Collection</span>
+              <div class="seg-bar" id="colFilterBar">
+                <button class="seg-item active" data-flt="all" onclick="setFilter('all',this)" data-i18n="flt_all">Semua</button>
+                <button class="seg-item" data-flt="video" onclick="setFilter('video',this)" data-i18n="flt_video">Video</button>
+                <button class="seg-item" data-flt="gif" onclick="setFilter('gif',this)">GIF</button>
+                <button class="seg-item" data-flt="image" onclick="setFilter('image',this)" data-i18n="flt_image">Gambar</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="searchPh" type="text" placeholder="Cari..." oninput="onSearch(this.value)">
+              </div>
+              <button class="btn-sec" title="Pilih Folder" onclick="sendIpc('change_folder')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </button>
+              <button class="btn-primary" onclick="sendIpc('add_files')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span data-i18n="btn_add">Tambah</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="colGrid" class="grid"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: CROP / EDIT -->
+      <section id="p-editor" class="page">
+        <div class="crop-top">
+          <button class="btn-sec" onclick="go('library')">
+            <svg class="back-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span data-i18n="nav_wallpaper">Wallpaper</span>
+          </button>
+          <div style="font-size:13.5px;font-weight:600;letter-spacing:-0.01em;">
+            <span id="edName">—</span>
+            <span id="edRes" style="color:var(--muted);font-weight:400;"></span>
+          </div>
+          <button class="btn-sec" onclick="sendIpc('change_file')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="btn_change_file">Ganti File</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="crop-grid-layout">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <!-- Top Crop Mode Bar: Preset Rasio | Manual Photo-Crop -->
+              <div class="crop-mode-bar">
+                <div class="seg-bar">
+                  <button id="cmRatio" class="seg-item active" onclick="setCropMode('ratio')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+                    <span data-i18n="mode_ratio">Rasio</span>
+                  </button>
+                  <button id="cmManual" class="seg-item" onclick="setCropMode('manual')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+                    <span data-i18n="mode_manual">Manual</span>
+                  </button>
+                </div>
+                <span id="cropDim" class="crop-dim"></span>
+              </div>
+
+              <div class="viewport">
+                <div id="stage" class="stage">
+                  <img id="edThumb" src="" alt="">
+                  <video id="edVideo" muted loop playsinline style="display:none;"></video>
+                  <div id="cb" class="crop-box mode-ratio">
+                    <div class="crop-thirds"></div>
+                    <div class="ch ch-nw" data-h="nw"></div>
+                    <div class="ch ch-ne" data-h="ne"></div>
+                    <div class="ch ch-sw" data-h="sw"></div>
+                    <div class="ch ch-se" data-h="se"></div>
+                    <div class="ch ch-n" data-h="n"></div>
+                    <div class="ch ch-s" data-h="s"></div>
+                    <div class="ch ch-w" data-h="w"></div>
+                    <div class="ch ch-e" data-h="e"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="edTimeline" style="display:flex;align-items:center;gap:10px;">
+                <button id="edPlayBtn" class="btn-sec" style="height:28px;width:32px;padding:0;" onclick="toggleEdPlay()">
+                  <svg id="edPlayIco" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <input id="edSeek" class="sl" type="range" min="0" max="100" step="0.1" value="0" oninput="seekEdVideo(this.value)">
+                <span id="edTime" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;">00:00 / 00:00</span>
+              </div>
+            </div>
+
+            <div class="inspector">
+              <!-- Shown in Rasio mode -->
+              <div id="ratioControls" style="display:flex;flex-direction:column;gap:15px;">
+                <div class="field">
+                  <div class="field-head"><span data-i18n="lbl_ratio">Rasio Layar</span></div>
+                  <select id="ratioSelect" class="sel" onchange="onRatioChange()"></select>
+                </div>
+
+                <div id="edPosField" class="field">
+                  <div class="field-head"><span data-i18n="lbl_pos">Posisi</span></div>
+                  <div class="seg-full" id="posSeg">
+                    <button class="active" data-pos="center" onclick="setPos('center',this)" data-i18n="crop_center">Tengah</button>
+                    <button data-pos="left" onclick="setPos('left',this)" data-i18n="crop_left">Kiri</button>
+                    <button data-pos="right" onclick="setPos('right',this)" data-i18n="crop_right">Kanan</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-head"><span>Zoom</span><b id="zoomV">1.00×</b></div>
+                  <input id="zoomSl" class="sl" type="range" min="1" max="2.5" step="0.05" value="1" oninput="onZoomChange(this.value)">
+                </div>
+              </div>
+
+              <!-- Shown in Manual mode -->
+              <div id="manualControls" style="display:none;flex-direction:column;gap:10px;">
+                <div class="field">
+                  <div class="field-head"><span data-i18n="mode_manual">Manual</span><b id="manDim"></b></div>
+                  <button class="btn-sec" style="width:100%;" onclick="resetManualCrop()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span data-i18n="btn_reset_crop">Reset Crop</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SMART DYNAMIC RESOLUTION: Native Quality by Default (up to 8K+), Only Lower Tiers Shown, Hidden if Already Lowest! -->
+              <div id="resField" class="field">
+                <div class="field-head"><span data-i18n="lbl_res">Resolusi</span></div>
+                <select id="resSelect" class="sel"></select>
+              </div>
+
+              <div id="edSpeedField" class="field">
+                <div class="field-head"><span data-i18n="lbl_speed">Kecepatan</span><b id="spdV">1.00×</b></div>
+                <input id="spdSl" class="sl" type="range" min="0.25" max="2" step="0.05" value="1" oninput="onSpeedInput(this.value)">
+              </div>
+
+              <div id="edVolField" class="field">
+                <div class="field-head"><span>Volume</span><b id="volV">Mute</b></div>
+                <input id="volSl" class="sl" type="range" min="0" max="100" value="0" oninput="onVolInput(this.value)">
+              </div>
+
+              <div class="ed-switches" style="border-top:1px solid var(--line);padding-top:12px;margin-top:2px;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <span style="font-size:12.5px;color:var(--text-2);" data-i18n="set_pfull">Auto-pause saat Fullscreen</span>
+                  <label class="sw"><input id="swPFull" type="checkbox" checked onchange="sendSetting('pause_fullscreen', this.checked)"><span class="sw-t"></span></label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <span style="font-size:12.5px;color:var(--text-2);" data-i18n="set_pbatt">Auto-pause saat baterai</span>
+                  <label class="sw"><input id="swPBatt" type="checkbox" checked onchange="sendSetting('pause_battery', this.checked)"><span class="sw-t"></span></label>
+                </div>
+              </div>
+
+              <button id="btnApply" class="btn-primary" style="width:100%;height:37px;margin-top:4px;" onclick="applyEditor()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span id="btnApplyTxt" data-i18n="btn_apply">Terapkan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: TASKBAR (Native Built-In Win10 & Win11 Clear / Blur / Acrylic / Tint Engine) -->
+      <section id="p-taskbar" class="page">
+        <div class="narrow">
+          <div id="tbScene" class="tb-scene pos-bottom">
+            <img id="tbSceneBg" class="tb-scene-bg" src="" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+            <div id="tbPrevMode" class="tb-prev-mode">
+              <button id="tbPrevDesk" class="active" onclick="setTbPreviewMax(false)">Desktop</button>
+              <button id="tbPrevMax" onclick="setTbPreviewMax(true)">Maximized</button>
+            </div>
+            <div id="tbBarWrap" class="tb-bar-wrap">
+              <div id="tbBackdrop" class="tb-backdrop" style="background:transparent;"></div>
+              <div id="tbIcons" class="tb-icons-layer">
+                <!-- Card 1: Windows 11 Widgets (Shown automatically when active) -->
+                <div id="tbDockWidget" class="tb-widget-pill" title="Widgets">
+                  <svg width="17" height="17" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="15" cy="8.5" r="4.2" fill="#FFD43B"/>
+                    <path d="M6.5 18h10a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 7.3 9.7 3.8 3.8 0 0 0 6.5 18Z" fill="#E8F4FD"/>
+                  </svg>
+                  <span>27°C</span>
+                </div>
+
+                <!-- Card 1b: Utility Dock Card (Task Manager + Taskbar Settings; sits right of Widgets when ON) -->
+                <div id="tbDockUtil" class="tb-util-pill">
+                  <div class="tb-slot" style="width:32px;height:32px;" title="Task Manager">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 13h3.2l1.8-4.5 2.4 7 2-3.5h3.6"/></svg>
+                  </div>
+                  <div class="tb-slot" style="width:32px;height:32px;" title="Taskbar Settings">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                  </div>
+                </div>
+
+                <!-- Card 2: Apps Dock (Start + Search + File Explorer + altwall) -->
+                <div id="tbDockApps" class="tb-apps-pill">
+                <!-- Windows 11 Start Button -->
+                <div class="tb-slot" title="Start">
+                  <svg width="21" height="21" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="win11g" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#5CE1FF"/>
+                        <stop offset="50%" stop-color="#2196F3"/>
+                        <stop offset="100%" stop-color="#0067C0"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="9.2" height="9.2" rx="1.2" fill="url(#win11g)"/>
+                    <rect x="12.8" y="2" width="9.2" height="9.2" rx="1.2" fill="url(#win11g)"/>
+                    <rect x="2" y="12.8" width="9.2" height="9.2" rx="1.2" fill="url(#win11g)"/>
+                    <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1.2" fill="url(#win11g)"/>
+                  </svg>
+                </div>
+
+                <!-- Windows 11 Search Pill -->
+                <div class="tb-search-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="13.5" cy="10.5" r="6.5"/><path d="M8.8 15.2 4 20"/></svg>
+                  <span>Search</span>
+                </div>
+
+                <!-- Windows 11 File Explorer -->
+                <div class="tb-slot" title="File Explorer">
+                  <svg width="23" height="23" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="feBack" x1="2" y1="3" x2="22" y2="10" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F2B100"/>
+                        <stop offset="100%" stop-color="#D99000"/>
+                      </linearGradient>
+                      <linearGradient id="feFront" x1="2" y1="8" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFE066"/>
+                        <stop offset="60%" stop-color="#F8C12E"/>
+                        <stop offset="100%" stop-color="#E5A200"/>
+                      </linearGradient>
+                      <linearGradient id="feClasp" x1="8" y1="15" x2="16" y2="21" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#2986CC"/>
+                        <stop offset="100%" stop-color="#115EA3"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M3 5.5C3 4.67 3.67 4 4.5 4h5.1c.46 0 .9.21 1.18.57L12 6h7.5C20.33 6 21 6.67 21 7.5V10H3V5.5Z" fill="url(#feBack)"/>
+                    <rect x="2" y="8" width="20" height="11.5" rx="2" fill="url(#feFront)"/>
+                    <rect x="2" y="8" width="20" height="1.2" rx="0.6" fill="rgba(255,255,255,0.45)"/>
+                    <path d="M7.5 19.5V16.8c0-.72.58-1.3 1.3-1.3h6.4c.72 0 1.3.58 1.3 1.3v2.7h-9Z" fill="url(#feClasp)"/>
+                  </svg>
+                </div>
+
+                <!-- altwall (Active App) -->
+                <div class="tb-slot running" title="altwall">
+                  <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="100" height="100" rx="16" fill="#1ED760"/>
+                    <rect x="10" y="10" width="12" height="12" fill="#0A0A0A"/>
+                    <text x="10" y="85" text-anchor="start" fill="#0A0A0A" font-family="'SF Pro Display', -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.5">altwall</text>
+                  </svg>
+                </div>
+                </div>
+
+                <!-- Card 3: Windows 11 System Tray & Clock -->
+                <div id="tbDockTray" class="tb-tray-right">
+                  <div class="tb-tray-icos">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <svg width="15" height="13" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1.5" y="3" width="18" height="12" rx="2"/><rect x="4" y="5.5" width="11" height="7" rx="1" fill="currentColor" stroke="none"/><path d="M22 7v4" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="tb-clock-stack">
+                    <span id="tbClockTime">01:08</span>
+                    <span id="tbClockDate" class="tb-clock-date">25/12/2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tb-cards">
+          <div class="card" style="padding:6px 18px;">
+            <div class="row">
+              <span class="row-lbl" data-i18n="tb_enable">Aktifkan Taskbar</span>
+              <label class="sw"><input id="tbEnable" type="checkbox" onchange="onTbEnable(this.checked)"><span class="sw-t"></span></label>
+            </div>
+            <div id="tbRowStyle" class="row">
+              <span class="row-lbl" data-i18n="tb_style">Gaya</span>
+              <div class="seg-bar tb-style-seg" id="tbStyleSeg">
+                <button class="seg-item" data-st="normal" onclick="tbPrev('normal',this)">Normal</button>
+                <button class="seg-item active" data-st="clear" onclick="tbPrev('clear',this)">Clear</button>
+                <button class="seg-item" data-st="blur" onclick="tbPrev('blur',this)">Blur</button>
+                <button class="seg-item" data-st="acrylic" onclick="tbPrev('acrylic',this)">Acrylic</button>
+                <button class="seg-item" data-st="glass" onclick="tbPrev('glass',this)">Glass</button>
+                <button class="seg-item" data-st="solid" onclick="tbPrev('solid',this)">Opaque</button>
+              </div>
+            </div>
+            <div id="tbRowOp" class="row">
+              <span class="row-lbl" data-i18n="tb_opacity">Opasitas Latar</span>
+              <div style="display:flex;align-items:center;gap:10px;width:210px;">
+                <input id="tbOp" class="sl" type="range" min="0" max="100" value="0" oninput="onTbOp(this.value)">
+                <span id="opV" class="row-val" style="min-width:34px;text-align:end;">0%</span>
+              </div>
+            </div>
+            <div id="tbGlassTexRow" class="row" style="display:none;">
+              <span class="row-lbl" data-i18n="tb_glass_tex">Tekstur Glass</span>
+              <div class="seg-bar" id="tbGlassTexSeg">
+                <button class="seg-item active" data-gt="realistic" onclick="setTbGlassTex('realistic',this)">Realistic</button>
+                <button class="seg-item" data-gt="natural" onclick="setTbGlassTex('natural',this)">Natural</button>
+                <button class="seg-item" data-gt="soft" onclick="setTbGlassTex('soft',this)">Soft</button>
+              </div>
+            </div>
+            <div id="tbRowMaxEn" class="row">
+              <span class="row-lbl" data-i18n="tb_max_en">Saat Maximized</span>
+              <label class="sw"><input id="tbMaxEnable" type="checkbox" onchange="onTbMaxEnable(this.checked)"><span class="sw-t"></span></label>
+            </div>
+            <div id="tbMaxStyleRow" class="row" style="display:none;">
+              <span class="row-lbl" data-i18n="tb_max_style">Gaya Maximized</span>
+              <div class="seg-bar tb-style-seg" id="tbMaxStyleSeg">
+                <button class="seg-item" data-st="normal" onclick="tbMaxStyle('normal',this)">Normal</button>
+                <button class="seg-item" data-st="clear" onclick="tbMaxStyle('clear',this)">Clear</button>
+                <button class="seg-item active" data-st="blur" onclick="tbMaxStyle('blur',this)">Blur</button>
+                <button class="seg-item" data-st="acrylic" onclick="tbMaxStyle('acrylic',this)">Acrylic</button>
+                <button class="seg-item" data-st="glass" onclick="tbMaxStyle('glass',this)">Glass</button>
+                <button class="seg-item" data-st="solid" onclick="tbMaxStyle('solid',this)">Opaque</button>
+              </div>
+            </div>
+            <div id="tbMaxOpRow" class="row" style="display:none;">
+              <span class="row-lbl" data-i18n="tb_max_op">Opasitas Maximized</span>
+              <div style="display:flex;align-items:center;gap:10px;width:210px;">
+                <input id="tbMaxOp" class="sl" type="range" min="0" max="100" value="0" oninput="onTbMaxOp(this.value)">
+                <span id="maxOpV" class="row-val" style="min-width:34px;text-align:end;">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:6px 18px;">
+            <div id="tbRowText" class="row">
+              <span class="row-lbl" data-i18n="tb_text">Warna Teks</span>
+              <div class="seg-bar" id="tbTextSeg">
+                <button class="seg-item active" data-tc="auto" onclick="setTbTextColor('auto',this)" data-i18n="tc_auto">Otomatis</button>
+                <button class="seg-item" data-tc="white" onclick="setTbTextColor('white',this)" data-i18n="tc_white">Putih</button>
+                <button class="seg-item" data-tc="black" onclick="setTbTextColor('black',this)" data-i18n="tc_black">Hitam</button>
+              </div>
+            </div>
+            <div id="tbRowDock" class="row">
+              <span class="row-lbl" data-i18n="tb_dock">Dock Style</span>
+              <label class="sw"><input id="tbDock" type="checkbox" onchange="onTbDock(this.checked)"><span class="sw-t"></span></label>
+            </div>
+            <div id="tbRowDockHide" class="row">
+              <span class="row-lbl" data-i18n="tb_dock_hide">Sembunyikan otomatis</span>
+              <label class="sw"><input id="tbDockHide" type="checkbox" onchange="pushTaskbarConfig()"><span class="sw-t"></span></label>
+            </div>
+            <div id="tbRowBorder" class="row">
+              <span class="row-lbl" data-i18n="tb_border">Sembunyikan garis tepi</span>
+              <label class="sw"><input id="tbLine" type="checkbox" checked onchange="pushTaskbarConfig()"><span class="sw-t"></span></label>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: SETELAN -->
+      <section id="p-settings" class="page">
+        <div class="set-grid">
+          <div class="set-col">
+          <div class="card" style="padding:6px 18px;">
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_lang">Bahasa</span>
+              <div id="langDd" class="lang-dd" onclick="event.stopPropagation()">
+                <button class="lang-trigger" onclick="toggleLangDd()">
+                  <span id="langCur" class="lang-trigger-left"></span>
+                  <svg class="lang-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id="langMenu" class="lang-menu"></div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_theme">Tema</span>
+              <div class="seg-bar" id="themeSeg">
+                <button class="seg-item active" data-th="system" onclick="setTheme('system')" data-i18n="th_system">Sistem</button>
+                <button class="seg-item" data-th="light" onclick="setTheme('light')" data-i18n="th_light">Terang</button>
+                <button class="seg-item" data-th="dark" onclick="setTheme('dark')" data-i18n="th_dark">Gelap</button>
+                <button class="seg-item" data-th="glass" onclick="setTheme('glass')">Glass</button>
+              </div>
+            </div>
+            <div class="row" id="glassTexRow" style="display:none;">
+              <span class="row-lbl" data-i18n="set_glass_tex">Tekstur Glass</span>
+              <div class="seg-bar" id="glassTexSeg">
+                <button class="seg-item active" data-gt="realistic" onclick="setGlassTex('realistic')">Realistic</button>
+                <button class="seg-item" data-gt="natural" onclick="setGlassTex('natural')">Natural</button>
+                <button class="seg-item" data-gt="soft" onclick="setGlassTex('soft')">Soft</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_scale">Skala</span>
+              <div style="display:flex;align-items:center;gap:10px;width:210px;">
+                <input id="scaleSl" class="sl" type="range" min="75" max="150" step="5" value="100"
+                  onpointerdown="SCALE_DRAG=true"
+                  oninput="previewScale(this.value)"
+                  onchange="SCALE_DRAG=false; setScale(this.value)">
+                <button id="scaleV" class="scale-val" onclick="setScale(100)" title="Reset 100%">100%</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_fastboot">Fast Boot saat login</span>
+              <label class="sw"><input id="swFastBoot" type="checkbox" checked onchange="onFastBootChange(this.checked)"><span class="sw-t"></span></label>
+            </div>
+            <div id="rowInstant" class="row">
+              <span class="row-lbl" data-i18n="set_instant">Instant Frame (anti layar hitam)</span>
+              <label class="sw"><input id="swInstant" type="checkbox" checked onchange="sendSetting('instant_frame', this.checked)"><span class="sw-t"></span></label>
+            </div>
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_autostop">Berhenti otomatis saat ganti wallpaper Windows</span>
+              <label class="sw"><input id="swAutoStop" type="checkbox" checked onchange="sendSetting('auto_stop_on_win_change', this.checked)"><span class="sw-t"></span></label>
+            </div>
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_tray">Tutup (X) ke Tray</span>
+              <label class="sw"><input id="swTray" type="checkbox" checked onchange="sendSetting('close_to_tray', this.checked)"><span class="sw-t"></span></label>
+            </div>
+          </div>
+          </div>
+
+          <div class="set-col">
+          <div class="card" style="padding:6px 18px;">
+            <div class="row">
+              <div class="row-stack">
+                <span class="row-lbl" data-i18n="set_wall_dir">Folder Wallpaper</span>
+                <span id="setWallDirTxt" class="row-sub">—</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="btn-sec" style="height:29px;font-size:12px;" onclick="sendIpc('change_folder')" data-i18n="btn_change">Ubah</button>
+                <button class="btn-sec" style="height:29px;font-size:12px;" onclick="sendIpc('open_folder')" data-i18n="btn_open">Buka</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-stack">
+                <span class="row-lbl" data-i18n="set_app_dir">Lokasi Aplikasi</span>
+                <span id="setAppDirTxt" class="row-sub">—</span>
+              </div>
+              <button class="btn-sec" style="height:29px;font-size:12px;flex-shrink:0;" onclick="sendIpc('open_app_dir')" data-i18n="btn_open">Buka</button>
+            </div>
+            <div class="row">
+              <div class="row-stack">
+                <span class="row-lbl" data-i18n="set_cache">Cache</span>
+                <span id="setCacheTxt" class="row-sub">0 B</span>
+              </div>
+              <button class="btn-sec" style="height:29px;font-size:12px;flex-shrink:0;" onclick="sendIpc('clear_cache')" data-i18n="btn_clear">Bersihkan</button>
+            </div>
+            <div class="row">
+              <span class="row-lbl" data-i18n="set_reset">Reset Setelan</span>
+              <button class="btn-danger" style="height:29px;font-size:12px;flex-shrink:0;" onclick="askResetSettings()" data-i18n="btn_reset">Reset</button>
+            </div>
+          </div>
+
+          <!-- DEDICATED CREDIT CARD -->
+          <div class="credit-card">
+            <svg width="58" height="58" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+              <rect x="0" y="0" width="100" height="100" rx="14" fill="#1ED760"/>
+              <rect x="10" y="10" width="12" height="12" fill="#0A0A0A"/>
+              <text x="10" y="85" text-anchor="start" fill="#0A0A0A" font-family="'SF Pro Display', -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.5">altwall</text>
+            </svg>
+            <div class="credit-lines">
+              <div class="credit-name">altwall v1.0</div>
+              <div class="credit-sub">© altwall v1.0 2026</div>
+              <div class="credit-sub">25 Desember 2026</div>
+              <div class="credit-dev">naaltair</div>
+            </div>
+          </div>
+
+          <!-- GITHUB REPO CARD -->
+          <a id="repoCard" class="repo-card" href="https://github.com/naaltair/altwall" onclick="event.preventDefault(); sendIpc('open_url', { url: 'https://github.com/naaltair/altwall' });">
+            <div class="repo-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;color:var(--text);">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <div class="repo-meta">
+                <div class="repo-title">GitHub</div>
+                <div class="repo-url">github.com/naaltair/altwall</div>
+              </div>
+            </div>
+            <svg class="repo-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div id="detailModal" class="modal-bg" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div id="detTitle" class="modal-title">Detail</div>
+      <button class="more-btn" onclick="closeModals()" title="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-thumb"><img id="detImg" src="" alt=""></div>
+    <div class="det-row"><span class="det-k" data-i18n="lbl_res">Resolusi</span><span id="detRes" class="det-v"></span></div>
+    <div class="det-row"><span class="det-k">Frame Rate</span><span id="detFps" class="det-v"></span></div>
+    <div class="det-row"><span class="det-k" data-i18n="det_fmt">Format</span><span id="detFmt" class="det-v"></span></div>
+    <div class="det-row"><span class="det-k" data-i18n="det_size">Ukuran</span><span id="detSize" class="det-v"></span></div>
+    <div class="det-row"><span class="det-k" data-i18n="det_loc">Lokasi</span><span id="detPath" class="det-v"></span></div>
+    <div class="modal-foot">
+      <button class="btn-sec" onclick="closeModals()" data-i18n="btn_close">Tutup</button>
+      <button id="detEditBtn" class="btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span data-i18n="btn_edit">Setting</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div id="delModal" class="modal-bg" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" style="max-width:340px;">
+    <div class="modal-title" style="margin-bottom:8px;" data-i18n="del_title">Hapus dari Collection?</div>
+    <div id="delName" style="font-size:13px;color:var(--muted);"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" onclick="closeModals()" data-i18n="btn_cancel">Batal</button>
+      <button id="delConfirmBtn" class="btn-danger" data-i18n="menu_delete">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESET SETTINGS CONFIRM MODAL -->
+<div id="resetModal" class="modal-bg" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" style="max-width:360px;">
+    <div class="modal-title" style="margin-bottom:8px;" data-i18n="reset_title">Reset semua setelan?</div>
+    <div style="font-size:13px;color:var(--muted);" data-i18n="reset_desc">Tema, bahasa, dan gaya taskbar akan dikembalikan ke bawaan.</div>
+    <div class="modal-foot">
+      <button class="btn-sec" onclick="closeModals()" data-i18n="btn_cancel">Batal</button>
+      <button class="btn-danger" onclick="confirmResetSettings()" data-i18n="btn_reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const FLAGS = {
+  en: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#fff" stroke-width="2.6"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#C8102E" stroke-width="1.3"/><path d="M10,0 V14 M0,7 H20" stroke="#fff" stroke-width="4"/><path d="M10,0 V14 M0,7 H20" stroke="#C8102E" stroke-width="2.2"/></svg>`,
+  id: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="7" fill="#CE1126"/><rect y="7" width="20" height="7" fill="#FFFFFF"/></svg>`,
+  zh: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#DE2910"/><polygon points="4,2.5 4.7,4.5 6.8,4.5 5.1,5.7 5.7,7.7 4,6.5 2.3,7.7 2.9,5.7 1.2,4.5 3.3,4.5" fill="#FFDE00"/><circle cx="8.5" cy="2.4" r="0.7" fill="#FFDE00"/><circle cx="9.6" cy="4.1" r="0.7" fill="#FFDE00"/><circle cx="9.6" cy="6.2" r="0.7" fill="#FFDE00"/><circle cx="8.4" cy="7.8" r="0.7" fill="#FFDE00"/></svg>`,
+  ja: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFFFFF"/><circle cx="10" cy="7" r="4" fill="#BC002D"/></svg>`,
+  ko: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFFFFF"/><circle cx="10" cy="7" r="3.5" fill="#CD2E3A"/><path d="M6.5,7 A3.5,3.5 0 0,0 13.5,7 A1.75,1.75 0 0,1 10,7 A1.75,1.75 0 0,0 6.5,7 Z" fill="#0047A0"/><path d="M3,3.5 L5,2 M15,2 L17,3.5 M3,10.5 L5,12 M15,12 L17,10.5" stroke="#111" stroke-width="1.3"/></svg>`,
+  ru: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#FFFFFF"/><rect y="4.7" width="20" height="4.7" fill="#0039A6"/><rect y="9.3" width="20" height="4.7" fill="#D52B1E"/></svg>`,
+  ar: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#006C35"/><rect x="4" y="4.8" width="12" height="1.6" rx="0.8" fill="#FFFFFF"/><rect x="5" y="8.6" width="10" height="1" rx="0.5" fill="#FFFFFF"/></svg>`,
+  hi: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#FF9933"/><rect y="4.7" width="20" height="4.7" fill="#FFFFFF"/><rect y="9.3" width="20" height="4.7" fill="#138808"/><circle cx="10" cy="7" r="1.7" fill="none" stroke="#000080" stroke-width="0.7"/></svg>`,
+  th: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#A51931"/><rect y="2.3" width="20" height="9.4" fill="#F4F5F8"/><rect y="4.6" width="20" height="4.8" fill="#2D2A4A"/></svg>`,
+  jv: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="7" fill="#CE1126"/><rect y="7" width="20" height="7" fill="#FFFFFF"/><circle cx="10" cy="7" r="2.2" fill="#D4AF37" stroke="#7A5901" stroke-width="0.5"/></svg>`,
+  de: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#000000"/><rect y="4.7" width="20" height="4.7" fill="#DD0000"/><rect y="9.3" width="20" height="4.7" fill="#FFCE00"/></svg>`,
+  it: `<svg class="flag" viewBox="0 0 20 14"><rect width="6.7" height="14" fill="#009246"/><rect x="6.7" width="6.7" height="14" fill="#FFFFFF"/><rect x="13.3" width="6.7" height="14" fill="#CE2B37"/></svg>`,
+  es: `<svg class="flag" viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/><rect x="4.5" y="5.4" width="2.2" height="3.2" rx="0.5" fill="#AA151B"/></svg>`,
+  fr: `<svg class="flag" viewBox="0 0 20 14"><rect width="6.7" height="14" fill="#002395"/><rect x="6.7" width="6.7" height="14" fill="#FFFFFF"/><rect x="13.3" width="6.7" height="14" fill="#ED2939"/></svg>`
+};
+
+const LANGS = [
+  { code: 'en', label: 'English', dir: 'ltr', ph: 'Search...', t: { nav_wallpaper:'Wallpaper', nav_taskbar:'Taskbar', nav_settings:'Settings', active_card:'Active', collection_card:'Collection', btn_edit:'Settings', btn_pause:'Pause', btn_resume:'Resume', btn_stop:'Stop', flt_all:'All', flt_video:'Video', flt_image:'Image', btn_add:'Add', btn_change_file:'Change File', mode_ratio:'Ratio', mode_manual:'Manual', btn_reset_crop:'Reset Crop', lbl_ratio:'Screen Ratio', lbl_pos:'Position', ratio_screen:'This screen', crop_center:'Center', crop_left:'Left', crop_right:'Right', crop_full:'Full', lbl_res:'Resolution', res_orig:'Original', lbl_speed:'Speed', btn_apply:'Apply', tb_enable:'Enable Taskbar', tb_style:'Style', tb_opacity:'Backdrop Opacity', tb_glass_tex:'Glass Texture', tb_max_en:'On Maximized', tb_max_style:'Maximized Style', tb_max_op:'Maximized Opacity', tb_text:'Text Color', tc_auto:'Auto', tc_white:'White', tc_black:'Black', tb_dock:'Dock Style', tb_dock_hide:'Auto-hide Dock', tb_border:'Hide edge border', tb_pos:'Position', pos_bottom:'Bottom', pos_top:'Top', tb_align:'Icons', set_lang:'Language', set_theme:'Theme', th_system:'System', th_light:'Light', th_dark:'Dark', set_glass_op:'Glass Opacity', set_glass_tex:'Glass Texture', set_scale:'Scale', set_fastboot:'Fast Boot at login', set_instant:'Instant Frame (no black flash)', set_pfull:'Auto-pause on Fullscreen', set_pbatt:'Auto-pause on battery', set_autostop:'Auto-stop on Windows wallpaper change', set_tray:'Close (X) to Tray', set_wall_dir:'Wallpaper Folder', set_app_dir:'App Location', set_cache:'Cache', set_reset:'Reset Settings', btn_change:'Change', btn_open:'Open', btn_clear:'Clear', btn_reset:'Reset', menu_detail:'Details', menu_delete:'Delete', det_fmt:'Format', det_size:'Size', det_loc:'Location', btn_close:'Close', btn_cancel:'Cancel', del_title:'Remove from Collection?', empty_active:'No active wallpaper', empty_wallpapers:'No wallpapers yet', empty_not_found:'Nothing found', btn_pick_folder:'Choose Folder', reset_title:'Reset all settings?', reset_desc:'Theme, language, and taskbar style will revert to default.', dock_na:'Not available while Dock Style is on' } },
+  { code: 'id', label: 'Bahasa Indonesia', dir: 'ltr', ph: 'Cari...', t: { nav_wallpaper:'Wallpaper', nav_taskbar:'Taskbar', nav_settings:'Setelan', active_card:'Active', collection_card:'Collection', btn_edit:'Setting', btn_pause:'Jeda', btn_resume:'Lanjut', btn_stop:'Matikan', flt_all:'Semua', flt_video:'Video', flt_image:'Gambar', btn_add:'Tambah', btn_change_file:'Ganti File', mode_ratio:'Rasio', mode_manual:'Manual', btn_reset_crop:'Reset Crop', lbl_ratio:'Rasio Layar', lbl_pos:'Posisi', ratio_screen:'Layar ini', crop_center:'Tengah', crop_left:'Kiri', crop_right:'Kanan', crop_full:'Penuh', lbl_res:'Resolusi', res_orig:'Asli', lbl_speed:'Kecepatan', btn_apply:'Terapkan', tb_enable:'Aktifkan Taskbar', tb_style:'Gaya', tb_opacity:'Opasitas Latar', tb_glass_tex:'Tekstur Glass', tb_max_en:'Saat Maximized', tb_max_style:'Gaya Maximized', tb_max_op:'Opasitas Maximized', tb_text:'Warna Teks', tc_auto:'Otomatis', tc_white:'Putih', tc_black:'Hitam', tb_dock:'Dock Style', tb_dock_hide:'Sembunyikan otomatis', tb_border:'Sembunyikan garis tepi', tb_pos:'Posisi', pos_bottom:'Bawah', pos_top:'Atas', tb_align:'Ikon', set_lang:'Bahasa', set_theme:'Tema', th_system:'Sistem', th_light:'Terang', th_dark:'Gelap', set_glass_op:'Opasitas Glass', set_glass_tex:'Tekstur Glass', set_scale:'Skala', set_fastboot:'Fast Boot saat login', set_instant:'Instant Frame (anti layar hitam)', set_pfull:'Auto-pause saat Fullscreen', set_pbatt:'Auto-pause saat baterai', set_autostop:'Berhenti otomatis saat ganti wallpaper Windows', set_tray:'Tutup (X) ke Tray', set_wall_dir:'Folder Wallpaper', set_app_dir:'Lokasi Aplikasi', set_cache:'Cache', set_reset:'Reset Setelan', btn_change:'Ubah', btn_open:'Buka', btn_clear:'Bersihkan', btn_reset:'Reset', menu_detail:'Detail', menu_delete:'Hapus', det_fmt:'Format', det_size:'Ukuran', det_loc:'Lokasi', btn_close:'Tutup', btn_cancel:'Batal', del_title:'Hapus dari Collection?', empty_active:'Belum ada wallpaper aktif', empty_wallpapers:'Belum ada wallpaper', empty_not_found:'Tidak ditemukan', btn_pick_folder:'Pilih Folder', reset_title:'Reset semua setelan?', reset_desc:'Tema, bahasa, dan gaya taskbar akan dikembalikan ke bawaan.', dock_na:'Tidak tersedia saat Dock Style aktif' } },
+  { code: 'zh', label: '中文', dir: 'ltr', ph: '搜索...', t: { nav_wallpaper:'壁纸', nav_taskbar:'任务栏', nav_settings:'设置', active_card:'当前壁纸', collection_card:'壁纸库', btn_edit:'设置', btn_pause:'暂停', btn_resume:'继续', btn_stop:'停止', flt_all:'全部', flt_video:'视频', flt_image:'图片', btn_add:'添加', btn_change_file:'更换文件', mode_ratio:'比例', mode_manual:'手动', btn_reset_crop:'重置裁剪', lbl_ratio:'屏幕比例', lbl_pos:'位置', ratio_screen:'当前屏幕', crop_center:'居中', crop_left:'靠左', crop_right:'靠右', crop_full:'完整', lbl_res:'分辨率', res_orig:'原始画质', lbl_speed:'速度', btn_apply:'应用', tb_enable:'启用任务栏样式', tb_style:'样式', tb_opacity:'背景透明度', tb_glass_tex:'玻璃质感', tb_max_en:'窗口最大化时', tb_max_style:'最大化样式', tb_max_op:'最大化透明度', tb_text:'文字颜色', tc_auto:'自动', tc_white:'白色', tc_black:'黑色', tb_dock:'悬浮 Dock 样式', tb_dock_hide:'自动隐藏 Dock', tb_border:'隐藏边缘线', tb_pos:'位置', pos_bottom:'底部', pos_top:'顶部', tb_align:'图标位置', set_lang:'语言', set_theme:'主题', th_system:'系统', th_light:'浅色', th_dark:'深色', set_glass_op:'毛玻璃透明度', set_glass_tex:'玻璃质感', set_scale:'缩放', set_fastboot:'开机快速启动', set_instant:'瞬间首帧（防黑屏）', set_pfull:'全屏自动暂停', set_pbatt:'电池模式自动暂停', set_autostop:'更换系统壁纸时自动停止', set_tray:'关闭时最小化到托盘', set_wall_dir:'壁纸文件夹', set_app_dir:'安装位置', set_cache:'缓存', set_reset:'重置设置', btn_change:'更改', btn_open:'打开', btn_clear:'清理', btn_reset:'重置', menu_detail:'详情', menu_delete:'删除', det_fmt:'格式', det_size:'大小', det_loc:'路径', btn_close:'关闭', btn_cancel:'取消', del_title:'从壁纸库删除？', empty_active:'暂无使用中的壁纸', empty_wallpapers:'暂无壁纸', empty_not_found:'未找到匹配项', btn_pick_folder:'选择文件夹', reset_title:'重置所有设置？', reset_desc:'主题、语言与任务栏样式将恢复默认。', dock_na:'Dock 模式下不可用' } },
+  { code: 'ja', label: '日本語', dir: 'ltr', ph: '検索...', t: { nav_wallpaper:'壁紙', nav_taskbar:'タスクバー', nav_settings:'設定', active_card:'使用中', collection_card:'コレクション', btn_edit:'設定', btn_pause:'一時停止', btn_resume:'再開', btn_stop:'停止', flt_all:'すべて', flt_video:'動画', flt_image:'画像', btn_add:'追加', btn_change_file:'ファイル変更', mode_ratio:'比率', mode_manual:'手動', btn_reset_crop:'リセット', lbl_ratio:'画面比率', lbl_pos:'位置', ratio_screen:'この画面', crop_center:'中央', crop_left:'左', crop_right:'右', crop_full:'全体', lbl_res:'解像度', res_orig:'オリジナル', lbl_speed:'再生速度', btn_apply:'適用', tb_enable:'タスクバー設定を有効化', tb_style:'スタイル', tb_opacity:'背景の不透明度', tb_glass_tex:'ガラス質感', tb_max_en:'最大化時', tb_max_style:'最大化スタイル', tb_max_op:'最大化不透明度', tb_text:'文字色', tc_auto:'自動', tc_white:'白', tc_black:'黒', tb_dock:'ドックスタイル', tb_dock_hide:'ドックを自動で隠す', tb_border:'境界線を非表示', tb_pos:'位置', pos_bottom:'下', pos_top:'上', tb_align:'アイコン', set_lang:'言語', set_theme:'テーマ', th_system:'システム', th_light:'ライト', th_dark:'ダーク', set_glass_op:'ガラス不透明度', set_glass_tex:'ガラス質感', set_scale:'表示倍率', set_fastboot:'ログイン時に高速起動', set_instant:'即時フレーム表示', set_pfull:'全画面時に自動停止', set_pbatt:'バッテリー駆動時に一時停止', set_autostop:'Windows壁紙変更時に自動終了', set_tray:'閉じる(X)でトレイへ', set_wall_dir:'壁紙フォルダ', set_app_dir:'インストール先', set_cache:'キャッシュ', set_reset:'設定をリセット', btn_change:'変更', btn_open:'開く', btn_clear:'削除', btn_reset:'リセット', menu_detail:'詳細', menu_delete:'削除', det_fmt:'形式', det_size:'サイズ', det_loc:'場所', btn_close:'閉じる', btn_cancel:'キャンセル', del_title:'コレクションから削除しますか？', empty_active:'使用中の壁紙はありません', empty_wallpapers:'壁紙がありません', empty_not_found:'見つかりませんでした', btn_pick_folder:'フォルダを選択', reset_title:'設定をリセットしますか？', reset_desc:'テーマ、言語、タスクバー設定が初期状態に戻ります。', dock_na:'ドックスタイル中は選択不可' } },
+  { code: 'ko', label: '한국어', dir: 'ltr', ph: '검색...', t: { nav_wallpaper:'배경화면', nav_taskbar:'작업 표시줄', nav_settings:'설정', active_card:'활성 배경', collection_card:'컬렉션', btn_edit:'설정', btn_pause:'일시정지', btn_resume:'재생', btn_stop:'중지', flt_all:'전체', flt_video:'비디오', flt_image:'이미지', btn_add:'추가', btn_change_file:'파일 변경', mode_ratio:'비율', mode_manual:'수동', btn_reset_crop:'초기화', lbl_ratio:'화면 비율', lbl_pos:'위치', ratio_screen:'현재 화면', crop_center:'가운데', crop_left:'왼쪽', crop_right:'오른쪽', crop_full:'전체', lbl_res:'해상도', res_orig:'원본', lbl_speed:'속도', btn_apply:'적용', tb_enable:'작업 표시줄 활성화', tb_style:'스타일', tb_opacity:'배경 불투명도', tb_glass_tex:'글래스 질감', tb_max_en:'최대화 시', tb_max_style:'최대화 스타일', tb_max_op:'최대화 불투명도', tb_text:'텍스트 색상', tc_auto:'자동', tc_white:'흰색', tc_black:'검정', tb_dock:'독 스타일', tb_dock_hide:'독 자동 숨기기', tb_border:'테두리 선 숨기기', tb_pos:'위치', pos_bottom:'아래', pos_top:'위', tb_align:'아이콘', set_lang:'언어', set_theme:'테마', th_system:'시스템', th_light:'라이트', th_dark:'다크', set_glass_op:'글래스 투명도', set_glass_tex:'글래스 질감', set_scale:'배율', set_fastboot:'로그인 시 빠른 실행', set_instant:'즉시 프레임 표시', set_pfull:'전체 화면 시 자동 일시정지', set_pbatt:'배터리 사용 시 일시정지', set_autostop:'Windows 배경 변경 시 자동 중지', set_tray:'닫기(X) 시 트레이로', set_wall_dir:'배경화면 폴더', set_app_dir:'앱 위치', set_cache:'캐시', set_reset:'설정 초기화', btn_change:'변경', btn_open:'열기', btn_clear:'비우기', btn_reset:'초기화', menu_detail:'상세 정보', menu_delete:'삭제', det_fmt:'형식', det_size:'크기', det_loc:'위치', btn_close:'닫기', btn_cancel:'취소', del_title:'컬렉션에서 삭제할까요?', empty_active:'활성 배경화면 없음', empty_wallpapers:'배경화면이 없습니다', empty_not_found:'결과가 없습니다', btn_pick_folder:'폴더 선택', reset_title:'모든 설정을 초기화할까요?', reset_desc:'테마, 언어 및 작업 표시줄 스타일이 기본값으로 돌아갑니다.', dock_na:'독 스타일에서는 사용할 수 없음' } },
+  { code: 'ru', label: 'Русский', dir: 'ltr', ph: 'Поиск...', t: { nav_wallpaper:'Обои', nav_taskbar:'Панель задач', nav_settings:'Настройки', active_card:'Активные', collection_card:'Коллекция', btn_edit:'Настройки', btn_pause:'Пауза', btn_resume:'Продолжить', btn_stop:'Стоп', flt_all:'Все', flt_video:'Видео', flt_image:'Фото', btn_add:'Добавить', btn_change_file:'Выбрать файл', mode_ratio:'Пропорции', mode_manual:'Вручную', btn_reset_crop:'Сброс', lbl_ratio:'Экран', lbl_pos:'Позиция', ratio_screen:'Этот экран', crop_center:'Центр', crop_left:'Слева', crop_right:'Справа', crop_full:'Полный', lbl_res:'Разрешение', res_orig:'Оригинал', lbl_speed:'Скорость', btn_apply:'Применить', tb_enable:'Включить стиль панели', tb_style:'Стиль', tb_opacity:'Прозрачность фона', tb_glass_tex:'Текстура стекла', tb_max_en:'При разворачивании', tb_max_style:'Стиль при разворачивании', tb_max_op:'Прозрачность при разворачивании', tb_text:'Цвет текста', tc_auto:'Авто', tc_white:'Белый', tc_black:'Чёрный', tb_dock:'Стиль Dock', tb_dock_hide:'Автоскрытие Dock', tb_border:'Скрыть границу', tb_pos:'Расположение', pos_bottom:'Снизу', pos_top:'Сверху', tb_align:'Значки', set_lang:'Язык', set_theme:'Тема', th_system:'Системная', th_light:'Светлая', th_dark:'Тёмная', set_glass_op:'Непрозрачность стекла', set_glass_tex:'Текстура стекла', set_scale:'Масштаб', set_fastboot:'Быстрый запуск при входе', set_instant:'Мгновенный кадр', set_pfull:'Пауза в полном экране', set_pbatt:'Пауза от батареи', set_autostop:'Стоп при смене обоев Windows', set_tray:'Сворачивать в трей', set_wall_dir:'Папка обоев', set_app_dir:'Папка приложения', set_cache:'Кэш', set_reset:'Сброс настроек', btn_change:'Изменить', btn_open:'Открыть', btn_clear:'Очистить', btn_reset:'Сброс', menu_detail:'Подробнее', menu_delete:'Удалить', det_fmt:'Формат', det_size:'Размер', det_loc:'Путь', btn_close:'Закрыть', btn_cancel:'Отмена', del_title:'Удалить из коллекции?', empty_active:'Нет активных обоев', empty_wallpapers:'Обоев пока нет', empty_not_found:'Ничего не найдено', btn_pick_folder:'Выбрать папку', reset_title:'Сбросить все настройки?', reset_desc:'Тема, язык и стиль панели задач вернутся к исходным.', dock_na:'Недоступно в режиме Dock' } },
+  { code: 'ar', label: 'العربية', dir: 'rtl', ph: 'بحث...', t: { nav_wallpaper:'الخلفيات', nav_taskbar:'شريط المهام', nav_settings:'الإعدادات', active_card:'النشطة', collection_card:'المجموعة', btn_edit:'الإعدادات', btn_pause:'إيقاف مؤقت', btn_resume:'استئناف', btn_stop:'إيقاف', flt_all:'الكل', flt_video:'فيديو', flt_image:'صورة', btn_add:'إضافة', btn_change_file:'تغيير الملف', mode_ratio:'النسبة', mode_manual:'يدوي', btn_reset_crop:'إعادة تعيين', lbl_ratio:'نسبة الشاشة', lbl_pos:'الموضع', ratio_screen:'هذه الشاشة', crop_center:'الوسط', crop_left:'يسار', crop_right:'يمين', crop_full:'كامل', lbl_res:'الدقة', res_orig:'الأصلية', lbl_speed:'السرعة', btn_apply:'تطبيق', tb_enable:'تفعيل شريط المهام', tb_style:'النمط', tb_opacity:'شفافية الخلفية', tb_glass_tex:'ملمس الزجاج', tb_max_en:'عند التكبير', tb_max_style:'نمط التكبير', tb_max_op:'شفافية التكبير', tb_text:'لون النص', tc_auto:'تلقائي', tc_white:'أبيض', tc_black:'أسود', tb_dock:'نمط Dock', tb_dock_hide:'إخفاء Dock تلقائياً', tb_border:'إخفاء الحد', tb_pos:'الموضع', pos_bottom:'أسفل', pos_top:'أعلى', tb_align:'الأيقونات', set_lang:'اللغة', set_theme:'المظهر', th_system:'النظام', th_light:'فاتح', th_dark:'داكن', set_glass_op:'شفافية الزجاج', set_glass_tex:'ملمس الزجاج', set_scale:'التكبير', set_fastboot:'تشغيل سريع عند الدخول', set_instant:'إطار فوري بدون شاشة سوداء', set_pfull:'إيقاف تلقائي في ملء الشاشة', set_pbatt:'إيقاف تلقائي على البطارية', set_autostop:'إيقاف عند تغيير خلفية ويندوز', set_tray:'الإغلاق إلى شريط النظام', set_wall_dir:'مجلد الخلفيات', set_app_dir:'موقع التطبيق', set_cache:'الذاكرة المؤقتة', set_reset:'إعادة ضبط الإعدادات', btn_change:'تغيير', btn_open:'فتح', btn_clear:'مسح', btn_reset:'إعادة ضبط', menu_detail:'التفاصيل', menu_delete:'حذف', det_fmt:'الصيغة', det_size:'الحجم', det_loc:'الموقع', btn_close:'إغلاق', btn_cancel:'إلغاء', del_title:'حذف من المجموعة؟', empty_active:'لا توجد خلفية نشطة', empty_wallpapers:'لا توجد خلفيات بعد', empty_not_found:'لم يتم العثور على نتائج', btn_pick_folder:'اختر مجلداً', reset_title:'إعادة ضبط كل الإعدادات؟', reset_desc:'سيتم استرجاع المظهر واللغة ونمط شريط المهام للافتراضي.', dock_na:'غير متاح مع نمط Dock' } },
+  { code: 'hi', label: 'हिन्दी', dir: 'ltr', ph: 'खोजें...', t: { nav_wallpaper:'वॉलपेपर', nav_taskbar:'टास्कबार', nav_settings:'सेटिंग्स', active_card:'सक्रिय', collection_card:'संग्रह', btn_edit:'सेटिंग्स', btn_pause:'रोकें', btn_resume:'जारी रखें', btn_stop:'बंद करें', flt_all:'सभी', flt_video:'वीडियो', flt_image:'छवि', btn_add:'जोड़ें', btn_change_file:'फ़ाइल बदलें', mode_ratio:'अनुपात', mode_manual:'मैनुअल', btn_reset_crop:'रीसेट', lbl_ratio:'स्क्रीन अनुपात', lbl_pos:'स्थिति', ratio_screen:'यह स्क्रीन', crop_center:'मध्य', crop_left:'बाएँ', crop_right:'दाएँ', crop_full:'पूर्ण', lbl_res:'रिज़ॉल्यूशन', res_orig:'मूल', lbl_speed:'गति', btn_apply:'लागू करें', tb_enable:'टास्कबार स्टाइल सक्षम करें', tb_style:'स्टाइल', tb_opacity:'पृष्ठभूमि अपारदर्शिता', tb_glass_tex:'ग्लास टेक्सचर', tb_max_en:'मैक्सिमाइज़ होने पर', tb_max_style:'मैक्सिमाइज़ स्टाइल', tb_max_op:'मैक्सिमाइज़ अपारदर्शिता', tb_text:'टेक्स्ट रंग', tc_auto:'ऑटो', tc_white:'सफ़ेद', tc_black:'काला', tb_dock:'डॉक स्टाइल', tb_dock_hide:'डॉक ऑटो-हाइड', tb_border:'किनारे की रेखा छिपाएँ', tb_pos:'स्थिति', pos_bottom:'नीचे', pos_top:'ऊपर', tb_align:'आइकन', set_lang:'भाषा', set_theme:'थीम', th_system:'सिस्टम', th_light:'लाइट', th_dark:'डार्क', set_glass_op:'ग्लास अपारदर्शिता', set_glass_tex:'ग्लास टेक्सचर', set_scale:'स्केल', set_fastboot:'लॉगिन पर तेज़ स्टार्ट', set_instant:'त्वरित फ़्रेम (काली स्क्रीन नहीं)', set_pfull:'फुलस्क्रीन पर ऑटो-पॉज़', set_pbatt:'बैटरी पर ऑटो-पॉज़', set_autostop:'विंडोज़ वॉलपेपर बदलने पर बंद', set_tray:'ट्रे में छोटा करें', set_wall_dir:'वॉलपेपर फ़ोल्डर', set_app_dir:'ऐप स्थान', set_cache:'कैश', set_reset:'सेटिंग्स रीसेट करें', btn_change:'बदलें', btn_open:'खोलें', btn_clear:'साफ़ करें', btn_reset:'रीसेट', menu_detail:'विवरण', menu_delete:'हटाएँ', det_fmt:'फ़ॉर्मेट', det_size:'आकार', det_loc:'स्थान', btn_close:'बंद करें', btn_cancel:'रद्द करें', del_title:'संग्रह से हटाएँ?', empty_active:'कोई सक्रिय वॉलपेपर नहीं', empty_wallpapers:'अभी कोई वॉलपेपर नहीं', empty_not_found:'कुछ नहीं मिला', btn_pick_folder:'फ़ोल्डर चुनें', reset_title:'सभी सेटिंग्स रीसेट करें?', reset_desc:'थीम, भाषा और टास्कबार स्टाइल डिफ़ॉल्ट पर लौट आएँगे।', dock_na:'डॉक स्टाइल में उपलब्ध नहीं' } },
+  { code: 'th', label: 'ไทย', dir: 'ltr', ph: 'ค้นหา...', t: { nav_wallpaper:'วอลเปเปอร์', nav_taskbar:'ทาสก์บาร์', nav_settings:'การตั้งค่า', active_card:'กำลังใช้งาน', collection_card:'คอลเลกชัน', btn_edit:'ตั้งค่า', btn_pause:'พัก', btn_resume:'เล่นต่อ', btn_stop:'หยุด', flt_all:'ทั้งหมด', flt_video:'วิดีโอ', flt_image:'รูปภาพ', btn_add:'เพิ่ม', btn_change_file:'เปลี่ยนไฟล์', mode_ratio:'สัดส่วน', mode_manual:'กำหนดเอง', btn_reset_crop:'รีเซ็ต', lbl_ratio:'สัดส่วนหน้าจอ', lbl_pos:'ตำแหน่ง', ratio_screen:'หน้าจอนี้', crop_center:'กลาง', crop_left:'ซ้าย', crop_right:'ขวา', crop_full:'เต็มจอ', lbl_res:'ความละเอียด', res_orig:'ต้นฉบับ', lbl_speed:'ความเร็ว', btn_apply:'ใช้งาน', tb_enable:'เปิดใช้ปรับแต่งทาสก์บาร์', tb_style:'รูปแบบ', tb_opacity:'ความทึบพื้นหลัง', tb_glass_tex:'พื้นผิวกระจก', tb_max_en:'เมื่อขยายเต็มจอ', tb_max_style:'รูปแบบเมื่อขยาย', tb_max_op:'ความทึบเมื่อขยาย', tb_text:'สีข้อความ', tc_auto:'อัตโนมัติ', tc_white:'ขาว', tc_black:'ดำ', tb_dock:'สไตล์ Dock', tb_dock_hide:'ซ่อน Dock อัตโนมัติ', tb_border:'ซ่อนเส้นขอบ', tb_pos:'ตำแหน่ง', pos_bottom:'ล่าง', pos_top:'บน', tb_align:'ไอคอน', set_lang:'ภาษา', set_theme:'ธีม', th_system:'ระบบ', th_light:'สว่าง', th_dark:'มืด', set_glass_op:'ความทึบกระจก', set_glass_tex:'พื้นผิวกระจก', set_scale:'ขนาดแสดงผล', set_fastboot:'เริ่มอัตโนมัติแบบเร็ว', set_instant:'เฟรมทันที (ไม่จอดำ)', set_pfull:'หยุดชั่วคราวเมื่อเต็มจอ', set_pbatt:'หยุดชั่วคราวเมื่อใช้แบตเตอรี่', set_autostop:'หยุดอัตโนมัติเมื่อเปลี่ยนภาพ Windows', set_tray:'ปิด (X) ไปที่ถาดระบบ', set_wall_dir:'โฟลเดอร์วอลเปเปอร์', set_app_dir:'ตำแหน่งแอป', set_cache:'แคช', set_reset:'รีเซ็ตการตั้งค่า', btn_change:'เปลี่ยน', btn_open:'เปิด', btn_clear:'ล้าง', btn_reset:'รีเซ็ต', menu_detail:'รายละเอียด', menu_delete:'ลบ', det_fmt:'รูปแบบ', det_size:'ขนาด', det_loc:'ตำแหน่ง', btn_close:'ปิด', btn_cancel:'ยกเลิก', del_title:'ลบออกจากคอลเลกชัน?', empty_active:'ยังไม่มีวอลเปเปอร์ที่ใช้งาน', empty_wallpapers:'ยังไม่มีวอลเปเปอร์', empty_not_found:'ไม่พบรายการ', btn_pick_folder:'เลือกโฟลเดอร์', reset_title:'รีเซ็ตการตั้งค่าทั้งหมด?', reset_desc:'ธีม ภาษา และรูปแบบทาสก์บาร์จะกลับเป็นค่าเริ่มต้น', dock_na:'ใช้ไม่ได้ขณะเปิดสไตล์ Dock' } },
+  { code: 'jv', label: 'ꦧꦱꦗꦮ', dir: 'ltr', ph: 'ꦒꦺꦴꦭꦺꦏ꧀...', t: { nav_wallpaper:'ꦒꦩ꧀ꦧꦂꦭꦪꦂ', nav_taskbar:'ꦠꦱ꧀ꦏ꧀ꦧꦂ', nav_settings:'ꦥꦔꦠꦸꦂ', active_card:'ꦭꦒꦶꦄꦏ꧀ꦠꦶꦥ꦳꧀', collection_card:'ꦏꦺꦴꦭꦺꦏ꧀ꦱꦶ', btn_edit:'ꦥꦔꦠꦸꦂ', btn_pause:'ꦩꦤ꧀ꦝꦼꦒ꧀', btn_resume:'ꦠꦼꦫꦸꦱ꧀', btn_stop:'ꦥꦠꦺꦤꦶ', flt_all:'ꦏꦧꦺꦃ', flt_video:'ꦮ꦳ꦶꦢꦺꦪꦺꦴ', flt_image:'ꦒꦩ꧀ꦧꦂ', btn_add:'ꦠꦩ꧀ꦧꦃ', btn_change_file:'ꦒꦤ꧀ꦠꦶ', mode_ratio:'ꦫꦱꦶꦪꦺꦴ', mode_manual:'ꦩꦤꦸꦮꦭ꧀', btn_reset_crop:'ꦧꦭꦺꦏꦏꦺ', lbl_ratio:'ꦈꦏꦸꦫꦤ꧀ ꦭꦪꦂ', lbl_pos:'ꦥꦺꦴꦱꦶꦱꦶ', ratio_screen:'ꦭꦪꦂ ꦆꦏꦶ', crop_center:'ꦠꦼꦔꦃ', crop_left:'ꦏꦶꦮ', crop_right:'ꦠꦼꦔꦼꦤ꧀', crop_full:'ꦏꦧꦺꦃ', lbl_res:'ꦫꦺꦱꦺꦴꦭꦸꦱꦶ', res_orig:'ꦄꦱ꧀ꦭꦶ', lbl_speed:'ꦏꦼꦕꦼꦥꦼꦠꦤ꧀', btn_apply:'ꦥꦱꦁ', tb_enable:'ꦄꦏ꧀ꦠꦶꦥ꦳꧀ꦏꦺ ꦠꦱ꧀ꦏ꧀ꦧꦂ', tb_style:'ꦒꦪ', tb_opacity:'ꦎꦥꦱꦶꦠꦱ꧀', tb_glass_tex:'ꦠꦺꦏ꧀ꦱ꧀ꦠꦸꦂ ꦏꦕ', tb_max_en:'ꦪꦺꦤ꧀ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_max_style:'ꦒꦪ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_max_op:'ꦎꦥꦱꦶꦠꦱ꧀ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_text:'ꦮꦂꦤ ꦠꦺꦏ꧀ꦱ꧀', tc_auto:'ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', tc_white:'ꦥꦸꦠꦶꦃ', tc_black:'ꦆꦉꦁ', tb_dock:'ꦒꦪ ꦢꦺꦴꦏ꧀', tb_dock_hide:'ꦔꦸꦩ꧀ꦥꦼꦠ꧀ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', tb_border:'ꦲꦶꦭꦁꦏꦺ ꦒꦫꦶꦱ꧀', tb_pos:'ꦥꦺꦴꦱꦶꦱꦶ', pos_bottom:'ꦔꦶꦱꦺꦴꦂ', pos_top:'ꦤ꧀ꦝꦸꦮꦸꦂ', tb_align:'ꦆꦏꦺꦴꦤ꧀', set_lang:'ꦧꦱ', set_theme:'ꦠꦺꦩ', th_system:'ꦱꦶꦱ꧀ꦠꦼꦩ꧀', th_light:'ꦥꦝꦁ', th_dark:'ꦥꦼꦠꦼꦁ', set_glass_op:'ꦎꦥꦱꦶꦠꦱ꧀ ꦏꦕ', set_glass_tex:'ꦠꦺꦏ꧀ꦱ꧀ꦠꦸꦂ ꦏꦕ', set_scale:'ꦱ꧀ꦏꦭ', set_fastboot:'ꦩ꧀ꦭꦏꦸ ꦕꦼꦥꦼꦠ꧀', set_instant:'ꦆꦤ꧀ꦱ꧀ꦠꦤ꧀ ꦥ꦳ꦿꦺꦩ꧀', set_pfull:'ꦩꦤ꧀ꦝꦼꦒ꧀ ꦥ꦳ꦸꦭ꧀ꦱ꧀ꦏꦿꦶꦤ꧀', set_pbatt:'ꦩꦤ꧀ꦝꦼꦒ꧀ ꦧꦠꦼꦫꦺ', set_autostop:'ꦩꦠꦶ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', set_tray:'ꦠꦸꦠꦸꦥ꧀ ꦩꦼꦚꦁ ꦠꦿꦪ꧀', set_wall_dir:'ꦥ꦳ꦺꦴꦭ꧀ꦢꦼꦂ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', set_app_dir:'ꦥꦥꦤ꧀ ꦄꦥ꧀ꦭꦶꦏꦱꦶ', set_cache:'ꦏꦺꦱ꧀', set_reset:'ꦧꦭꦺꦏꦏꦺ ꦥꦔꦠꦸꦂ', btn_change:'ꦒꦤ꧀ꦠꦶ', btn_open:'ꦧꦸꦏꦏ꧀', btn_clear:'ꦫꦼꦱꦶꦏꦶ', btn_reset:'ꦫꦶꦱꦺꦠ꧀', menu_detail:'ꦫꦶꦚ꧀ꦕꦶ', menu_delete:'ꦧꦸꦱꦏ꧀', det_fmt:'ꦥ꦳ꦺꦴꦂꦩꦠ꧀', det_size:'ꦈꦏꦸꦫꦤ꧀', det_loc:'ꦥꦥꦤ꧀', btn_close:'ꦠꦸꦠꦸꦥ꧀', btn_cancel:'ꦧꦠꦭ꧀', del_title:'ꦧꦸꦱꦏ꧀ ꦱꦏ ꦏꦺꦴꦭꦺꦏ꧀ꦱꦶ?', empty_active:'ꦢꦸꦫꦸꦁ ꦄꦤ ꦒꦩ꧀ꦧꦂꦭꦪꦂ ꦄꦏ꧀ꦠꦶꦥ꦳꧀', empty_wallpapers:'ꦢꦸꦫꦸꦁ ꦄꦤ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', empty_not_found:'ꦎꦫ ꦏꦼꦠꦼꦩꦸ', btn_pick_folder:'ꦥꦶꦭꦶꦃ ꦥ꦳ꦺꦴꦭ꧀ꦢꦼꦂ', reset_title:'ꦧꦭꦺꦏꦏꦺ ꦏꦧꦺꦃ ꦥꦔꦠꦸꦂ?', reset_desc:'ꦠꦺꦩ, ꦧꦱ, ꦭꦤ꧀ ꦒꦪ ꦠꦱ꧀ꦏ꧀ꦧꦂ ꦧꦏꦭ꧀ ꦧꦭꦶ ꦒꦮꦤ꧀.', dock_na:'ꦎꦫ ꦆꦱ ꦪꦺꦤ꧀ ꦒꦪ ꦢꦺꦴꦏ꧀ ꦄꦏ꧀ꦠꦶꦥ꦳꧀' } },
+  { code: 'de', label: 'Deutsch', dir: 'ltr', ph: 'Suchen...', t: { nav_wallpaper:'Hintergrund', nav_taskbar:'Taskleiste', nav_settings:'Einstellungen', active_card:'Aktiv', collection_card:'Sammlung', btn_edit:'Einstellungen', btn_pause:'Pause', btn_resume:'Weiter', btn_stop:'Stoppen', flt_all:'Alle', flt_video:'Video', flt_image:'Bild', btn_add:'Neu', btn_change_file:'Datei wählen', mode_ratio:'Format', mode_manual:'Manuell', btn_reset_crop:'Zurücksetzen', lbl_ratio:'Bildschirmformat', lbl_pos:'Position', ratio_screen:'Dieser Bildschirm', crop_center:'Mitte', crop_left:'Links', crop_right:'Rechts', crop_full:'Voll', lbl_res:'Auflösung', res_orig:'Original', lbl_speed:'Tempo', btn_apply:'Anwenden', tb_enable:'Taskleiste anpassen', tb_style:'Stil', tb_opacity:'Deckkraft', tb_glass_tex:'Glas-Textur', tb_max_en:'Bei Maximiert', tb_max_style:'Stil (Maximiert)', tb_max_op:'Deckkraft (Maximiert)', tb_text:'Textfarbe', tc_auto:'Auto', tc_white:'Weiß', tc_black:'Schwarz', tb_dock:'Dock-Stil', tb_dock_hide:'Dock automatisch ausblenden', tb_border:'Randlinie ausblenden', tb_pos:'Position', pos_bottom:'Unten', pos_top:'Oben', tb_align:'Symbole', set_lang:'Sprache', set_theme:'Design', th_system:'System', th_light:'Hell', th_dark:'Dunkel', set_glass_op:'Glas-Deckkraft', set_glass_tex:'Glas-Textur', set_scale:'Skalierung', set_fastboot:'Schnellstart bei Anmeldung', set_instant:'Sofortbild (kein Schwarz)', set_pfull:'Auto-Pause bei Vollbild', set_pbatt:'Auto-Pause im Akkubetrieb', set_autostop:'Stopp bei Windows-Bildwechsel', set_tray:'Schließen in Tray', set_wall_dir:'Wallpaper-Ordner', set_app_dir:'App-Speicherort', set_cache:'Cache', set_reset:'Einstellungen zurücksetzen', btn_change:'Ändern', btn_open:'Öffnen', btn_clear:'Leeren', btn_reset:'Zurücksetzen', menu_detail:'Details', menu_delete:'Löschen', det_fmt:'Format', det_size:'Größe', det_loc:'Pfad', btn_close:'Schließen', btn_cancel:'Abbrechen', del_title:'Aus Sammlung entfernen?', empty_active:'Kein aktiver Hintergrund', empty_wallpapers:'Noch keine Hintergründe', empty_not_found:'Nichts gefunden', btn_pick_folder:'Ordner wählen', reset_title:'Alle Einstellungen zurücksetzen?', reset_desc:'Design, Sprache und Taskleistenstil werden zurückgesetzt.', dock_na:'Im Dock-Stil nicht verfügbar' } },
+  { code: 'it', label: 'Italiano', dir: 'ltr', ph: 'Cerca...', t: { nav_wallpaper:'Sfondo', nav_taskbar:'Barra applicazioni', nav_settings:'Impostazioni', active_card:'Attivo', collection_card:'Raccolta', btn_edit:'Impostazioni', btn_pause:'Pausa', btn_resume:'Riprendi', btn_stop:'Ferma', flt_all:'Tutti', flt_video:'Video', flt_image:'Immagine', btn_add:'Aggiungi', btn_change_file:'Cambia file', mode_ratio:'Formato', mode_manual:'Manuale', btn_reset_crop:'Ripristina', lbl_ratio:'Formato schermo', lbl_pos:'Posizione', ratio_screen:'Questo schermo', crop_center:'Centro', crop_left:'Sinistra', crop_right:'Destra', crop_full:'Intero', lbl_res:'Risoluzione', res_orig:'Originale', lbl_speed:'Velocità', btn_apply:'Applica', tb_enable:'Personalizza barra', tb_style:'Stile', tb_opacity:'Opacità sfondo', tb_glass_tex:'Texture vetro', tb_max_en:'Quando massimizzata', tb_max_style:'Stile massimizzato', tb_max_op:'Opacità massimizzata', tb_text:'Colore testo', tc_auto:'Auto', tc_white:'Bianco', tc_black:'Nero', tb_dock:'Stile Dock', tb_dock_hide:'Nascondi Dock automaticamente', tb_border:'Nascondi bordo', tb_pos:'Posizione', pos_bottom:'Basso', pos_top:'Alto', tb_align:'Icone', set_lang:'Lingua', set_theme:'Tema', th_system:'Sistema', th_light:'Chiaro', th_dark:'Scuro', set_glass_op:'Opacità Glass', set_glass_tex:'Texture vetro', set_scale:'Scala', set_fastboot:'Avvio rapido all’accesso', set_instant:'Frame istantaneo', set_pfull:'Pausa automatica a schermo intero', set_pbatt:'Pausa automatica a batteria', set_autostop:'Ferma al cambio sfondo Windows', set_tray:'Chiudi nella tray', set_wall_dir:'Cartella sfondi', set_app_dir:'Posizione app', set_cache:'Cache', set_reset:'Ripristina impostazioni', btn_change:'Cambia', btn_open:'Apri', btn_clear:'Svuota', btn_reset:'Ripristina', menu_detail:'Dettagli', menu_delete:'Elimina', det_fmt:'Formato', det_size:'Dimensione', det_loc:'Percorso', btn_close:'Chiudi', btn_cancel:'Annulla', del_title:'Rimuovere dalla raccolta?', empty_active:'Nessuno sfondo attivo', empty_wallpapers:'Nessuno sfondo presente', empty_not_found:'Nessun risultato', btn_pick_folder:'Scegli cartella', reset_title:'Ripristinare tutte le impostazioni?', reset_desc:'Tema, lingua e stile della barra torneranno predefiniti.', dock_na:'Non disponibile con Stile Dock' } },
+  { code: 'es', label: 'Español', dir: 'ltr', ph: 'Buscar...', t: { nav_wallpaper:'Fondos', nav_taskbar:'Barra de tareas', nav_settings:'Ajustes', active_card:'Activo', collection_card:'Colección', btn_edit:'Ajustes', btn_pause:'Pausa', btn_resume:'Reanudar', btn_stop:'Detener', flt_all:'Todo', flt_video:'Video', flt_image:'Imagen', btn_add:'Añadir', btn_change_file:'Cambiar archivo', mode_ratio:'Formato', mode_manual:'Manual', btn_reset_crop:'Restablecer', lbl_ratio:'Formato de pantalla', lbl_pos:'Posición', ratio_screen:'Esta pantalla', crop_center:'Centro', crop_left:'Izquierda', crop_right:'Derecha', crop_full:'Completo', lbl_res:'Resolución', res_orig:'Original', lbl_speed:'Velocidad', btn_apply:'Aplicar', tb_enable:'Activar barra', tb_style:'Estilo', tb_opacity:'Opacidad del fondo', tb_glass_tex:'Textura de cristal', tb_max_en:'Al maximizar', tb_max_style:'Estilo al maximizar', tb_max_op:'Opacidad al maximizar', tb_text:'Color de texto', tc_auto:'Auto', tc_white:'Blanco', tc_black:'Negro', tb_dock:'Estilo Dock', tb_dock_hide:'Ocultar Dock automáticamente', tb_border:'Ocultar borde', tb_pos:'Posición', pos_bottom:'Abajo', pos_top:'Arriba', tb_align:'Iconos', set_lang:'Idioma', set_theme:'Tema', th_system:'Sistema', th_light:'Claro', th_dark:'Oscuro', set_glass_op:'Opacidad Glass', set_glass_tex:'Textura de cristal', set_scale:'Escala', set_fastboot:'Inicio rápido al entrar', set_instant:'Fotograma instantáneo', set_pfull:'Pausa en pantalla completa', set_pbatt:'Pausa con batería', set_autostop:'Detener al cambiar fondo de Windows', set_tray:'Cerrar (X) a la bandeja', set_wall_dir:'Carpeta de fondos', set_app_dir:'Ubicación de la app', set_cache:'Caché', set_reset:'Restablecer ajustes', btn_change:'Cambiar', btn_open:'Abrir', btn_clear:'Limpiar', btn_reset:'Restablecer', menu_detail:'Detalles', menu_delete:'Eliminar', det_fmt:'Formato', det_size:'Tamaño', det_loc:'Ubicación', btn_close:'Cerrar', btn_cancel:'Cancelar', del_title:'¿Eliminar de la colección?', empty_active:'Sin fondo activo', empty_wallpapers:'Aún no hay fondos', empty_not_found:'Sin resultados', btn_pick_folder:'Elegir carpeta', reset_title:'¿Restablecer todos los ajustes?', reset_desc:'El tema, idioma y estilo de barra volverán al valor inicial.', dock_na:'No disponible con Estilo Dock' } },
+  { code: 'fr', label: 'Français', dir: 'ltr', ph: 'Rechercher...', t: { nav_wallpaper:'Fonds', nav_taskbar:'Barre des tâches', nav_settings:'Paramètres', active_card:'Actif', collection_card:'Collection', btn_edit:'Paramètres', btn_pause:'Pause', btn_resume:'Reprendre', btn_stop:'Arrêter', flt_all:'Tous', flt_video:'Vidéo', flt_image:'Image', btn_add:'Ajouter', btn_change_file:'Changer fichier', mode_ratio:'Format', mode_manual:'Manuel', btn_reset_crop:'Réinitialiser', lbl_ratio:'Format d’écran', lbl_pos:'Position', ratio_screen:'Cet écran', crop_center:'Centre', crop_left:'Gauche', crop_right:'Droite', crop_full:'Complet', lbl_res:'Résolution', res_orig:'Originale', lbl_speed:'Vitesse', btn_apply:'Appliquer', tb_enable:'Personnaliser la barre', tb_style:'Style', tb_opacity:'Opacité du fond', tb_glass_tex:'Texture de verre', tb_max_en:'Si maximisé', tb_max_style:'Style maximisé', tb_max_op:'Opacité maximisée', tb_text:'Couleur du texte', tc_auto:'Auto', tc_white:'Blanc', tc_black:'Noir', tb_dock:'Style Dock', tb_dock_hide:'Masquer le Dock auto', tb_border:'Masquer la bordure', tb_pos:'Position', pos_bottom:'Bas', pos_top:'Haut', tb_align:'Icônes', set_lang:'Langue', set_theme:'Thème', th_system:'Système', th_light:'Clair', th_dark:'Sombre', set_glass_op:'Opacité Glass', set_glass_tex:'Texture de verre', set_scale:'Échelle', set_fastboot:'Démarrage rapide', set_instant:'Image instantanée', set_pfull:'Pause en plein écran', set_pbatt:'Pause sur batterie', set_autostop:'Arrêt si fond Windows changé', set_tray:'Fermer vers la zone', set_wall_dir:'Dossier des fonds', set_app_dir:'Emplacement de l’app', set_cache:'Cache', set_reset:'Réinitialiser les paramètres', btn_change:'Modifier', btn_open:'Ouvrir', btn_clear:'Vider', btn_reset:'Réinitialiser', menu_detail:'Détails', menu_delete:'Supprimer', det_fmt:'Format', det_size:'Taille', det_loc:'Emplacement', btn_close:'Fermer', btn_cancel:'Annuler', del_title:'Supprimer de la collection ?', empty_active:'Aucun fond actif', empty_wallpapers:'Aucun fond pour le moment', empty_not_found:'Aucun résultat', btn_pick_folder:'Choisir un dossier', reset_title:'Réinitialiser tous les paramètres ?', reset_desc:'Le thème, la langue et le style de la barre seront réinitialisés.', dock_na:'Indisponible en mode Dock' } }
+];
+const RES_TIERS = [
+  { h: 4320, label: '8K (4320p)' },
+  { h: 2160, label: '4K (2160p)' },
+  { h: 1440, label: '1440p (2K)' },
+  { h: 1080, label: '1080p (FHD)' },
+  { h: 720,  label: '720p (HD)' },
+  { h: 480,  label: '480p' },
+  { h: 360,  label: '360p' },
+  { h: 240,  label: '240p' },
+  { h: 144,  label: '144p' }
+];
+
+let ITEMS = [];
+let ACTIVE_ID = null;
+let EDIT_ID = null;
+let CUR_PAGE = 'library';
+let CUR_LANG = 'id';
+let CUR_FILTER = 'all';
+let SEARCH_Q = '';
+let PAUSED = false;
+let SCREEN_W = window.screen.width || 1920;
+let SCREEN_H = window.screen.height || 1080;
+let SCREEN_AR = SCREEN_W / SCREEN_H;
+let NATIVE_GLASS = false;
+
+let THEME_PREF = 'system';
+let GLASS_OP = 52;
+let GLASS_TEX = 'realistic';
+let UI_SCALE = 100;
+let SCALE_DRAG = false;
+
+let WALL_DIR = '';
+let WALL_DIR_IS_DEFAULT = true;
+
+let TB_POS = 'bottom';
+let TB_ALIGN = 'center';
+let TB_SYS_LIGHT = false;
+let TB_WIDGETS_ACTIVE = false;
+let TB_ENABLED = false;
+let TB_STYLE = 'clear';
+let TB_OP = 0;
+let TB_GLASS_TEX = 'realistic';
+let TB_MAX_ENABLED = false;
+let TB_MAX_STYLE = 'blur';
+let TB_MAX_OP = 0;
+let TB_PREVIEW_MAX = false;
+let TB_TEXT_COLOR = 'auto';
+let TB_DOCK_STYLE = false;
+let TB_DOCK_AUTOHIDE = false;
+let TB_HIDE_BORDER = true;
+let TB_AUTO_HIDE = false;
+
+let EDIT_CROP = { mode: 'ratio', ratio: 'orig', zoom: 1, cx: 0.5, cy: 0.5, x: 0, y: 0, w: 1, h: 1 };
+let EDIT_SPEED = 1.0;
+let EDIT_VOL = 0;
+let APPLY_BUSY = false;
+let OPEN_MENU_ID = null;
+
+function sendIpc(cmd, payload) {
+  if (window.ipc && typeof window.ipc.postMessage === 'function') {
+    window.ipc.postMessage(JSON.stringify({ cmd, payload: payload || {} }));
+  }
+}
+function sendSetting(key, val) {
+  const obj = {};
+  obj[key] = val;
+  sendIpc('set_settings', obj);
+}
+
+function getL() { return LANGS.find(x => x.code === CUR_LANG) || LANGS[1]; }
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function screenRatioText() {
+  const g = gcd(SCREEN_W, SCREEN_H);
+  const rw = Math.round(SCREEN_W / g), rh = Math.round(SCREEN_H / g);
+  return rw <= 32 ? `${rw}:${rh}` : `${SCREEN_W}×${SCREEN_H}`;
+}
+function resTag(item) {
+  if (item.h >= 4320) return '8K';
+  if (item.h >= 2160) return '4K';
+  if (item.h >= 1440) return '1440p';
+  return item.h + 'p';
+}
+function ratioValue(key, srcAR) {
+  if (key === 'screen') return SCREEN_AR;
+  if (key === '16:9') return 16 / 9;
+  if (key === '16:10') return 16 / 10;
+  if (key === '21:9') return 21 / 9;
+  if (key === '32:9') return 32 / 9;
+  if (key === '4:3') return 4 / 3;
+  if (key === '9:16') return 9 / 16;
+  return srcAR;
+}
+function getCropRect(it, crop) {
+  const srcAR = (it.w || 1920) / (it.h || 1080);
+  if (crop.mode === 'manual') {
+    const rw = Math.min(1, Math.max(0.12, crop.w || 1));
+    const rh = Math.min(1, Math.max(0.12, crop.h || 1));
+    const x = Math.min(1 - rw, Math.max(0, crop.x || 0));
+    const y = Math.min(1 - rh, Math.max(0, crop.y || 0));
+    return { x, y, rw, rh };
+  }
+  const tarAR = ratioValue(crop.ratio || 'orig', srcAR);
+  let baseW = 1, baseH = 1;
+  if (Math.abs(srcAR / tarAR - 1) > 0.005) {
+    if (srcAR > tarAR) { baseW = tarAR / srcAR; baseH = 1; }
+    else { baseW = 1; baseH = srcAR / tarAR; }
+  }
+  const z = Math.max(1, Math.min(2.5, crop.zoom || 1));
+  const rw = Math.min(1, Math.max(0.10, baseW / z));
+  const rh = Math.min(1, Math.max(0.10, baseH / z));
+  const cx = Math.min(1, Math.max(0, crop.cx ?? 0.5));
+  const cy = Math.min(1, Math.max(0, crop.cy ?? 0.5));
+  const x = Math.min(1 - rw, Math.max(0, (1 - rw) * cx));
+  const y = Math.min(1 - rh, Math.max(0, (1 - rh) * cy));
+  return { x, y, rw, rh };
+}
+function getScreenFillRect(it, crop) {
+  const srcAR = (it.w || 1920) / (it.h || 1080);
+  const r = getCropRect(it, crop || { mode: 'ratio', ratio: 'orig', zoom: 1, cx: 0.5, cy: 0.5, x: 0, y: 0, w: 1, h: 1 });
+  const cropAR = (r.rw * srcAR) / Math.max(0.001, r.rh);
+  if (Math.abs(cropAR - SCREEN_AR) <= 0.01) return r;
+  if (cropAR < SCREEN_AR) {
+    const fitH = Math.min(r.rh, Math.max(0.04, (r.rw * srcAR) / SCREEN_AR));
+    const cy = r.y + r.rh * 0.5;
+    const fitY = Math.min(r.y + r.rh - fitH, Math.max(r.y, cy - fitH * 0.5));
+    return { x: r.x, y: fitY, rw: r.rw, rh: fitH };
+  } else {
+    const fitW = Math.min(r.rw, Math.max(0.04, (r.rh * SCREEN_AR) / srcAR));
+    const cx = r.x + r.rw * 0.5;
+    const fitX = Math.min(r.x + r.rw - fitW, Math.max(r.x, cx - fitW * 0.5));
+    return { x: fitX, y: r.y, rw: fitW, rh: r.rh };
+  }
+}
+function itemDisplayThumb(it) {
+  return (it.applied && it.cropped_thumb_url) ? it.cropped_thumb_url : it.thumb_url;
+}
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+window.__onRustState = function(state) {
+  if (!state) return;
+  SCREEN_W = state.screen_w || window.screen.width || 1920;
+  SCREEN_H = state.screen_h || window.screen.height || 1080;
+  SCREEN_AR = SCREEN_W / SCREEN_H;
+  NATIVE_GLASS = !!state.native_glass;
+  document.documentElement.classList.toggle('native-glass', NATIVE_GLASS);
+
+  ITEMS = Array.isArray(state.items) ? state.items : [];
+  ACTIVE_ID = state.active_id || null;
+  PAUSED = !!state.paused;
+
+  const s = state.settings || {};
+  if (s.language && s.language !== CUR_LANG) {
+    CUR_LANG = s.language;
+    applyLangDOM();
+  }
+  THEME_PREF = s.theme || 'system';
+  GLASS_OP = s.glass_opacity ?? 52;
+  GLASS_TEX = (s.glass_texture === 'natural' || s.glass_texture === 'soft') ? s.glass_texture : 'realistic';
+  UI_SCALE = s.ui_scale ?? 100;
+  document.getElementById('scaleSl').value = UI_SCALE;
+  document.getElementById('scaleV').textContent = UI_SCALE + '%';
+  applyThemeDOM();
+
+  document.getElementById('swFastBoot').checked = !!s.fast_boot;
+  document.getElementById('swInstant').checked = !!s.instant_frame;
+  document.getElementById('swPFull').checked = !!s.pause_fullscreen;
+  document.getElementById('swPBatt').checked = !!s.pause_battery;
+  document.getElementById('swAutoStop').checked = !!s.auto_stop_on_win_change;
+  document.getElementById('swTray').checked = !!s.close_to_tray;
+  syncSettingsDeps();
+  WALL_DIR = state.wallpaper_dir || '';
+  WALL_DIR_IS_DEFAULT = !!state.wallpaper_dir_is_default;
+  document.getElementById('setWallDirTxt').textContent = WALL_DIR_IS_DEFAULT && WALL_DIR
+    ? `${WALL_DIR} (Default)`
+    : WALL_DIR;
+  document.getElementById('setAppDirTxt').textContent = state.app_dir || '';
+  document.getElementById('setCacheTxt').textContent = state.cache_size || '0 B';
+
+  EDIT_SPEED = s.active_speed || 1.0;
+  EDIT_VOL = s.active_volume || 0;
+
+  // Sync live detected Windows 10/11 Taskbar placement + saved transparency style
+  const lt = state.live_taskbar || {};
+  const tb = s.taskbar || {};
+  TB_POS = lt.edge || 'bottom';
+  TB_ALIGN = lt.align || 'center';
+  TB_SYS_LIGHT = !!lt.system_light;
+  TB_WIDGETS_ACTIVE = !!lt.widgets_active;
+  TB_AUTO_HIDE = !!lt.auto_hide;
+  TB_ENABLED = !!tb.enabled;
+  TB_DOCK_STYLE = !!tb.dock_style;
+  TB_DOCK_AUTOHIDE = !!tb.dock_autohide;
+  TB_STYLE = tb.style || 'clear';
+  TB_OP = tb.opacity ?? 0;
+  TB_GLASS_TEX = (tb.glass_texture === 'natural' || tb.glass_texture === 'soft') ? tb.glass_texture : 'realistic';
+  TB_MAX_ENABLED = !!tb.maximized_enabled;
+  TB_MAX_STYLE = tb.maximized_style || 'blur';
+  TB_MAX_OP = tb.maximized_opacity ?? 0;
+  TB_TEXT_COLOR = tb.text_color || 'auto';
+  TB_HIDE_BORDER = tb.hide_border !== false;
+  if (TB_DOCK_STYLE) {
+    if (TB_STYLE === 'clear') { TB_STYLE = 'glass'; if (TB_OP === 0) TB_OP = 36; }
+    if (TB_MAX_STYLE === 'clear') { TB_MAX_STYLE = 'acrylic'; if (TB_MAX_OP === 0) TB_MAX_OP = 50; }
+  }
+
+  const sc = document.getElementById('tbScene');
+  sc.classList.remove('pos-bottom', 'pos-top', 'pos-left', 'pos-right');
+  sc.classList.add('pos-' + TB_POS);
+  document.getElementById('tbEnable').checked = TB_ENABLED;
+  document.getElementById('tbOp').value = TB_OP;
+  document.getElementById('tbMaxEnable').checked = TB_MAX_ENABLED;
+  document.getElementById('tbMaxOp').value = TB_MAX_OP;
+  document.getElementById('tbDock').checked = TB_DOCK_STYLE;
+  document.getElementById('tbDockHide').checked = TB_DOCK_AUTOHIDE;
+  document.getElementById('tbLine').checked = TB_HIDE_BORDER;
+  syncTbControls();
+  renderTb();
+
+  renderActive();
+  renderCollection();
+  if (CUR_PAGE === 'editor' && EDIT_ID) {
+    const cur = ITEMS.find(x => x.id === EDIT_ID);
+    if (!cur) go('library');
+  }
+};
+
+window.__onLiveTaskbar = function(lt) {
+  if (!lt) return;
+  TB_POS = lt.edge || 'bottom';
+  TB_ALIGN = lt.align || 'center';
+  TB_SYS_LIGHT = !!lt.system_light;
+  TB_WIDGETS_ACTIVE = !!lt.widgets_active;
+  TB_AUTO_HIDE = !!lt.auto_hide;
+  const sc = document.getElementById('tbScene');
+  if (sc) {
+    sc.classList.remove('pos-bottom', 'pos-top', 'pos-left', 'pos-right');
+    sc.classList.add('pos-' + TB_POS);
+  }
+  renderTb();
+};
+
+window.__onChangeFile = function(id) {
+  if (id) openEditor(id);
+};
+
+function resetApplyBtn() {
+  APPLY_BUSY = false;
+  const btn = document.getElementById('btnApply');
+  const txt = document.getElementById('btnApplyTxt');
+  if (btn) btn.disabled = false;
+  if (txt) txt.textContent = getL().t.btn_apply;
+}
+
+window.__onApplyDone = function(ok, err) {
+  resetApplyBtn();
+  if (ok) {
+    stopEditorVideo();
+    go('library');
+  } else if (err) {
+    alert(err);
+  }
+};
+
+function setFilter(flt, btn) {
+  CUR_FILTER = flt;
+  if (btn) pickSeg(btn);
+  renderCollection();
+}
+function onSearch(val) {
+  SEARCH_Q = (val || '').trim().toLowerCase();
+  renderCollection();
+}
+function stopActive() {
+  sendIpc('stop_wallpaper');
+}
+function toggleP() {
+  if (!ACTIVE_ID) return;
+  PAUSED = !PAUSED;
+  renderActive();
+  sendIpc('toggle_pause');
+}
+function quickApply(id) {
+  sendIpc('quick_play', { id });
+}
+
+function startHoverVideo(vid, it) {
+  if (!vid || !it || it.kind !== 'video') return;
+  if (it.applied && it.crop) {
+    const r = getScreenFillRect(it, it.crop);
+    vid.style.inset = 'auto';
+    vid.style.width = (100 / r.rw).toFixed(3) + '%';
+    vid.style.height = (100 / r.rh).toFixed(3) + '%';
+    vid.style.left = (-(r.x / r.rw) * 100).toFixed(3) + '%';
+    vid.style.top = (-(r.y / r.rh) * 100).toFixed(3) + '%';
+    vid.style.objectFit = 'fill';
+  } else {
+    vid.style.inset = '0';
+    vid.style.width = '100%';
+    vid.style.height = '100%';
+    vid.style.left = '0';
+    vid.style.top = '0';
+    vid.style.objectFit = 'cover';
+    vid.style.objectPosition = '50% 50%';
+  }
+  vid.onplaying = () => vid.classList.add('playing');
+  vid.onerror = () => vid.classList.remove('playing');
+  const url = `http://altwall.localhost/media/${it.id}`;
+  if (vid.getAttribute('src') !== url) vid.src = url;
+  vid.currentTime = 0;
+  vid.play().catch(() => {});
+}
+function stopHoverVideo(vid) {
+  if (!vid) return;
+  vid.classList.remove('playing');
+  vid.onplaying = null;
+  try { vid.pause(); } catch (_) {}
+  vid.removeAttribute('src');
+  try { vid.load(); } catch (_) {}
+}
+function playActHover() {
+  const it = ACTIVE_ID ? ITEMS.find(x => x.id === ACTIVE_ID) : null;
+  startHoverVideo(document.getElementById('actVid'), it);
+}
+function stopActHover() {
+  stopHoverVideo(document.getElementById('actVid'));
+}
+function playTileHover(el, id) {
+  const it = ITEMS.find(x => x.id === id);
+  startHoverVideo(el.querySelector('.hover-vid'), it);
+}
+function stopTileHover(el) {
+  stopHoverVideo(el.querySelector('.hover-vid'));
+}
+
+function renderActive() {
+  stopActHover();
+  const it = ACTIVE_ID ? ITEMS.find(x => x.id === ACTIVE_ID) : null;
+  const L = getL();
+  const cardEl = document.getElementById('activeCard');
+  const thumbBox = document.querySelector('.active-thumb');
+  const bEdit = document.getElementById('btnActEdit');
+  const bPause = document.getElementById('btnPause');
+  const bStop = document.getElementById('btnStop');
+  if (cardEl) cardEl.classList.toggle('is-on', !!it);
+  if (!it) {
+    if (thumbBox) thumbBox.classList.add('off');
+    document.getElementById('actName').textContent = '—';
+    document.getElementById('actMeta').textContent = '—';
+    if (bEdit) bEdit.disabled = true;
+    if (bPause) bPause.disabled = true;
+    if (bStop) bStop.disabled = true;
+    const fallbackSrc = window.ipc
+      ? 'http://altwall.localhost/win-wallpaper'
+      : (ITEMS[0] ? itemDisplayThumb(ITEMS[0]) : '');
+    if (fallbackSrc) {
+      const tbBg = document.getElementById('tbSceneBg');
+      if (tbBg && tbBg.getAttribute('src') !== fallbackSrc) tbBg.src = fallbackSrc;
+      const gwBg = document.getElementById('glassWallImg');
+      if (gwBg && gwBg.getAttribute('src') !== fallbackSrc) gwBg.src = fallbackSrc;
+    }
+    return;
+  }
+  if (thumbBox) thumbBox.classList.remove('off');
+  if (bEdit) bEdit.disabled = false;
+  if (bPause) bPause.disabled = false;
+  if (bStop) bStop.disabled = false;
+  const qLabel = it.chosen_h ? `${it.chosen_h}p` : L.t.res_orig;
+  const rLabel = it.crop.mode === 'manual' ? 'Manual' : (it.crop.ratio === 'screen' ? screenRatioText() : (it.crop.ratio === 'orig' ? L.t.res_orig : it.crop.ratio));
+  const src = itemDisplayThumb(it);
+  document.getElementById('actThumb').src = src;
+  const tbBg = document.getElementById('tbSceneBg');
+  if (tbBg) tbBg.src = src;
+  const gwBg = document.getElementById('glassWallImg');
+  if (gwBg) gwBg.src = src;
+  document.getElementById('actName').textContent = it.name;
+  const fpsPart = it.fps ? ` · ${it.fps} fps` : '';
+  document.getElementById('actMeta').textContent = `${it.w}×${it.h} · ${rLabel}${fpsPart} · ${qLabel} · ${it.size}`;
+  document.getElementById('pauseTxt').textContent = PAUSED ? L.t.btn_resume : L.t.btn_pause;
+  document.getElementById('pauseIco').innerHTML = PAUSED
+    ? '<path d="M7 4.5v15l13-7.5L7 4.5z"/>'
+    : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+}
+
+function renderCollection() {
+  const L = getL();
+  const g = document.getElementById('colGrid');
+  if (ITEMS.length === 0) {
+    const sub = WALL_DIR_IS_DEFAULT
+      ? `${escHtml(WALL_DIR)} (Default)`
+      : escHtml(WALL_DIR);
+    g.innerHTML = `<div class="col-empty">
+      <div>${escHtml(L.t.empty_wallpapers)}</div>
+      <div class="col-empty-sub">${sub}</div>
+      <div class="col-empty-act">
+        <button class="btn-sec" onclick="sendIpc('change_folder')">${escHtml(L.t.btn_pick_folder)}</button>
+        <button class="btn-primary" onclick="sendIpc('add_files')">+ ${escHtml(L.t.btn_add)}</button>
+      </div>
+    </div>`;
+    return;
+  }
+  const filtered = ITEMS.filter(it => {
+    const okFlt = (CUR_FILTER === 'all') || (it.kind === CUR_FILTER);
+    const okQ = !SEARCH_Q || it.name.toLowerCase().includes(SEARCH_Q);
+    return okFlt && okQ;
+  });
+  if (filtered.length === 0) {
+    g.innerHTML = `<div class="col-empty">${escHtml(L.t.empty_not_found)}</div>`;
+    return;
+  }
+  g.innerHTML = filtered.map(it => `
+    <div class="tile ${it.id === ACTIVE_ID ? 'is-active' : ''}" onclick="openEditor('${it.id}')">
+      <div class="thumb" onmouseenter="playTileHover(this,'${it.id}')" onmouseleave="stopTileHover(this)">
+        <img src="${itemDisplayThumb(it)}" alt="" loading="lazy">
+        ${it.kind === 'video' ? '<video class="hover-vid" muted loop playsinline preload="none"></video>' : ''}
+        <div class="thumb-hover">
+          <button class="fab-sm" onclick="event.stopPropagation(); openEditor('${it.id}')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>${escHtml(L.t.btn_edit)}</span>
+          </button>
+          <button class="fab-play" onclick="event.stopPropagation(); quickApply('${it.id}')" title="Play">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="margin-inline-start:1px"><path d="M7 4.5v15l13-7.5L7 4.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="tile-meta">
+        <div class="tile-info">
+          <div class="tile-title">${escHtml(it.name)}</div>
+          <span class="tile-sub">${resTag(it)} · ${escHtml(it.size)}</span>
+        </div>
+        <div class="more-wrap" onclick="event.stopPropagation()">
+          <button class="more-btn ${OPEN_MENU_ID === it.id ? 'open' : ''}" onclick="toggleMenu('${it.id}')" title="...">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+          </button>
+          <div class="pop-menu ${OPEN_MENU_ID === it.id ? 'open' : ''}">
+            <button class="pop-item" onclick="showDetail('${it.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span>${escHtml(L.t.menu_detail)}</span>
+            </button>
+            <button class="pop-item danger" onclick="askDelete('${it.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+              <span>${escHtml(L.t.menu_delete)}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleMenu(id) {
+  OPEN_MENU_ID = (OPEN_MENU_ID === id) ? null : id;
+  renderCollection();
+}
+function closeMenus() {
+  if (OPEN_MENU_ID !== null) { OPEN_MENU_ID = null; renderCollection(); }
+  const dd = document.getElementById('langDd');
+  if (dd) dd.classList.remove('open');
+}
+function toggleLangDd() {
+  const dd = document.getElementById('langDd');
+  const willOpen = !dd.classList.contains('open');
+  closeMenus();
+  if (willOpen) dd.classList.add('open');
+}
+function closeModals() {
+  document.getElementById('detailModal').classList.remove('open');
+  document.getElementById('delModal').classList.remove('open');
+  const rm = document.getElementById('resetModal');
+  if (rm) rm.classList.remove('open');
+}
+function askResetSettings() {
+  closeMenus();
+  const rm = document.getElementById('resetModal');
+  if (rm) rm.classList.add('open');
+}
+function confirmResetSettings() {
+  closeModals();
+  sendIpc('reset_settings');
+}
+function syncSettingsDeps() {
+  const fb = document.getElementById('swFastBoot');
+  const rowInst = document.getElementById('rowInstant');
+  if (fb && rowInst) rowInst.classList.toggle('is-disabled', !fb.checked);
+}
+function onFastBootChange(on) {
+  syncSettingsDeps();
+  sendSetting('fast_boot', !!on);
+}
+function showDetail(id) {
+  closeMenus();
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) return;
+  document.getElementById('detTitle').textContent = it.name;
+  document.getElementById('detImg').src = itemDisplayThumb(it);
+  document.getElementById('detRes').textContent = `${it.w} × ${it.h} (${resTag(it)})`;
+  document.getElementById('detFps').textContent = it.fps ? `${it.fps} fps` : '—';
+  document.getElementById('detFmt').textContent = it.fmt || 'MP4';
+  document.getElementById('detSize').textContent = it.size;
+  document.getElementById('detPath').textContent = it.path;
+  document.getElementById('detEditBtn').onclick = () => { closeModals(); openEditor(it.id); };
+  document.getElementById('detailModal').classList.add('open');
+}
+function askDelete(id) {
+  closeMenus();
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) return;
+  document.getElementById('delName').textContent = it.name;
+  document.getElementById('delConfirmBtn').onclick = () => {
+    closeModals();
+    sendIpc('delete_item', { id });
+  };
+  document.getElementById('delModal').classList.add('open');
+}
+window.addEventListener('click', closeMenus);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenus(); closeModals(); } });
+
+function populateResolution(item) {
+  const field = document.getElementById('resField');
+  const sel = document.getElementById('resSelect');
+  const L = getL();
+  const lower = RES_TIERS.filter(r => r.h < item.h);
+  if (item.kind !== 'video' || lower.length === 0) {
+    field.style.display = 'none';
+    sel.innerHTML = '';
+    return;
+  }
+  field.style.display = 'flex';
+  const opts = [`<option value="0">${L.t.res_orig} (${item.w}×${item.h})</option>`]
+    .concat(lower.map(r => `<option value="${r.h}">${r.label}</option>`));
+  sel.innerHTML = opts.join('');
+  sel.value = String(item.chosen_h || 0);
+}
+
+function populateRatios() {
+  const L = getL();
+  const sel = document.getElementById('ratioSelect');
+  const cur = EDIT_CROP.ratio || 'orig';
+  sel.innerHTML = [
+    `<option value="screen">${L.t.ratio_screen} (${screenRatioText()})</option>`,
+    `<option value="16:9">16:9 (Widescreen)</option>`,
+    `<option value="16:10">16:10 (Laptop)</option>`,
+    `<option value="21:9">21:9 (Ultrawide)</option>`,
+    `<option value="32:9">32:9 (Super Ultrawide)</option>`,
+    `<option value="4:3">4:3</option>`,
+    `<option value="9:16">9:16 (Portrait)</option>`,
+    `<option value="orig">${L.t.res_orig} (${L.t.crop_full})</option>`
+  ].join('');
+  sel.value = cur;
+}
+
+function syncCropModeUI() {
+  const isMan = EDIT_CROP.mode === 'manual';
+  document.getElementById('cmRatio').classList.toggle('active', !isMan);
+  document.getElementById('cmManual').classList.toggle('active', isMan);
+  document.getElementById('ratioControls').style.display = isMan ? 'none' : 'flex';
+  document.getElementById('manualControls').style.display = isMan ? 'flex' : 'none';
+  document.getElementById('cb').classList.toggle('mode-ratio', !isMan);
+}
+
+function setCropMode(mode) {
+  const it = ITEMS.find(x => x.id === EDIT_ID);
+  if (!it) return;
+  if (mode === 'manual' && EDIT_CROP.mode !== 'manual') {
+    const r = getCropRect(it, EDIT_CROP);
+    EDIT_CROP.mode = 'manual';
+    EDIT_CROP.x = r.x; EDIT_CROP.y = r.y; EDIT_CROP.w = r.rw; EDIT_CROP.h = r.rh;
+  } else if (mode === 'ratio' && EDIT_CROP.mode !== 'ratio') {
+    EDIT_CROP.mode = 'ratio';
+    const cx = EDIT_CROP.x + EDIT_CROP.w / 2;
+    EDIT_CROP.cx = Math.min(1, Math.max(0, cx));
+    EDIT_CROP.cy = 0.5;
+  }
+  syncCropModeUI();
+  updateCropBox();
+}
+function onRatioChange() {
+  EDIT_CROP.ratio = document.getElementById('ratioSelect').value;
+  EDIT_CROP.cx = 0.5; EDIT_CROP.cy = 0.5;
+  updateCropBox();
+}
+function onZoomChange(val) {
+  EDIT_CROP.zoom = parseFloat(val) || 1;
+  document.getElementById('zoomV').textContent = EDIT_CROP.zoom.toFixed(2) + '×';
+  updateCropBox();
+}
+function resetManualCrop() {
+  EDIT_CROP.x = 0; EDIT_CROP.y = 0; EDIT_CROP.w = 1; EDIT_CROP.h = 1;
+  updateCropBox();
+}
+function updateCropBox() {
+  const it = ITEMS.find(x => x.id === EDIT_ID);
+  if (!it) return;
+  const r = getCropRect(it, EDIT_CROP);
+  const cb = document.getElementById('cb');
+  cb.style.left = (r.x * 100).toFixed(3) + '%';
+  cb.style.top = (r.y * 100).toFixed(3) + '%';
+  cb.style.width = (r.rw * 100).toFixed(3) + '%';
+  cb.style.height = (r.rh * 100).toFixed(3) + '%';
+  const pw = Math.round(r.rw * it.w), ph = Math.round(r.rh * it.h);
+  const dim = `${pw} × ${ph}`;
+  document.getElementById('cropDim').textContent = dim;
+  document.getElementById('manDim').textContent = dim;
+  const posField = document.getElementById('edPosField');
+  if (posField) {
+    const fullFrame = r.rw >= 0.995 && r.rh >= 0.995;
+    posField.classList.toggle('is-disabled', fullFrame);
+    posField.querySelectorAll('button').forEach(b => { b.disabled = fullFrame; });
+  }
+}
+
+function syncEditorFields() {
+  const it = ITEMS.find(x => x.id === EDIT_ID);
+  if (!it) return;
+  const isVid = it.kind === 'video';
+  const isGif = it.kind === 'gif';
+  const spdF = document.getElementById('edSpeedField');
+  const volF = document.getElementById('edVolField');
+  if (spdF) spdF.style.display = (isVid || isGif) ? 'flex' : 'none';
+  if (volF) volF.style.display = isVid ? 'flex' : 'none';
+  const resF = document.getElementById('resField');
+  if (resF) {
+    const lower = RES_TIERS.filter(r => r.h < it.h);
+    resF.style.display = (isVid && lower.length > 0) ? 'flex' : 'none';
+  }
+}
+
+function fmtTime(s) {
+  if (!isFinite(s) || s < 0) return '00:00';
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+}
+function stopEditorVideo() {
+  const vid = document.getElementById('edVideo');
+  if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); vid.style.display = 'none'; }
+}
+function toggleEdPlay() {
+  const vid = document.getElementById('edVideo');
+  if (!vid || vid.style.display === 'none') return;
+  if (vid.paused) vid.play().catch(()=>{}); else vid.pause();
+  syncEdPlayIcon();
+}
+function syncEdPlayIcon() {
+  const vid = document.getElementById('edVideo');
+  const ico = document.getElementById('edPlayIco');
+  if (!ico || !vid) return;
+  ico.innerHTML = vid.paused
+    ? '<path d="M7 4.5v15l13-7.5L7 4.5z"/>'
+    : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+}
+function seekEdVideo(v) {
+  const vid = document.getElementById('edVideo');
+  if (vid && isFinite(vid.duration) && vid.duration > 0) {
+    vid.currentTime = parseFloat(v) || 0;
+  }
+}
+function onSpeedInput(v) {
+  EDIT_SPEED = parseFloat(v) || 1.0;
+  document.getElementById('spdV').textContent = EDIT_SPEED.toFixed(2) + '×';
+  const vid = document.getElementById('edVideo');
+  if (vid) vid.playbackRate = EDIT_SPEED;
+  if (EDIT_ID && EDIT_ID === ACTIVE_ID) sendIpc('set_speed', { speed: EDIT_SPEED });
+}
+function onVolInput(v) {
+  EDIT_VOL = parseInt(v, 10) || 0;
+  document.getElementById('volV').textContent = EDIT_VOL === 0 ? 'Mute' : EDIT_VOL + '%';
+  if (EDIT_ID && EDIT_ID === ACTIVE_ID) sendIpc('set_volume', { volume: EDIT_VOL });
+}
+
+function openEditor(id) {
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) return;
+  resetApplyBtn();
+  EDIT_ID = it.id;
+  EDIT_CROP = { ...(it.crop || { mode: 'ratio', ratio: 'orig', zoom: 1, cx: 0.5, cy: 0.5, x: 0, y: 0, w: 1, h: 1 }) };
+  document.getElementById('edName').textContent = it.name;
+  document.getElementById('edRes').textContent = ` · ${it.w}×${it.h}`;
+
+  const stg = document.getElementById('stage');
+  stg.classList.toggle('portrait', it.h > it.w);
+  const img = document.getElementById('edThumb');
+  const vid = document.getElementById('edVideo');
+  const tl = document.getElementById('edTimeline');
+
+  img.src = it.thumb_url;
+  img.style.display = 'block';
+  stopEditorVideo();
+
+  if (it.kind === 'video') {
+    tl.style.display = 'flex';
+    vid.src = `http://altwall.localhost/media/${it.id}`;
+    vid.playbackRate = EDIT_SPEED;
+    vid.onloadedmetadata = () => {
+      document.getElementById('edSeek').max = vid.duration || 10;
+      document.getElementById('edTime').textContent = `00:00 / ${fmtTime(vid.duration)}`;
+    };
+    vid.oncanplay = () => {
+      img.style.display = 'none';
+      vid.style.display = 'block';
+      vid.play().catch(()=>{});
+      syncEdPlayIcon();
+    };
+    vid.ontimeupdate = () => {
+      if (!isFinite(vid.duration)) return;
+      document.getElementById('edSeek').value = vid.currentTime;
+      document.getElementById('edTime').textContent = `${fmtTime(vid.currentTime)} / ${fmtTime(vid.duration)}`;
+    };
+    vid.onerror = () => {
+      vid.style.display = 'none';
+      img.style.display = 'block';
+      tl.style.display = 'none';
+    };
+  } else {
+    tl.style.display = 'none';
+  }
+
+  document.getElementById('zoomSl').value = EDIT_CROP.zoom || 1;
+  document.getElementById('zoomV').textContent = (EDIT_CROP.zoom || 1).toFixed(2) + '×';
+  document.getElementById('spdSl').value = EDIT_SPEED;
+  document.getElementById('spdV').textContent = EDIT_SPEED.toFixed(2) + '×';
+  document.getElementById('volSl').value = EDIT_VOL;
+  document.getElementById('volV').textContent = EDIT_VOL === 0 ? 'Mute' : EDIT_VOL + '%';
+  const curPos = (EDIT_CROP.cx ?? 0.5) <= 0.15 ? 'left' : ((EDIT_CROP.cx ?? 0.5) >= 0.85 ? 'right' : 'center');
+  document.querySelectorAll('#posSeg button').forEach(b => b.classList.toggle('active', b.dataset.pos === curPos));
+
+  populateRatios();
+  populateResolution(it);
+  syncCropModeUI();
+  syncEditorFields();
+  updateCropBox();
+
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.getElementById('p-editor').classList.add('active');
+  CUR_PAGE = 'editor';
+  updateTopTitle();
+}
+
+function applyEditor() {
+  if (APPLY_BUSY || !EDIT_ID) return;
+  const sel = document.getElementById('resSelect');
+  const chosenH = sel.options.length ? (parseInt(sel.value, 10) || 0) : 0;
+  APPLY_BUSY = true;
+  const btn = document.getElementById('btnApply');
+  const txt = document.getElementById('btnApplyTxt');
+  if (btn) btn.disabled = true;
+  if (txt) txt.textContent = '...';
+
+  sendIpc('apply_wallpaper', {
+    id: EDIT_ID,
+    crop: EDIT_CROP,
+    chosen_h: chosenH,
+    target: 'desktop',
+    speed: EDIT_SPEED,
+    volume: EDIT_VOL
+  });
+}
+
+function updateTopTitle() {
+  const L = getL();
+  const map = { library: L.t.nav_wallpaper, editor: L.t.btn_edit, taskbar: L.t.nav_taskbar, settings: L.t.nav_settings };
+  document.getElementById('topTitle').textContent = map[CUR_PAGE] || L.t.nav_wallpaper;
+}
+
+function renderLangGrid() {
+  const L = getL();
+  document.getElementById('langCur').innerHTML = `${FLAGS[L.code]}<span>${L.label}</span>`;
+  document.getElementById('langMenu').innerHTML = LANGS.map(l => `
+    <button class="lang-opt ${l.code === CUR_LANG ? 'active' : ''}" onclick="setLang('${l.code}')">
+      <span class="lang-opt-left">${FLAGS[l.code]}<span>${l.label}</span></span>
+      ${l.code === CUR_LANG ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
+    </button>
+  `).join('');
+}
+
+function applyLangDOM() {
+  const L = getL();
+  document.documentElement.lang = L.code;
+  document.documentElement.dir = L.dir;
+  document.getElementById('searchPh').placeholder = L.ph;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (L.t[k]) el.textContent = L.t[k];
+  });
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    const lbl = btn.querySelector('.nav-lbl');
+    if (lbl) btn.title = lbl.textContent;
+  });
+  updateTopTitle();
+  renderLangGrid();
+  syncTbControls();
+}
+
+function setLang(code) {
+  CUR_LANG = code;
+  applyLangDOM();
+  document.getElementById('langDd').classList.remove('open');
+  sendSetting('language', CUR_LANG);
+  renderActive();
+  renderCollection();
+  if (CUR_PAGE === 'editor' && EDIT_ID) {
+    const it = ITEMS.find(x => x.id === EDIT_ID);
+    if (it) { populateRatios(); populateResolution(it); }
+  }
+}
+
+function go(p) {
+  if (CUR_PAGE === 'editor' && p !== 'editor') {
+    stopEditorVideo();
+    resetApplyBtn();
+  }
+  CUR_PAGE = p;
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.p === p));
+  document.getElementById('p-' + p).classList.add('active');
+  updateTopTitle();
+  if (p === 'taskbar') sendIpc('refresh_taskbar_env');
+}
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.style.width = '';
+  sb.classList.toggle('collapsed');
+}
+
+(function initSidebarResize() {
+  const sb = document.getElementById('sidebar');
+  const res = document.getElementById('resizer');
+  let drag = false;
+  res.addEventListener('mousedown', (e) => { drag = true; e.preventDefault(); });
+  window.addEventListener('mousemove', (e) => {
+    if (!drag) return;
+    const isRtl = document.documentElement.dir === 'rtl';
+    const w = (isRtl ? (window.innerWidth - e.clientX) : e.clientX) - 16;
+    if (w < 110) { sb.style.width = ''; sb.classList.add('collapsed'); }
+    else { sb.classList.remove('collapsed'); sb.style.width = Math.min(280, Math.max(168, w)) + 'px'; }
+  });
+  window.addEventListener('mouseup', () => { drag = false; });
+})();
+
+function pickSeg(btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+function setPos(pos, btn) {
+  pickSeg(btn);
+  if (pos === 'left') EDIT_CROP.cx = 0;
+  else if (pos === 'right') EDIT_CROP.cx = 1;
+  else { EDIT_CROP.cx = 0.5; EDIT_CROP.cy = 0.5; }
+  updateCropBox();
+}
+
+(function initCropDrag() {
+  const cb = document.getElementById('cb');
+  const stage = document.getElementById('stage');
+  let act = null, sx = 0, sy = 0, st = null;
+
+  cb.addEventListener('mousedown', (e) => {
+    const h = e.target.closest('.ch');
+    act = h ? h.dataset.h : 'move';
+    sx = e.clientX; sy = e.clientY;
+    const it = ITEMS.find(x => x.id === EDIT_ID);
+    if (!it) return;
+    const r = getCropRect(it, EDIT_CROP);
+    st = { x: r.x, y: r.y, w: r.rw, h: r.rh, cx: EDIT_CROP.cx, cy: EDIT_CROP.cy, zoom: EDIT_CROP.zoom || 1, baseW: r.rw * (EDIT_CROP.zoom || 1), baseH: r.rh * (EDIT_CROP.zoom || 1) };
+    e.preventDefault();
+    e.stopPropagation();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!act || !st) return;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dx = (e.clientX - sx) / rect.width;
+    const dy = (e.clientY - sy) / rect.height;
+
+    if (EDIT_CROP.mode === 'manual') {
+      const MIN = 0.12;
+      if (act === 'move') {
+        EDIT_CROP.x = Math.min(1 - st.w, Math.max(0, st.x + dx));
+        EDIT_CROP.y = Math.min(1 - st.h, Math.max(0, st.y + dy));
+      } else {
+        let l = st.x, t = st.y, r = st.x + st.w, b = st.y + st.h;
+        if (act.includes('w')) l = Math.min(r - MIN, Math.max(0, st.x + dx));
+        if (act.includes('e')) r = Math.max(l + MIN, Math.min(1, st.x + st.w + dx));
+        if (act.includes('n')) t = Math.min(b - MIN, Math.max(0, st.y + dy));
+        if (act.includes('s')) b = Math.max(t + MIN, Math.min(1, st.y + st.h + dy));
+        EDIT_CROP.x = l; EDIT_CROP.y = t; EDIT_CROP.w = r - l; EDIT_CROP.h = b - t;
+      }
+      updateCropBox();
+      return;
+    }
+
+    if (act === 'move') {
+      const spanX = 1 - st.w;
+      const spanY = 1 - st.h;
+      EDIT_CROP.cx = spanX > 0.001 ? Math.min(1, Math.max(0, st.cx + dx / spanX)) : 0.5;
+      EDIT_CROP.cy = spanY > 0.001 ? Math.min(1, Math.max(0, st.cy + dy / spanY)) : 0.5;
+    } else {
+      const signX = act.includes('e') ? 1 : -1;
+      const signY = act.includes('s') ? 1 : -1;
+      const scaleW = Math.max(0.15, (st.w + signX * dx) / st.w);
+      const scaleH = Math.max(0.15, (st.h + signY * dy) / st.h);
+      const factor = (scaleW + scaleH) / 2;
+      const newW = Math.min(st.baseW, Math.max(st.baseW / 2.5, st.w * factor));
+      const newZ = Math.min(2.5, Math.max(1, st.baseW / newW));
+      EDIT_CROP.zoom = newZ;
+      document.getElementById('zoomSl').value = newZ;
+      document.getElementById('zoomV').textContent = newZ.toFixed(2) + '×';
+    }
+    updateCropBox();
+  });
+
+  window.addEventListener('mouseup', () => { act = null; st = null; });
+})();
+
+function styleUsesOpacity(style) {
+  return style !== 'normal' && style !== 'clear' && style !== 'glass';
+}
+
+function syncTbControls() {
+  const L = getL();
+  const disAll = !TB_ENABLED;
+
+  // Hide opacity row completely when Glass is selected; show Maximized sub-rows cleanly
+  const rBaseOp = document.getElementById('tbRowOp');
+  if (rBaseOp) rBaseOp.style.display = (TB_STYLE === 'glass') ? 'none' : 'flex';
+  const rMaxSt = document.getElementById('tbMaxStyleRow');
+  const rMaxOp = document.getElementById('tbMaxOpRow');
+  if (rMaxSt) rMaxSt.style.display = TB_MAX_ENABLED ? 'flex' : 'none';
+  if (rMaxOp) rMaxOp.style.display = (TB_MAX_ENABLED && TB_MAX_STYLE !== 'glass') ? 'flex' : 'none';
+
+  // Enforce Dock Style mutual exclusions: ONLY Clear is disabled when Dock Style is ON (Normal works for Dock!)
+  const dockTip = L.t.dock_na || 'Not available in Dock Style';
+  document.querySelectorAll('#tbStyleSeg .seg-item').forEach(b => {
+    const st = b.dataset.st;
+    const blocked = TB_DOCK_STYLE && st === 'clear';
+    b.disabled = blocked;
+    b.title = blocked ? dockTip : '';
+    b.classList.toggle('active', st === TB_STYLE);
+  });
+  document.querySelectorAll('#tbMaxStyleSeg .seg-item').forEach(b => {
+    const st = b.dataset.st;
+    const blocked = TB_DOCK_STYLE && st === 'clear';
+    b.disabled = blocked;
+    b.title = blocked ? dockTip : '';
+    b.classList.toggle('active', st === TB_MAX_STYLE);
+  });
+  document.querySelectorAll('#tbTextSeg .seg-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.tc === TB_TEXT_COLOR);
+  });
+  document.querySelectorAll('#tbGlassTexSeg .seg-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.gt === TB_GLASS_TEX);
+  });
+
+  // OriginOS 7 Glass Texture selector shown whenever Glass is active (base or maximized)
+  const usesGlass = TB_STYLE === 'glass' || (TB_MAX_ENABLED && TB_MAX_STYLE === 'glass');
+  const rGlassTex = document.getElementById('tbGlassTexRow');
+  if (rGlassTex) rGlassTex.style.display = usesGlass ? 'flex' : 'none';
+
+  // Base & Maximized opacity slider availability
+  const baseOpOn = TB_ENABLED && styleUsesOpacity(TB_STYLE);
+  const maxOpOn = TB_ENABLED && TB_MAX_ENABLED && styleUsesOpacity(TB_MAX_STYLE);
+  const opV = document.getElementById('opV');
+  if (opV) opV.textContent = TB_STYLE === 'normal' ? '—' : (TB_STYLE === 'clear' ? '0%' : TB_OP + '%');
+  const maxOpV = document.getElementById('maxOpV');
+  if (maxOpV) maxOpV.textContent = TB_MAX_STYLE === 'normal' ? '—' : (TB_MAX_STYLE === 'clear' ? '0%' : TB_MAX_OP + '%');
+
+  // Edge border switch only matters when at least one non-Normal style or Dock Style is active
+  const borderApplies = TB_ENABLED && (TB_DOCK_STYLE || TB_STYLE !== 'normal' || (TB_MAX_ENABLED && TB_MAX_STYLE !== 'normal'));
+
+  const setDis = (id, off) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('is-disabled', !!off);
+  };
+  setDis('tbRowStyle', disAll);
+  setDis('tbRowOp', !baseOpOn);
+  setDis('tbGlassTexRow', disAll || !usesGlass);
+  setDis('tbRowMaxEn', disAll);
+  setDis('tbMaxStyleRow', disAll);
+  setDis('tbMaxOpRow', !maxOpOn);
+  setDis('tbRowText', disAll);
+  setDis('tbRowDock', disAll);
+  setDis('tbRowDockHide', disAll || !TB_DOCK_STYLE);
+  setDis('tbRowBorder', !borderApplies);
+
+  // Preview mode toggle pill (Desktop | Maximized) shown cleanly whenever Saat Maximized is active
+  const pm = document.getElementById('tbPrevMode');
+  if (pm) {
+    pm.classList.toggle('show', TB_ENABLED && TB_MAX_ENABLED);
+    const bDesk = document.getElementById('tbPrevDesk');
+    const bMax = document.getElementById('tbPrevMax');
+    if (bDesk) bDesk.classList.toggle('active', !TB_PREVIEW_MAX);
+    if (bMax) bMax.classList.toggle('active', !!TB_PREVIEW_MAX);
+  }
+}
+
+function setTbPreviewMax(isMax) {
+  TB_PREVIEW_MAX = !!isMax;
+  syncTbControls();
+  renderTb();
+}
+
+function pushTaskbarConfig() {
+  TB_ENABLED = document.getElementById('tbEnable').checked;
+  TB_MAX_ENABLED = document.getElementById('tbMaxEnable').checked;
+  TB_DOCK_STYLE = document.getElementById('tbDock').checked;
+  TB_DOCK_AUTOHIDE = document.getElementById('tbDockHide').checked;
+  TB_HIDE_BORDER = document.getElementById('tbLine').checked;
+  syncTbControls();
+  renderTb();
+  sendIpc('set_taskbar', {
+    enabled: TB_ENABLED,
+    style: TB_STYLE,
+    opacity: TB_OP,
+    glass_texture: TB_GLASS_TEX,
+    maximized_enabled: TB_MAX_ENABLED,
+    maximized_style: TB_MAX_STYLE,
+    maximized_opacity: TB_MAX_OP,
+    text_color: TB_TEXT_COLOR,
+    dock_style: TB_DOCK_STYLE,
+    dock_autohide: TB_DOCK_AUTOHIDE,
+    hide_border: TB_HIDE_BORDER,
+    auto_hide: false
+  });
+}
+
+function setTbGlassTex(gt, btn) {
+  if (!TB_ENABLED) return;
+  TB_GLASS_TEX = (gt === 'natural' || gt === 'soft') ? gt : 'realistic';
+  if (btn) pickSeg(btn);
+  pushTaskbarConfig();
+}
+
+function onTbDock(on) {
+  TB_DOCK_STYLE = !!on;
+  if (TB_DOCK_STYLE) {
+    if (!TB_ENABLED) {
+      TB_ENABLED = true;
+      document.getElementById('tbEnable').checked = true;
+    }
+    if (TB_STYLE === 'clear') {
+      TB_STYLE = 'glass';
+      TB_OP = 36;
+      document.getElementById('tbOp').value = TB_OP;
+    }
+    if (TB_MAX_STYLE === 'clear') {
+      TB_MAX_STYLE = 'acrylic';
+      TB_MAX_OP = 50;
+      document.getElementById('tbMaxOp').value = TB_MAX_OP;
+    }
+  }
+  pushTaskbarConfig();
+}
+
+function onTbEnable(on) {
+  TB_ENABLED = !!on;
+  if (!TB_ENABLED) TB_PREVIEW_MAX = false;
+  pushTaskbarConfig();
+}
+
+function setTbTextColor(tc, btn) {
+  if (!TB_ENABLED) return;
+  TB_TEXT_COLOR = tc;
+  if (btn) pickSeg(btn);
+  pushTaskbarConfig();
+}
+
+function defaultOpForStyle(style, cur) {
+  if (style === 'clear' || style === 'normal') return 0;
+  if (style === 'blur') return (cur === 0 || cur > 60) ? 15 : cur;
+  if (style === 'acrylic') return (cur < 20 || cur > 85) ? 45 : cur;
+  if (style === 'glass') return (cur < 15 || cur > 85) ? 36 : cur;
+  if (style === 'solid') return cur < 60 ? 92 : cur;
+  return cur;
+}
+
+function tbPrev(style, btn) {
+  if (!TB_ENABLED || (btn && btn.disabled)) return;
+  if (TB_DOCK_STYLE && style === 'clear') return;
+  TB_STYLE = style;
+  TB_PREVIEW_MAX = false;
+  if (btn) pickSeg(btn);
+  TB_OP = defaultOpForStyle(style, TB_OP);
+  document.getElementById('tbOp').value = TB_OP;
+  pushTaskbarConfig();
+}
+
+function onTbOp(v) {
+  if (!TB_ENABLED || !styleUsesOpacity(TB_STYLE)) return;
+  TB_OP = parseInt(v, 10) || 0;
+  TB_PREVIEW_MAX = false;
+  pushTaskbarConfig();
+}
+
+function onTbMaxEnable(on) {
+  if (!TB_ENABLED) return;
+  TB_MAX_ENABLED = !!on;
+  TB_PREVIEW_MAX = TB_MAX_ENABLED;
+  if (TB_DOCK_STYLE && TB_MAX_STYLE === 'clear') {
+    TB_MAX_STYLE = 'acrylic';
+    TB_MAX_OP = 50;
+    document.getElementById('tbMaxOp').value = TB_MAX_OP;
+  }
+  pushTaskbarConfig();
+}
+
+function tbMaxStyle(style, btn) {
+  if (!TB_ENABLED || (btn && btn.disabled)) return;
+  if (TB_DOCK_STYLE && style === 'clear') return;
+  TB_MAX_STYLE = style;
+  TB_PREVIEW_MAX = true;
+  if (btn) pickSeg(btn);
+  TB_MAX_OP = defaultOpForStyle(style, TB_MAX_OP);
+  document.getElementById('tbMaxOp').value = TB_MAX_OP;
+  pushTaskbarConfig();
+}
+
+function onTbMaxOp(v) {
+  if (!TB_ENABLED || !TB_MAX_ENABLED || !styleUsesOpacity(TB_MAX_STYLE)) return;
+  TB_MAX_OP = parseInt(v, 10) || 0;
+  TB_PREVIEW_MAX = true;
+  pushTaskbarConfig();
+}
+
+function applySurfaceStyle(el, effStyle, a, isBlackText, hideLine, isDockPill) {
+  if (!el) return;
+  const baseRgb = isBlackText ? '242, 243, 246' : '16, 16, 19';
+  el.style.border = 'none';
+  el.style.borderTop = el.style.borderBottom = el.style.borderLeft = el.style.borderRight = 'none';
+  el.style.boxShadow = 'none';
+
+  const borderLine = effStyle === 'glass'
+    ? (TB_GLASS_TEX === 'realistic'
+        ? (isBlackText ? '1px solid rgba(255,255,255,0.82)' : '1px solid rgba(255,255,255,0.48)')
+        : TB_GLASS_TEX === 'natural'
+          ? (isBlackText ? '1px solid rgba(255,255,255,0.52)' : '1px solid rgba(255,255,255,0.28)')
+          : (isBlackText ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,0.12)'))
+    : (isBlackText ? '1px solid rgba(0,0,0,0.10)' : '1px solid rgba(255,255,255,0.14)');
+
+  if (isDockPill) {
+    if (!hideLine) el.style.border = borderLine;
+  } else if (!hideLine || effStyle === 'normal') {
+    if (TB_POS === 'bottom') el.style.borderTop = borderLine;
+    else if (TB_POS === 'top') el.style.borderBottom = borderLine;
+    else if (TB_POS === 'left') el.style.borderRight = borderLine;
+    else el.style.borderLeft = borderLine;
+  }
+
+  const pillShadow = isDockPill && !(effStyle === 'clear' && a === 0)
+    ? '0 4px 16px rgba(0, 0, 0, 0.24)'
+    : '';
+
+  if (effStyle === 'normal') {
+    el.style.background = isBlackText ? 'rgba(243, 243, 243, 0.84)' : 'rgba(28, 28, 30, 0.82)';
+    el.style.backdropFilter = 'blur(20px) saturate(140%)';
+    if (pillShadow) el.style.boxShadow = pillShadow;
+  } else if (effStyle === 'clear') {
+    el.style.background = 'transparent';
+    el.style.backdropFilter = 'none';
+  } else if (effStyle === 'blur') {
+    el.style.background = a > 0 ? `rgba(${baseRgb}, ${(a * 0.55).toFixed(2)})` : 'rgba(255, 255, 255, 0.04)';
+    el.style.backdropFilter = 'blur(18px)';
+    if (pillShadow) el.style.boxShadow = pillShadow;
+  } else if (effStyle === 'acrylic') {
+    el.style.background = `rgba(${baseRgb}, ${Math.max(0.06, a * 0.85).toFixed(2)})`;
+    el.style.backdropFilter = 'blur(28px) saturate(175%)';
+    if (pillShadow) el.style.boxShadow = pillShadow;
+  } else if (effStyle === 'glass') {
+    if (TB_GLASS_TEX === 'realistic') {
+      const gRgb = isBlackText ? '248, 252, 255' : '216, 232, 252';
+      el.style.background = `linear-gradient(168deg, rgba(255, 255, 255, 0.14) 0%, rgba(${gRgb}, 0.02) 34%, rgba(240, 248, 255, 0.05) 100%)`;
+      el.style.backdropFilter = 'blur(1.5px) saturate(165%) brightness(1.06)';
+      const glassRim = !hideLine
+        ? 'inset 0 1.5px 0 rgba(255,255,255,0.78), inset 1px 0 0 rgba(195,238,255,0.38), inset -1px 0 0 rgba(255,224,248,0.26), inset 0 -1px 0 rgba(255,255,255,0.28)'
+        : '';
+      el.style.boxShadow = [pillShadow, glassRim].filter(Boolean).join(', ') || 'none';
+    } else if (TB_GLASS_TEX === 'natural') {
+      const gRgb = isBlackText ? '242, 245, 250' : '84, 92, 108';
+      const ga = isBlackText ? 0.24 : 0.20;
+      el.style.background = `linear-gradient(180deg, rgba(${gRgb}, ${(ga + 0.08).toFixed(2)}) 0%, rgba(${gRgb}, ${ga.toFixed(2)}) 100%)`;
+      el.style.backdropFilter = 'blur(26px) saturate(180%)';
+      const glassRim = !hideLine ? 'inset 0 1px 0 rgba(255,255,255,0.38), inset 0 -1px 0 rgba(255,255,255,0.08)' : '';
+      el.style.boxShadow = [pillShadow, glassRim].filter(Boolean).join(', ') || 'none';
+    } else {
+      const gRgb = isBlackText ? '245, 246, 249' : '34, 36, 42';
+      const ga = isBlackText ? 0.46 : 0.44;
+      el.style.background = `rgba(${gRgb}, ${ga.toFixed(2)})`;
+      el.style.backdropFilter = 'blur(46px) saturate(135%)';
+      const glassRim = !hideLine ? 'inset 0 0.5px 0 rgba(255,255,255,0.14)' : '';
+      el.style.boxShadow = [pillShadow, glassRim].filter(Boolean).join(', ') || 'none';
+    }
+  } else {
+    el.style.background = `rgba(${baseRgb}, ${Math.max(0.15, a).toFixed(2)})`;
+    el.style.backdropFilter = 'none';
+    if (pillShadow) el.style.boxShadow = pillShadow;
+  }
+}
+
+function renderTb() {
+  const wrap = document.getElementById('tbBarWrap');
+  const bd = document.getElementById('tbBackdrop');
+  const icons = document.getElementById('tbIcons');
+  if (!bd || !wrap) return;
+
+  icons.classList.toggle('left', TB_ALIGN === 'left');
+  wrap.classList.toggle('auto-hide', TB_AUTO_HIDE);
+
+  const isBlackText = TB_ENABLED
+    ? (TB_TEXT_COLOR === 'black' || (TB_TEXT_COLOR === 'auto' && TB_SYS_LIGHT))
+    : TB_SYS_LIGHT;
+  wrap.classList.toggle('light-tb', isBlackText);
+
+  syncTbControls();
+
+  const hideLine = document.getElementById('tbLine').checked;
+  const activeStyle = (TB_PREVIEW_MAX && TB_MAX_ENABLED) ? TB_MAX_STYLE : TB_STYLE;
+  const activeOp = (TB_PREVIEW_MAX && TB_MAX_ENABLED) ? TB_MAX_OP : TB_OP;
+  const effStyle = TB_ENABLED ? activeStyle : 'normal';
+  const a = activeOp / 100;
+
+  const isDock = TB_ENABLED && TB_DOCK_STYLE;
+  wrap.classList.toggle('dock-mode', isDock);
+  wrap.classList.toggle('dock-slide-hide', isDock && TB_DOCK_AUTOHIDE);
+  wrap.classList.toggle('has-widgets', TB_WIDGETS_ACTIVE && TB_ALIGN !== 'left');
+
+  const pills = [
+    document.getElementById('tbDockWidget'),
+    document.getElementById('tbDockUtil'),
+    document.getElementById('tbDockApps'),
+    document.getElementById('tbDockTray')
+  ];
+
+  if (isDock) {
+    bd.style.background = 'transparent';
+    bd.style.backdropFilter = 'none';
+    bd.style.border = bd.style.borderTop = bd.style.borderBottom = bd.style.borderLeft = bd.style.borderRight = 'none';
+    bd.style.boxShadow = 'none';
+    const dockStyle = (effStyle === 'clear') ? 'glass' : effStyle;
+    pills.forEach(p => applySurfaceStyle(p, dockStyle, a, isBlackText, hideLine, true));
+  } else {
+    pills.forEach(p => {
+      if (!p) return;
+      p.style.background = 'transparent';
+      p.style.backdropFilter = 'none';
+      p.style.border = 'none';
+      p.style.boxShadow = 'none';
+    });
+    applySurfaceStyle(bd, effStyle, a, isBlackText, hideLine, false);
+  }
+}
+function updateTbClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mo = String(now.getMonth() + 1).padStart(2, '0');
+  const tEl = document.getElementById('tbClockTime');
+  const dEl = document.getElementById('tbClockDate');
+  if (tEl) tEl.textContent = `${hh}:${mm}`;
+  if (dEl) dEl.textContent = `${dd}/${mo}/${now.getFullYear()}`;
+}
+updateTbClock();
+setInterval(updateTbClock, 30000);
+
+const SYS_DARK_MQ = window.matchMedia('(prefers-color-scheme: dark)');
+function applyThemeDOM() {
+  const resolved = THEME_PREF === 'system' ? (SYS_DARK_MQ.matches ? 'dark' : 'light') : THEME_PREF;
+  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.setAttribute('data-glass-tex', GLASS_TEX);
+  document.querySelectorAll('#themeSeg .seg-item').forEach(b => b.classList.toggle('active', b.dataset.th === THEME_PREF));
+  document.querySelectorAll('#glassTexSeg .seg-item').forEach(b => b.classList.toggle('active', b.dataset.gt === GLASS_TEX));
+  const isGlass = (THEME_PREF === 'glass');
+  const gtRow = document.getElementById('glassTexRow');
+  if (gtRow) gtRow.style.display = isGlass ? 'flex' : 'none';
+}
+function setTheme(th) {
+  THEME_PREF = th;
+  applyThemeDOM();
+  sendSetting('theme', th);
+}
+function setGlassTex(gt) {
+  GLASS_TEX = (gt === 'natural' || gt === 'soft') ? gt : 'realistic';
+  applyThemeDOM();
+  sendSetting('glass_texture', GLASS_TEX);
+}
+function previewScale(v) {
+  const val = Math.min(150, Math.max(75, Math.round((parseInt(v, 10) || 100) / 5) * 5));
+  const lbl = document.getElementById('scaleV');
+  if (lbl) lbl.textContent = val + '%';
+  if (!SCALE_DRAG) setScale(val);
+}
+function setScale(v) {
+  UI_SCALE = Math.min(150, Math.max(75, Math.round((parseInt(v, 10) || 100) / 5) * 5));
+  const sl = document.getElementById('scaleSl');
+  const lbl = document.getElementById('scaleV');
+  if (sl) sl.value = UI_SCALE;
+  if (lbl) lbl.textContent = UI_SCALE + '%';
+  if (window.ipc) {
+    sendSetting('ui_scale', UI_SCALE);
+  } else {
+    document.documentElement.style.zoom = (UI_SCALE / 100).toFixed(2);
+  }
+}
+window.addEventListener('pointerup', () => {
+  if (SCALE_DRAG) {
+    SCALE_DRAG = false;
+    const sl = document.getElementById('scaleSl');
+    if (sl) setScale(sl.value);
+  }
+});
+window.addEventListener('keydown', (e) => {
+  if (!e.ctrlKey) return;
+  if (e.key === '=' || e.key === '+') { e.preventDefault(); setScale(UI_SCALE + 5); }
+  else if (e.key === '-') { e.preventDefault(); setScale(UI_SCALE - 5); }
+  else if (e.key === '0') { e.preventDefault(); setScale(100); }
+});
+SYS_DARK_MQ.addEventListener('change', () => {
+  if (THEME_PREF === 'system') {
+    applyThemeDOM();
+    sendSetting('theme', 'system');
+  }
+});
+
+applyThemeDOM();
+applyLangDOM();
+syncSettingsDeps();
+renderTb();
+sendIpc('get_state');
+</script>
+</body>
+</html>
