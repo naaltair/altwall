@@ -8,10 +8,10 @@ Native Windows live wallpaper and taskbar customization engine built in Rust.
 
 [![Release](https://img.shields.io/github/v/release/naaltair/altwall?style=flat-square&color=1ED760&labelColor=0d1117)](https://github.com/naaltair/altwall/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&labelColor=0d1117)](#download)
-[![Rust](https://img.shields.io/badge/Rust-Native-orange?style=flat-square&logo=rust&labelColor=0d1117)](#build-from-source)
+![Rust](https://img.shields.io/badge/Rust-Native-orange?style=flat-square&logo=rust&labelColor=0d1117)
 [![License](https://img.shields.io/github/license/naaltair/altwall?style=flat-square&labelColor=0d1117)](LICENSE)
 
-[**Download**](#download) · [**Showcase**](#showcase) · [**Features**](#features) · [**Interface**](#interface) · [**Requirements**](#system-requirements) · [**Build**](#build-from-source)
+[**Download**](#download) · [**Showcase**](#showcase) · [**Features**](#features) · [**Interface**](#interface) · [**Requirements**](#system-requirements)
 
 </div>
 
@@ -81,20 +81,6 @@ Get the latest Windows x64 binaries from [**GitHub Releases**](https://github.co
 
 - **Minimum**: Windows 10 64-bit (1903+), x64 dual-core CPU (1.8 GHz), 4 GB RAM, DirectX 11 GPU (DXVA2 decode), Microsoft Edge WebView2 Runtime, 50 MB free disk space.
 - **Recommended**: Windows 11 64-bit (22H2–26H2+), quad-core CPU (2.4 GHz+), 8 GB+ RAM, DirectX 12 GPU (hardware 4K/8K H.264/HEVC decode), 500 MB+ SSD free space.
-
----
-
-## Build from Source
-
-Requires Windows 10/11 x64, [Rust](https://rustup.rs/) (`x86_64-pc-windows-msvc`), Visual Studio C++ Build Tools, and WebView2 Runtime.
-
-```powershell
-git clone https://github.com/naaltair/altwall.git
-cd altwall
-.\scripts\build-installer.ps1
-```
-
-Outputs `dist\altwall-v2.0-setup.exe`.
 
 ---
 
