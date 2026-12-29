@@ -1199,9 +1199,12 @@ fn is_foreground_fullscreen() -> bool {
             return false;
         }
 
-        // Fast OS-level check for DirectX / Vulkan exclusive fullscreen games & fullscreen video players
+        // Fast OS-level check for DirectX / Vulkan exclusive fullscreen games
         if let Ok(quns) = SHQueryUserNotificationState() {
-            if quns == QUNS_RUNNING_D3D_FULL_SCREEN || quns == QUNS_BUSY {
+            if quns == QUNS_RUNNING_D3D_FULL_SCREEN {
+                return true;
+            }
+            if quns == QUNS_BUSY && !IsZoomed(fg).as_bool() {
                 return true;
             }
         }
@@ -1239,16 +1242,15 @@ fn is_foreground_fullscreen() -> bool {
         if !covers_full_monitor {
             return false;
         }
-        // If taskbar is visible (work != mon), a normal maximized app stops at work.bottom; true fullscreen covers mon.bottom.
-        // If taskbar is auto-hidden (work == mon), normal maximized apps also cover mon — ignore them!
-        if work == mon {
-            let style = GetWindowLongW(fg, GWL_STYLE) as u32;
-            if IsZoomed(fg).as_bool()
-                || (style & WS_CAPTION.0) == WS_CAPTION.0
-                || (style & WS_THICKFRAME.0) != 0
-            {
-                return false;
-            }
+        // A normal maximized app stretched to full monitor height by Auto-Hide Dock still has
+        // IsZoomed + caption/frame — never misclassify it as an exclusive fullscreen game!
+        let style = GetWindowLongW(fg, GWL_STYLE) as u32;
+        let has_frame = (style & WS_CAPTION.0) == WS_CAPTION.0 || (style & WS_THICKFRAME.0) != 0;
+        if IsZoomed(fg).as_bool() && has_frame {
+            return false;
+        }
+        if work == mon && (IsZoomed(fg).as_bool() || has_frame) {
+            return false;
         }
         true
     }

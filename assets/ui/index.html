@@ -74,7 +74,7 @@ html[data-theme="light"] {
   --green-hover: #19c355;
 }
 
-/* OriginOS 7 Visual Texture Engine: Glass Theme (Realistic / Natural / Soft) */
+/* Optical Glass Theme Engine (Realistic / Natural / Soft) */
 html[data-theme="glass"] {
   --bg: transparent;
   --side: rgba(24, 26, 34, calc(var(--glass-op) * 0.56));
@@ -107,37 +107,37 @@ html[data-theme="glass"] {
   --green-hover: #2ce06b;
 }
 
-/* 1. OriginOS 7 Realistic: Ultra-bening crystal-clear optical Liquid Glass + curved specular refraction rim */
+/* 1. Realistic: Silky optical glass + curved specular refraction rim */
 html[data-theme="glass"][data-glass-tex="realistic"] {
-  --side: rgba(20, 24, 34, 0.14);
-  --card: rgba(22, 26, 38, 0.12);
-  --card-hover: rgba(38, 44, 60, 0.22);
-  --ctrl: rgba(26, 32, 46, 0.18);
-  --ctrl-hover: rgba(42, 50, 68, 0.30);
-  --line: rgba(255, 255, 255, 0.34);
-  --line-hi: rgba(255, 255, 255, 0.56);
+  --side: rgba(20, 24, 34, 0.22);
+  --card: rgba(22, 26, 38, 0.20);
+  --card-hover: rgba(38, 44, 60, 0.30);
+  --ctrl: rgba(26, 32, 46, 0.26);
+  --ctrl-hover: rgba(42, 50, 68, 0.38);
+  --line: rgba(255, 255, 255, 0.36);
+  --line-hi: rgba(255, 255, 255, 0.60);
 }
 
-/* 2. OriginOS 7 Natural: Balanced satin frosted glass */
+/* 2. Natural: Deeper frosted satin glass */
 html[data-theme="glass"][data-glass-tex="natural"] {
-  --side: rgba(24, 26, 34, 0.34);
-  --card: rgba(28, 30, 38, 0.32);
-  --card-hover: rgba(42, 44, 54, 0.44);
-  --ctrl: rgba(34, 36, 46, 0.40);
-  --ctrl-hover: rgba(48, 50, 62, 0.52);
-  --line: rgba(255, 255, 255, 0.20);
-  --line-hi: rgba(255, 255, 255, 0.34);
+  --side: rgba(24, 27, 34, 0.38);
+  --card: rgba(28, 31, 38, 0.36);
+  --card-hover: rgba(42, 45, 54, 0.48);
+  --ctrl: rgba(34, 37, 46, 0.44);
+  --ctrl-hover: rgba(48, 51, 62, 0.56);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-hi: rgba(255, 255, 255, 0.36);
 }
 
-/* 3. OriginOS 7 Soft: Silky cloud-diffused matte frost (low glare, calm uniformity) */
+/* 3. Soft: Velvety smooth deep frosted blur (calm uniformity, zero glare) */
 html[data-theme="glass"][data-glass-tex="soft"] {
-  --side: rgba(28, 30, 36, 0.56);
-  --card: rgba(32, 34, 40, 0.54);
-  --card-hover: rgba(44, 46, 54, 0.64);
-  --ctrl: rgba(38, 40, 48, 0.58);
-  --ctrl-hover: rgba(50, 52, 62, 0.68);
-  --line: rgba(255, 255, 255, 0.10);
-  --line-hi: rgba(255, 255, 255, 0.18);
+  --side: rgba(30, 32, 38, 0.54);
+  --card: rgba(34, 36, 42, 0.52);
+  --card-hover: rgba(46, 48, 56, 0.62);
+  --ctrl: rgba(40, 42, 50, 0.56);
+  --ctrl-hover: rgba(52, 54, 64, 0.66);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-hi: rgba(255, 255, 255, 0.20);
   --seg-shadow: none;
 }
 
@@ -214,7 +214,8 @@ html[data-theme="glass"][data-glass-tex="soft"] .repo-card {
 html[data-theme="glass"] .pop-menu,
 html[data-theme="glass"] .lang-menu,
 html[data-theme="glass"] .modal-box,
-html[data-theme="glass"] .collapse-pill {
+html[data-theme="glass"] .collapse-pill,
+html[data-theme="glass"] .tb-master-bar {
   backdrop-filter: blur(40px) saturate(200%);
   -webkit-backdrop-filter: blur(40px) saturate(200%);
   box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.24), var(--shadow);
@@ -269,7 +270,7 @@ button, input, select { font-family: var(--font); }
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
   transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
-.collapse-pill:hover { background: var(--ctrl-hover); color: var(--text); border-color: var(--active-ring); }
+.collapse-pill:hover { background: var(--ctrl-hover); color: var(--text); border-color: var(--line-hi); }
 .collapse-pill svg { transition: transform 0.2s ease; transform: rotate(180deg); }
 .sidebar.collapsed .collapse-pill svg { transform: rotate(0deg); }
 html[dir="rtl"] .collapse-pill svg { transform: rotate(0deg); }
@@ -334,14 +335,29 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
   background: var(--bg);
 }
 .topbar {
-  width: 100%;
-  height: 58px; flex-shrink: 0;
-  margin-top: 16px;
-  display: flex; align-items: center;
-  padding-inline: 22px 24px;
+  width: 100%; max-width: 1220px;
+  height: 54px; flex-shrink: 0;
+  margin: 14px auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-inline: 26px;
 }
 .top-title {
-  font-size: 17px; font-weight: 600; letter-spacing: -0.025em; color: var(--text);
+  font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--text);
+}
+.tb-master-bar {
+  display: none; align-items: center; gap: 10px;
+  height: 36px; padding: 0 8px 0 13px;
+  border-radius: 99px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: border-color 0.16s ease;
+}
+.tb-master-bar.show { display: inline-flex; }
+.tb-master-bar.is-on { border-color: var(--line-hi); }
+.tb-master-bar.is-disabled { opacity: 0.42; pointer-events: none; }
+.tb-master-lbl {
+  font-size: 12.5px; font-weight: 500; color: var(--text-2);
+  letter-spacing: -0.01em; white-space: nowrap;
 }
 
 .main {
@@ -350,28 +366,44 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
 .main::-webkit-scrollbar { width: 6px; }
 .main::-webkit-scrollbar-thumb { background: var(--sl-track); border-radius: 99px; }
 
-.page { display: none; width: 100%; padding-block: 6px 36px; padding-inline: 22px 24px; }
+.page {
+  display: none;
+  width: 100%; max-width: 1220px; margin: 0 auto;
+  padding-block: 6px 40px; padding-inline: 26px;
+}
 .page.active { display: block; }
 
-/* ─── Clean Surfaces (Zero AI Slop) ─── */
+/* ─── Clean Surfaces ─── */
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
 }
 .card-title {
   font-size: 14px; font-weight: 600; letter-spacing: -0.015em; color: var(--text);
   margin-bottom: 14px;
 }
 
-/* ─── Card 1: ACTIVE (YouTube-Style Large Preview + Hover Video + Info & 3-Row Actions Right) ─── */
+/* ─── Card 1: ACTIVE (Editorial Hero: Large 16:9 Stage + Tight Details & 3 Stacked Actions) ─── */
+.active-card, .col-card, .set-card { padding: 0; }
+.act-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.act-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.act-status-txt {
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  letter-spacing: -0.005em; white-space: nowrap;
+}
+.active-body { padding: 22px 24px 24px; }
 .active-stage {
   display: grid;
-  grid-template-columns: minmax(0, 640px) minmax(230px, 1fr);
-  gap: 24px;
-  align-items: stretch;
+  grid-template-columns: minmax(400px, 1.38fr) minmax(260px, 1fr);
+  gap: 32px;
+  align-items: center;
 }
 .active-thumb {
   position: relative;
@@ -382,12 +414,14 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
   background: #0a0a0a;
   border: 1px solid var(--line);
   cursor: pointer;
-  transition: border-color 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.18s ease;
 }
 .active-card.is-on .active-thumb {
   border: 3px solid var(--green);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
 }
-.active-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.active-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.18s ease, filter 0.18s ease; }
+.active-card:not(.is-on) .active-thumb:not(.off) img { opacity: 0.56; filter: saturate(0.75); }
 .hover-vid {
   position: absolute; inset: 0; z-index: 2;
   width: 100%; height: 100%; object-fit: cover;
@@ -396,26 +430,33 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
 }
 .hover-vid.playing { opacity: 1; }
 .active-side {
-  display: flex; flex-direction: column; justify-content: center;
-  gap: 24px; min-width: 0; padding: 2px 0;
+  display: flex; flex-direction: column; gap: 20px; min-width: 0;
 }
 .active-info {
-  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
 }
 .active-name {
-  font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--text);
-  line-height: 1.25; word-break: break-word;
+  font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: var(--text);
+  line-height: 1.24; word-break: break-word;
 }
-.active-meta { font-size: 13px; color: var(--muted); letter-spacing: -0.005em; line-height: 1.45; }
+.active-meta {
+  font-size: 13px; color: var(--muted); letter-spacing: -0.005em; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
 .active-actions {
-  display: flex; flex-direction: column; gap: 10px;
-  width: 100%; max-width: 280px;
+  display: flex; flex-direction: column; gap: 9px;
+  width: 100%; max-width: 300px;
 }
 .act-btn {
-  width: 100%; height: 40px; border-radius: 9px; font-size: 13.5px;
+  width: 100%; height: 39px; border-radius: 9px; font-size: 13.5px;
 }
-@media (max-width: 760px) {
-  .active-stage { grid-template-columns: 1fr; }
+@media (max-width: 960px) {
+  .active-stage { grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr); gap: 22px; }
+  .active-name { font-size: 18.5px; }
+  .act-btn { height: 37px; }
+}
+@media (max-width: 720px) {
+  .active-stage { grid-template-columns: 1fr; gap: 16px; }
   .active-actions { max-width: none; }
 }
 
@@ -448,10 +489,20 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
 .btn-danger:hover { background: rgba(255, 69, 58, 0.2); }
 
 /* ─── Card 2: COLLECTION ─── */
-.col-bar {
+.col-head {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; margin-bottom: 18px; flex-wrap: wrap;
+  gap: 12px; flex-wrap: wrap;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
 }
+.col-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.col-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.col-count {
+  font-size: 12px; font-weight: 500; color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  margin-inline-end: 4px;
+}
+.col-body { padding: 22px 24px 24px; }
 .seg-bar {
   display: inline-flex; align-items: center; gap: 2px;
   background: var(--seg-bg); padding: 3px; border-radius: 8px;
@@ -473,17 +524,20 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
 
 .search {
   display: flex; align-items: center; gap: 7px;
-  height: 33px; width: 185px; padding: 0 10px; border-radius: 8px;
+  height: 33px; width: 204px; padding: 0 11px; border-radius: 8px;
   background: var(--seg-bg);
+  border: 1px solid var(--line);
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
+.search:focus-within { border-color: var(--line-hi); background: var(--surface); }
 .search svg { color: var(--dim); flex-shrink: 0; }
 .search input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 12.5px; min-width: 0; }
 .search input::placeholder { color: var(--dim); }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
 }
 .col-empty {
   grid-column: 1 / -1;
@@ -500,13 +554,14 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
 .active-empty { display: none; flex-direction: column; align-items: center; gap: 7px; color: var(--muted); font-size: 12.5px; }
 .active-thumb.off .active-empty { display: flex; }
 .btn-primary:disabled, .btn-sec:disabled, .btn-danger:disabled { opacity: 0.4; pointer-events: none; }
-.tile { cursor: pointer; display: flex; flex-direction: column; gap: 7px; position: relative; }
+.tile { cursor: pointer; display: flex; flex-direction: column; gap: 8px; position: relative; }
 .thumb {
   position: relative; width: 100%; aspect-ratio: 16 / 9;
   border-radius: 9px; overflow: hidden; background: #0e0e0e;
   border: 1px solid var(--line);
-  transition: border-color 0.14s ease;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
+.tile:hover .thumb { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile.is-active .thumb { border: 3px solid var(--green); }
 .tile.is-active .tile-title { color: var(--text); font-weight: 600; }
@@ -679,27 +734,115 @@ html[dir="rtl"] .sidebar.collapsed .collapse-pill svg { transform: rotate(180deg
   background: var(--ctrl); color: var(--text);
   font-size: 13px; font-weight: 500; outline: none; cursor: pointer;
 }
-.sel:focus { border-color: var(--active-ring); }
+.sel:focus { border-color: var(--line-hi); }
 
 input[type=range].sl {
-  -webkit-appearance: none; appearance: none; width: 100%; height: 3px;
-  border-radius: 99px; background: var(--sl-track); outline: none; cursor: pointer;
+  --pct: 0%;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--green) var(--pct), var(--sl-track) var(--pct));
+  outline: none; cursor: pointer;
+}
+html[dir="rtl"] input[type=range].sl {
+  background: linear-gradient(to left, var(--green) var(--pct), var(--sl-track) var(--pct));
 }
 input[type=range].sl::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--green);
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(0, 0, 0, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+input[type=range].sl:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.16);
 }
 
 /* ─── Taskbar & Settings Fluid Full-Width Responsive Layouts ─── */
 .narrow { width: 100%; }
 .tb-cards {
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   align-items: start;
+  transition: opacity 0.18s ease;
 }
-.tb-cards .card { margin-bottom: 0; }
-.tb-style-seg { flex-wrap: nowrap; max-width: 100%; }
-.tb-style-seg .seg-item { padding: 0 9px; font-size: 12px; white-space: nowrap; }
+.tb-cards.is-off { opacity: 0.45; pointer-events: none; }
+.tb-cards .card { margin-bottom: 0; padding: 0; overflow: hidden; }
+.tb-sec-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.tb-sec-title {
+  font-size: 14px; font-weight: 600; letter-spacing: -0.015em; color: var(--text);
+}
+.tb-sec-body { padding: 4px 22px 10px; }
+.tb-sec-body .row { padding: 11px 0; }
+.tb-block {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.14s ease;
+}
+.tb-block:last-child { border-bottom: none; }
+.tb-block.is-disabled { opacity: 0.42; pointer-events: none; }
+.tb-block-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap;
+}
+.tb-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; height: 22px; padding: 0 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 11.5px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tb-hint {
+  font-size: 11.5px; color: var(--muted); line-height: 1.38;
+  letter-spacing: -0.005em;
+}
+.tb-seg-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px; width: 100%;
+  background: var(--seg-bg); padding: 3px; border-radius: 9px;
+}
+.tb-fps-6 {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.35fr) repeat(5, minmax(0, 1fr));
+  gap: 2px; width: 100%;
+  background: var(--seg-bg); padding: 3px; border-radius: 9px;
+}
+.tb-seg-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px; width: 100%;
+  background: var(--seg-bg); padding: 3px; border-radius: 9px;
+}
+.tb-seg-6 .seg-item,
+.tb-fps-6 .seg-item,
+.tb-seg-3 .seg-item {
+  width: 100%; min-width: 0; height: 30px; padding: 0 6px;
+  border-radius: 6.5px; font-size: 12px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.tb-fps-6 .seg-item:first-child { padding: 0 9px; }
+.tb-subpanel {
+  display: none; flex-direction: column; gap: 12px;
+  margin-top: 2px; padding: 12px 13px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.tb-subpanel.open { display: flex; }
+.tb-subpanel .tb-block { padding: 0; border-bottom: none; }
+.tb-row-sub {
+  font-size: 11.5px; color: var(--muted); line-height: 1.35;
+  white-space: normal;
+}
 .set-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
@@ -708,36 +851,89 @@ input[type=range].sl::-webkit-slider-thumb {
 }
 .set-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .set-col .card, .set-col .credit-card, .set-col .repo-card { margin-bottom: 0; }
-@media (max-width: 1080px) {
+@media (max-width: 960px) {
   .tb-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 980px) {
   .set-grid { grid-template-columns: 1fr; }
 }
 .tb-scene {
-  position: relative; height: 236px; border-radius: 13px; overflow: hidden; margin-bottom: 16px;
+  position: relative; height: 220px; border-radius: 14px; overflow: hidden; margin-bottom: 16px;
   background: linear-gradient(135deg, #1b2838 0%, #2a3f57 50%, #16212c 100%);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-hi);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 26px rgba(0, 0, 0, 0.20);
   display: flex; flex-direction: column; justify-content: flex-end;
 }
-.tb-prev-mode {
-  position: absolute; top: 10px; inset-inline-end: 10px; z-index: 5;
-  display: none; align-items: center; gap: 2px;
-  padding: 3px; border-radius: 8px;
-  background: rgba(18, 18, 22, 0.56);
+.tb-prev-hud {
+  position: absolute; top: 11px; left: 11px; right: 11px; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  pointer-events: none;
+}
+.tb-status-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-width: 0; max-width: 100%;
+  height: 28px; padding: 0 11px; border-radius: 99px;
+  background: rgba(16, 16, 20, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11.5px; font-weight: 500; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: auto;
+}
+.tb-status-pill span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.tb-prev-tools {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex-shrink: 0; pointer-events: auto;
+}
+.tb-prev-chip {
+  display: none; align-items: center; gap: 5px;
+  height: 28px; padding: 0 10px; border-radius: 8px;
+  background: rgba(16, 16, 20, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  color: rgba(255, 255, 255, 0.80);
+  font-size: 11.5px; font-weight: 500; cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.tb-prev-chip svg { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.tb-prev-chip.active svg { transform: rotate(180deg); }
+.tb-prev-chip.show { display: inline-flex; }
+.tb-prev-chip:hover { color: #ffffff; background: rgba(28, 28, 34, 0.72); }
+.tb-prev-chip.active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff; font-weight: 600;
+}
+.tb-prev-mode {
+  display: none; align-items: center; gap: 2px;
+  padding: 2px; border-radius: 8px;
+  background: rgba(16, 16, 20, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
 }
 .tb-prev-mode.show { display: inline-flex; }
 .tb-prev-mode button {
   height: 24px; padding: 0 9px; border-radius: 6px; border: none;
-  background: transparent; color: rgba(255, 255, 255, 0.72);
+  background: transparent; color: rgba(255, 255, 255, 0.74);
   font-size: 11.5px; font-weight: 500; cursor: pointer;
 }
 .tb-prev-mode button:hover { color: #ffffff; }
 .tb-prev-mode button.active {
-  background: rgba(255, 255, 255, 0.20); color: #ffffff; font-weight: 600;
+  background: rgba(255, 255, 255, 0.22); color: #ffffff; font-weight: 600;
 }
+.tb-hide-bar {
+  position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); z-index: 4;
+  width: 44px; height: 3px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.tb-scene.has-autohide .tb-hide-bar { opacity: 1; }
+.tb-scene.pos-top .tb-hide-bar { bottom: auto; top: 3px; }
+.tb-scene.pos-left .tb-hide-bar { bottom: auto; left: 3px; top: 50%; transform: translateY(-50%); width: 3px; height: 44px; }
+.tb-scene.pos-right .tb-hide-bar { bottom: auto; left: auto; right: 3px; top: 50%; transform: translateY(-50%); width: 3px; height: 44px; }
 .tb-scene.pos-top { flex-direction: column; justify-content: flex-start; }
 .tb-scene.pos-left { flex-direction: row; justify-content: flex-start; }
 .tb-scene.pos-right { flex-direction: row; justify-content: flex-end; }
@@ -843,7 +1039,7 @@ input[type=range].sl::-webkit-slider-thumb {
 .tb-bar-wrap.light-tb .tb-slot.running::after { background: #0067c0; }
 .tb-bar-wrap.auto-hide { opacity: 0.25; }
 
-/* MacBook-style 3-Card Floating Dock Preview */
+/* Floating 3-Card Dock Preview */
 .tb-apps-pill {
   display: inline-flex; align-items: center; gap: 6px;
   transition: all 0.18s ease;
@@ -866,20 +1062,16 @@ input[type=range].sl::-webkit-slider-thumb {
 .tb-scene.pos-right .tb-widget-pill span { display: none; }
 .tb-bar-wrap.dock-mode {
   height: 54px;
-  margin-bottom: 10px;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  margin-bottom: 12px;
+  transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
 .tb-bar-wrap.dock-mode.dock-slide-hide {
-  transform: translateY(44px);
-  opacity: 0.55;
+  transform: translateY(68px);
+  opacity: 0;
 }
-.tb-scene.pos-top .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateY(-44px); }
-.tb-scene.pos-left .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateX(-44px); }
-.tb-scene.pos-right .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateX(44px); }
-.tb-scene:hover .tb-bar-wrap.dock-mode.dock-slide-hide {
-  transform: translate(0, 0);
-  opacity: 1;
-}
+.tb-scene.pos-top .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateY(-68px); }
+.tb-scene.pos-left .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateX(-68px); }
+.tb-scene.pos-right .tb-bar-wrap.dock-mode.dock-slide-hide { transform: translateX(68px); }
 .tb-scene.pos-top .tb-bar-wrap.dock-mode { margin-bottom: 0; margin-top: 10px; }
 .tb-scene.pos-left .tb-bar-wrap.dock-mode { height: 100%; width: 58px; margin-bottom: 0; margin-left: 10px; }
 .tb-scene.pos-right .tb-bar-wrap.dock-mode { height: 100%; width: 58px; margin-bottom: 0; margin-right: 10px; }
@@ -893,33 +1085,53 @@ input[type=range].sl::-webkit-slider-thumb {
 .tb-bar-wrap.dock-mode .tb-widget-pill {
   height: 50px; padding: 0 13px; border-radius: 11px; inset-inline-start: 12px;
 }
-.tb-util-pill {
-  position: absolute; inset-inline-start: 12px;
-  display: none; align-items: center; gap: 4px;
-  height: 50px; padding: 0 8px; border-radius: 11px;
-  color: #ffffff;
-  transition: all 0.18s ease;
+.tb-util-drawer {
+  display: none; align-items: center; gap: 2px;
+  padding-inline-end: 6px; margin-inline-end: 2px;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.16);
 }
-.tb-bar-wrap.light-tb .tb-util-pill { color: #1d1d1f; }
-.tb-bar-wrap.dock-mode .tb-util-pill { display: inline-flex; }
-.tb-bar-wrap.dock-mode.has-widgets .tb-util-pill { inset-inline-start: 96px; }
-.tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-util-pill,
-.tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-util-pill {
-  inset-inline-start: auto; top: 8px; left: 50%; transform: translateX(-50%);
-  flex-direction: column; height: auto; width: 52px; padding: 6px 0;
+.tb-bar-wrap.light-tb .tb-util-drawer { border-inline-end-color: rgba(0, 0, 0, 0.14); }
+.tb-bar-wrap.dock-mode .tb-util-drawer { display: inline-flex; }
+.tb-util-items {
+  display: inline-flex; align-items: center; gap: 2px;
+  max-width: 0; opacity: 0; overflow: hidden;
+  transition: max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
 }
-.tb-scene.pos-left .tb-bar-wrap.dock-mode.has-widgets .tb-util-pill,
-.tb-scene.pos-right .tb-bar-wrap.dock-mode.has-widgets .tb-util-pill { top: 58px; }
-.tb-bar-wrap.dock-mode .tb-slot svg {
+.tb-util-drawer.open .tb-util-items { max-width: 72px; opacity: 1; }
+.tb-util-toggle {
+  width: 22px; height: 32px; border: none; border-radius: 6px;
+  background: transparent; color: inherit; cursor: pointer;
+  display: grid; place-items: center; flex-shrink: 0;
+  transition: background 0.14s ease;
+}
+.tb-util-toggle:hover { background: rgba(255, 255, 255, 0.14); }
+.tb-bar-wrap.light-tb .tb-util-toggle:hover { background: rgba(0, 0, 0, 0.08); }
+.tb-util-toggle svg { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.tb-util-drawer.open .tb-util-toggle svg { transform: rotate(180deg); }
+.tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-util-drawer,
+.tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-util-drawer {
+  flex-direction: column; padding-inline-end: 0; margin-inline-end: 0;
+  padding-bottom: 5px; margin-bottom: 3px;
+  border-inline-end: none; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.tb-scene.pos-left .tb-util-items,
+.tb-scene.pos-right .tb-util-items { flex-direction: column; max-width: none; max-height: 0; }
+.tb-scene.pos-left .tb-util-drawer.open .tb-util-items,
+.tb-scene.pos-right .tb-util-drawer.open .tb-util-items { max-height: 70px; }
+.tb-scene.pos-left .tb-util-toggle svg,
+.tb-scene.pos-right .tb-util-toggle svg { transform: rotate(90deg); }
+.tb-scene.pos-left .tb-util-drawer.open .tb-util-toggle svg,
+.tb-scene.pos-right .tb-util-drawer.open .tb-util-toggle svg { transform: rotate(270deg); }
+.tb-bar-wrap.dock-mode .tb-slot.tb-app-ico svg {
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center 65%;
 }
-.tb-bar-wrap.dock-mode .tb-slot:hover svg {
-  transform: translateY(-3.5px) scale(1.44);
+.tb-bar-wrap.dock-mode .tb-slot.tb-app-ico:hover svg {
+  transform: translateY(-3.5px) scale(1.52);
 }
-.tb-bar-wrap.dock-mode .tb-slot:has(+ .tb-slot:hover) svg,
-.tb-bar-wrap.dock-mode .tb-slot:hover + .tb-slot svg {
-  transform: translateY(-1.8px) scale(1.20);
+.tb-bar-wrap.dock-mode .tb-slot.tb-app-ico:has(+ .tb-slot.tb-app-ico:hover) svg,
+.tb-bar-wrap.dock-mode .tb-slot.tb-app-ico:hover + .tb-slot.tb-app-ico svg {
+  transform: translateY(-1.8px) scale(1.22);
 }
 .tb-scene.pos-left .tb-bar-wrap.dock-mode .tb-apps-pill,
 .tb-scene.pos-right .tb-bar-wrap.dock-mode .tb-apps-pill {
@@ -953,7 +1165,34 @@ input[type=range].sl::-webkit-slider-thumb {
 }
 .scale-val:hover { background: var(--surface); color: var(--text); }
 
-/* Authentic iOS/macOS Switch */
+.tb-bar-wrap.dock-mode.dock-shape-round .tb-apps-pill {
+  border-radius: 999px; padding: 0 20px;
+}
+.tb-bar-wrap.dock-mode.dock-shape-round .tb-tray-right {
+  border-radius: 999px; padding: 0 18px;
+}
+.tb-bar-wrap.dock-mode.dock-shape-round .tb-widget-pill {
+  border-radius: 999px; padding: 0 16px;
+}
+.tb-bar-wrap.dock-mode.dock-shape-rounded .tb-apps-pill,
+.tb-bar-wrap.dock-mode.dock-shape-rounded .tb-tray-right,
+.tb-bar-wrap.dock-mode.dock-shape-rounded .tb-widget-pill {
+  border-radius: 11px;
+}
+.tb-bar-wrap.dock-mode.dock-shape-square .tb-apps-pill,
+.tb-bar-wrap.dock-mode.dock-shape-square .tb-tray-right,
+.tb-bar-wrap.dock-mode.dock-shape-square .tb-widget-pill {
+  border-radius: 0;
+}
+.tb-shape-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.tb-shape-ico {
+  width: 14px; height: 9px; border: 1.5px solid currentColor; opacity: 0.85; flex-shrink: 0;
+}
+.tb-shape-ico.is-round { border-radius: 99px; }
+.tb-shape-ico.is-rounded { border-radius: 3px; }
+.tb-shape-ico.is-square { border-radius: 0; }
+
+/* Modern Toggle Switch */
 .sw { position: relative; width: 38px; height: 22px; flex-shrink: 0; display: inline-block; cursor: pointer; }
 .sw input { opacity: 0; width: 0; height: 0; }
 .sw-t { position: absolute; inset: 0; border-radius: 99px; background: var(--sw-off); transition: background 0.16s; }
@@ -1034,7 +1273,20 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
 </style>
 </head>
 <body>
-<svg style="display:none" aria-hidden="true"><defs><symbol id="altwall-logo" viewBox="0 0 100 100"><image href="data:image/png;base64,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" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" aria-hidden="true"><defs>
+  <symbol id="altwall-logo" viewBox="0 0 100 100"><image href="data:image/png;base64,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" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></symbol>
+  <filter id="naturalGlassLens" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feImage id="naturalGlassMap" href="" preserveAspectRatio="none" result="lensMap"/>
+    <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="20" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+    <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="16" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+    <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="12" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+    <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chR"/>
+    <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chG"/>
+    <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chB"/>
+    <feBlend in="chR" in2="chG" mode="screen" result="chRG"/>
+    <feBlend in="chRG" in2="chB" mode="screen" result="out"/>
+  </filter>
+</defs></svg>
 <div class="glass-wall"><img id="glassWallImg" src="" alt=""></div>
 <div class="app">
   <!-- SIDEBAR: Logo + 3 Nav Items Only + Circular Arrow Pill beside Logo -->
@@ -1087,51 +1339,70 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
   <div class="shell">
     <header class="topbar">
       <span id="topTitle" class="top-title" data-i18n="nav_wallpaper">Wallpaper</span>
+      <div id="wpMasterBar" class="tb-master-bar show">
+        <span class="tb-master-lbl" data-i18n="wp_enable">Aktifkan Wallpaper</span>
+        <label class="sw"><input id="wpEnable" type="checkbox" onchange="onWpEnable(this.checked)"><span class="sw-t"></span></label>
+      </div>
+      <div id="tbMasterBar" class="tb-master-bar">
+        <span class="tb-master-lbl" data-i18n="tb_enable">Aktifkan Taskbar</span>
+        <label class="sw"><input id="tbEnable" type="checkbox" onchange="onTbEnable(this.checked)"><span class="sw-t"></span></label>
+      </div>
     </header>
 
     <main class="main">
-      <!-- PAGE 1: WALLPAPER (2 CARDS: ACTIVE TOP + COLLECTION BOTTOM) -->
+      <!-- PAGE 1: WALLPAPER (2 CARDS: ACTIVE HERO TOP + COLLECTION BOTTOM) -->
       <section id="p-library" class="page active">
         <!-- CARD 1: ACTIVE -->
         <div id="activeCard" class="card active-card">
-          <div class="card-title" data-i18n="active_card">Active</div>
-          <div class="active-stage">
-            <div id="actThumbBox" class="active-thumb off" onmouseenter="playActHover()" onmouseleave="stopActHover()" onclick="if(ACTIVE_ID) openEditor(ACTIVE_ID)">
-              <div class="active-empty">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:0.55;"><rect x="3" y="4" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m21 15-5-4.5L7 18"/></svg>
-                <span data-i18n="empty_active">Belum ada wallpaper aktif</span>
-              </div>
-              <img id="actThumb" src="" alt="">
-              <video id="actVid" class="hover-vid" muted loop playsinline preload="none"></video>
+          <div class="act-head">
+            <div class="act-head-left">
+              <span class="tb-sec-title" data-i18n="active_card">Active</span>
             </div>
-            <div class="active-side">
-              <div class="active-info">
-                <div id="actName" class="active-name">—</div>
-                <div id="actMeta" class="active-meta">—</div>
+            <span id="actStatusTxt" class="act-status-txt" data-i18n="st_idle">Nonaktif</span>
+          </div>
+
+          <div class="active-body">
+            <div class="active-stage">
+              <div id="actThumbBox" class="active-thumb off" onmouseenter="playActHover()" onmouseleave="stopActHover()" onclick="const tid = ACTIVE_ID || LAST_ACTIVE_ID; if(tid) openEditor(tid)">
+                <div class="active-empty">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:0.55;"><rect x="3" y="4" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m21 15-5-4.5L7 18"/></svg>
+                  <span data-i18n="empty_active">Belum ada wallpaper aktif</span>
+                </div>
+                <img id="actThumb" src="" alt="">
+                <video id="actVid" class="hover-vid" muted loop playsinline preload="none"></video>
               </div>
-              <div class="active-actions">
-                <button id="btnActEdit" class="btn-primary act-btn" onclick="if(ACTIVE_ID) openEditor(ACTIVE_ID)" disabled>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-                  <span data-i18n="btn_edit">Setting</span>
-                </button>
-                <button id="btnPause" class="btn-sec act-btn" onclick="toggleP()" disabled>
-                  <svg id="pauseIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                  <span id="pauseTxt" data-i18n="btn_pause">Jeda</span>
-                </button>
-                <button id="btnStop" class="btn-danger act-btn" onclick="stopActive()" disabled>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-                  <span data-i18n="btn_stop">Matikan</span>
-                </button>
+
+              <div class="active-side">
+                <div class="active-info">
+                  <div id="actName" class="active-name">—</div>
+                  <div id="actMeta" class="active-meta">—</div>
+                </div>
+
+                <div class="active-actions">
+                  <button id="btnActEdit" class="btn-primary act-btn" onclick="const tid = ACTIVE_ID || LAST_ACTIVE_ID; if(tid) openEditor(tid)" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                    <span data-i18n="btn_edit">Setting</span>
+                  </button>
+                  <button id="btnPause" class="btn-sec act-btn" onclick="toggleP()" disabled>
+                    <svg id="pauseIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <span id="pauseTxt" data-i18n="btn_pause">Jeda</span>
+                  </button>
+                  <button id="btnStop" class="btn-danger act-btn" onclick="stopActive()" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                    <span data-i18n="btn_stop">Matikan</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- CARD 2: COLLECTION -->
-        <div class="card">
-          <div class="col-bar">
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-              <span class="card-title" style="margin:0;" data-i18n="collection_card">Collection</span>
+        <div class="card col-card">
+          <div class="col-head">
+            <div class="col-head-left">
+              <span class="tb-sec-title" data-i18n="collection_card">Collection</span>
+              <span id="colCount" class="col-count">0</span>
               <div class="seg-bar" id="colFilterBar">
                 <button class="seg-item active" data-flt="all" onclick="setFilter('all',this)" data-i18n="flt_all">Semua</button>
                 <button class="seg-item" data-flt="video" onclick="setFilter('video',this)" data-i18n="flt_video">Video</button>
@@ -1139,7 +1410,7 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
                 <button class="seg-item" data-flt="image" onclick="setFilter('image',this)" data-i18n="flt_image">Gambar</button>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div class="col-head-right">
               <div class="search">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 <input id="searchPh" type="text" placeholder="Cari..." oninput="onSearch(this.value)">
@@ -1154,7 +1425,9 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
             </div>
           </div>
 
-          <div id="colGrid" class="grid"></div>
+          <div class="col-body">
+            <div id="colGrid" class="grid"></div>
+          </div>
         </div>
       </section>
 
@@ -1260,6 +1533,11 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
                 <select id="resSelect" class="sel"></select>
               </div>
 
+              <div id="fpsField" class="field">
+                <div class="field-head"><span data-i18n="lbl_fps">FPS Video</span></div>
+                <select id="fpsSelect" class="sel"></select>
+              </div>
+
               <div id="edSpeedField" class="field">
                 <div class="field-head"><span data-i18n="lbl_speed">Kecepatan</span><b id="spdV">1.00×</b></div>
                 <input id="spdSl" class="sl" type="range" min="0.25" max="2" step="0.05" value="1" oninput="onSpeedInput(this.value)">
@@ -1290,14 +1568,25 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
         </div>
       </section>
 
-      <!-- PAGE 2: TASKBAR (Native Built-In Win10 & Win11 Clear / Blur / Acrylic / Tint Engine) -->
+      <!-- PAGE 2: TASKBAR (Native Built-In Win10 & Win11 Clear / Blur / Acrylic / Glass / Dock Engine) -->
       <section id="p-taskbar" class="page">
         <div class="narrow">
           <div id="tbScene" class="tb-scene pos-bottom">
             <img id="tbSceneBg" class="tb-scene-bg" src="" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
-            <div id="tbPrevMode" class="tb-prev-mode">
-              <button id="tbPrevDesk" class="active" onclick="setTbPreviewMax(false)">Desktop</button>
-              <button id="tbPrevMax" onclick="setTbPreviewMax(true)">Maximized</button>
+            <div class="tb-prev-hud">
+              <div id="tbStatusPill" class="tb-status-pill">
+                <span id="tbStatusTxt">Nonaktif</span>
+              </div>
+              <div class="tb-prev-tools">
+                <button id="tbPrevHideBtn" class="tb-prev-chip" onclick="toggleTbPreviewHide()" title="Auto-hide">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <span data-i18n="tb_prev_hide">Uji sembunyi</span>
+                </button>
+                <div id="tbPrevMode" class="tb-prev-mode">
+                  <button id="tbPrevDesk" class="active" onclick="setTbPreviewMax(false)">Desktop</button>
+                  <button id="tbPrevMax" onclick="setTbPreviewMax(true)">Maximized</button>
+                </div>
+              </div>
             </div>
             <div id="tbBarWrap" class="tb-bar-wrap">
               <div id="tbBackdrop" class="tb-backdrop" style="background:transparent;"></div>
@@ -1309,16 +1598,6 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
                     <path d="M6.5 18h10a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 7.3 9.7 3.8 3.8 0 0 0 6.5 18Z" fill="#E8F4FD"/>
                   </svg>
                   <span>27°C</span>
-                </div>
-
-                <!-- Card 1b: Utility Dock Card (Task Manager + Taskbar Settings; sits right of Widgets when ON) -->
-                <div id="tbDockUtil" class="tb-util-pill">
-                  <div class="tb-slot" style="width:32px;height:32px;" title="Task Manager">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 13h3.2l1.8-4.5 2.4 7 2-3.5h3.6"/></svg>
-                  </div>
-                  <div class="tb-slot" style="width:32px;height:32px;" title="Taskbar Settings">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-                  </div>
                 </div>
 
                 <!-- Card 2: Apps Dock (Start + Search + File Explorer + altwall) -->
@@ -1347,7 +1626,7 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
                 </div>
 
                 <!-- Windows 11 File Explorer -->
-                <div class="tb-slot" title="File Explorer">
+                <div class="tb-slot tb-app-ico" title="File Explorer">
                   <svg width="23" height="23" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                       <linearGradient id="feBack" x1="2" y1="3" x2="22" y2="10" gradientUnits="userSpaceOnUse">
@@ -1372,13 +1651,29 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
                 </div>
 
                 <!-- ALTWALL (Active App) -->
-                <div class="tb-slot running" title="ALTWALL">
+                <div class="tb-slot tb-app-ico running" title="ALTWALL">
                   <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><use href="#altwall-logo"/></svg>
                 </div>
                 </div>
 
-                <!-- Card 3: Windows 11 System Tray & Clock -->
+                <!-- Card 3: Windows 11 System Tray & Clock (with Collapsible Left Utility Drawer) -->
                 <div id="tbDockTray" class="tb-tray-right">
+                  <div id="tbUtilDrawer" class="tb-util-drawer">
+                    <div class="tb-util-items">
+                      <div class="tb-slot" style="width:30px;height:30px;" title="Task Manager">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 13h3.2l1.8-4.5 2.4 7 2-3.5h3.6"/></svg>
+                      </div>
+                      <div class="tb-slot" style="width:30px;height:30px;" title="Taskbar Settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                      </div>
+                    </div>
+                    <button type="button" class="tb-util-toggle" onclick="document.getElementById('tbUtilDrawer').classList.toggle('open')" title="Task Manager &amp; Settings">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <div class="tb-slot" style="width:28px;height:30px;" title="Desktop (Home)">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+                    </div>
+                  </div>
                   <div class="tb-tray-icos">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
@@ -1391,86 +1686,160 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
                 </div>
               </div>
             </div>
+            <div class="tb-hide-bar" aria-hidden="true"></div>
           </div>
 
-          <div class="tb-cards">
-          <div class="card" style="padding:6px 18px;">
-            <div class="row">
-              <span class="row-lbl" data-i18n="tb_enable">Aktifkan Taskbar</span>
-              <label class="sw"><input id="tbEnable" type="checkbox" onchange="onTbEnable(this.checked)"><span class="sw-t"></span></label>
-            </div>
-            <div id="tbRowStyle" class="row">
-              <span class="row-lbl" data-i18n="tb_style">Gaya</span>
-              <div class="seg-bar tb-style-seg" id="tbStyleSeg">
-                <button class="seg-item" data-st="normal" onclick="tbPrev('normal',this)">Normal</button>
-                <button class="seg-item active" data-st="clear" onclick="tbPrev('clear',this)">Clear</button>
-                <button class="seg-item" data-st="blur" onclick="tbPrev('blur',this)">Blur</button>
-                <button class="seg-item" data-st="acrylic" onclick="tbPrev('acrylic',this)">Acrylic</button>
-                <button class="seg-item" data-st="glass" onclick="tbPrev('glass',this)">Glass</button>
-                <button class="seg-item" data-st="solid" onclick="tbPrev('solid',this)">Opaque</button>
+          <div id="tbCards" class="tb-cards">
+            <!-- CARD LEFT: APPEARANCE & STYLE -->
+            <div class="card">
+              <div class="tb-sec-head">
+                <span class="tb-sec-title" data-i18n="tb_sec_appearance">Tampilan &amp; Gaya</span>
               </div>
-            </div>
-            <div id="tbRowOp" class="row">
-              <span class="row-lbl" data-i18n="tb_opacity">Opasitas Latar</span>
-              <div style="display:flex;align-items:center;gap:10px;width:210px;">
-                <input id="tbOp" class="sl" type="range" min="0" max="100" value="0" oninput="onTbOp(this.value)">
-                <span id="opV" class="row-val" style="min-width:34px;text-align:end;">0%</span>
-              </div>
-            </div>
-            <div id="tbGlassTexRow" class="row" style="display:none;">
-              <span class="row-lbl" data-i18n="tb_glass_tex">Tekstur Glass</span>
-              <div class="seg-bar" id="tbGlassTexSeg">
-                <button class="seg-item active" data-gt="realistic" onclick="setTbGlassTex('realistic',this)">Realistic</button>
-                <button class="seg-item" data-gt="natural" onclick="setTbGlassTex('natural',this)">Natural</button>
-                <button class="seg-item" data-gt="soft" onclick="setTbGlassTex('soft',this)">Soft</button>
-              </div>
-            </div>
-            <div id="tbRowMaxEn" class="row">
-              <span class="row-lbl" data-i18n="tb_max_en">Saat Maximized</span>
-              <label class="sw"><input id="tbMaxEnable" type="checkbox" onchange="onTbMaxEnable(this.checked)"><span class="sw-t"></span></label>
-            </div>
-            <div id="tbMaxStyleRow" class="row" style="display:none;">
-              <span class="row-lbl" data-i18n="tb_max_style">Gaya Maximized</span>
-              <div class="seg-bar tb-style-seg" id="tbMaxStyleSeg">
-                <button class="seg-item" data-st="normal" onclick="tbMaxStyle('normal',this)">Normal</button>
-                <button class="seg-item" data-st="clear" onclick="tbMaxStyle('clear',this)">Clear</button>
-                <button class="seg-item active" data-st="blur" onclick="tbMaxStyle('blur',this)">Blur</button>
-                <button class="seg-item" data-st="acrylic" onclick="tbMaxStyle('acrylic',this)">Acrylic</button>
-                <button class="seg-item" data-st="glass" onclick="tbMaxStyle('glass',this)">Glass</button>
-                <button class="seg-item" data-st="solid" onclick="tbMaxStyle('solid',this)">Opaque</button>
-              </div>
-            </div>
-            <div id="tbMaxOpRow" class="row" style="display:none;">
-              <span class="row-lbl" data-i18n="tb_max_op">Opasitas Maximized</span>
-              <div style="display:flex;align-items:center;gap:10px;width:210px;">
-                <input id="tbMaxOp" class="sl" type="range" min="0" max="100" value="0" oninput="onTbMaxOp(this.value)">
-                <span id="maxOpV" class="row-val" style="min-width:34px;text-align:end;">0%</span>
-              </div>
-            </div>
-          </div>
+              <div class="tb-sec-body">
+                <div id="tbRowStyle" class="tb-block">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_style">Gaya</span>
+                  </div>
+                  <div class="tb-seg-6" id="tbStyleSeg">
+                    <button class="seg-item" data-st="normal" onclick="tbPrev('normal',this)">Normal</button>
+                    <button class="seg-item active" data-st="clear" onclick="tbPrev('clear',this)">Clear</button>
+                    <button class="seg-item" data-st="blur" onclick="tbPrev('blur',this)">Blur</button>
+                    <button class="seg-item" data-st="acrylic" onclick="tbPrev('acrylic',this)">Acrylic</button>
+                    <button class="seg-item" data-st="glass" onclick="tbPrev('glass',this)">Glass</button>
+                    <button class="seg-item" data-st="solid" onclick="tbPrev('solid',this)">Opaque</button>
+                  </div>
+                </div>
 
-          <div class="card" style="padding:6px 18px;">
-            <div id="tbRowText" class="row">
-              <span class="row-lbl" data-i18n="tb_text">Warna Teks</span>
-              <div class="seg-bar" id="tbTextSeg">
-                <button class="seg-item active" data-tc="auto" onclick="setTbTextColor('auto',this)" data-i18n="tc_auto">Otomatis</button>
-                <button class="seg-item" data-tc="white" onclick="setTbTextColor('white',this)" data-i18n="tc_white">Putih</button>
-                <button class="seg-item" data-tc="black" onclick="setTbTextColor('black',this)" data-i18n="tc_black">Hitam</button>
+                <div id="tbGlassTexRow" class="tb-block" style="display:none;">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_glass_tex">Tekstur Glass</span>
+                  </div>
+                  <div class="tb-seg-3" id="tbGlassTexSeg">
+                    <button class="seg-item active" data-gt="realistic" onclick="setTbGlassTex('realistic',this)">Realistic</button>
+                    <button class="seg-item" data-gt="natural" onclick="setTbGlassTex('natural',this)">Natural</button>
+                    <button class="seg-item" data-gt="soft" onclick="setTbGlassTex('soft',this)">Soft</button>
+                  </div>
+                </div>
+
+                <div id="tbRowOp" class="tb-block">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_opacity">Opasitas Latar</span>
+                    <span id="opV" class="tb-badge">0%</span>
+                  </div>
+                  <input id="tbOp" class="sl" type="range" min="0" max="100" value="0" oninput="onTbOp(this.value)">
+                </div>
+
+                <div id="tbRowText" class="tb-block">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_text">Warna Teks</span>
+                    <div class="seg-bar" id="tbTextSeg">
+                      <button class="seg-item active" data-tc="auto" onclick="setTbTextColor('auto',this)" data-i18n="tc_auto">Otomatis</button>
+                      <button class="seg-item" data-tc="white" onclick="setTbTextColor('white',this)" data-i18n="tc_white">Putih</button>
+                      <button class="seg-item" data-tc="black" onclick="setTbTextColor('black',this)" data-i18n="tc_black">Hitam</button>
+                    </div>
+                  </div>
+                  <div id="tbTextHint" class="tb-hint"></div>
+                </div>
+
+                <div id="tbRowMaxEn" class="tb-block">
+                  <div class="tb-block-head">
+                    <div class="row-stack">
+                      <span class="row-lbl" data-i18n="tb_max_en">Saat Maximized</span>
+                      <span class="tb-row-sub" data-i18n="tb_sub_max">Ubah gaya otomatis saat jendela layar penuh</span>
+                    </div>
+                    <label class="sw"><input id="tbMaxEnable" type="checkbox" onchange="onTbMaxEnable(this.checked)"><span class="sw-t"></span></label>
+                  </div>
+                  <div id="tbMaxPanel" class="tb-subpanel">
+                    <div id="tbMaxStyleRow" class="tb-block">
+                      <div class="tb-block-head">
+                        <span class="row-lbl" data-i18n="tb_max_style">Gaya Maximized</span>
+                      </div>
+                      <div class="tb-seg-6" id="tbMaxStyleSeg">
+                        <button class="seg-item" data-st="normal" onclick="tbMaxStyle('normal',this)">Normal</button>
+                        <button class="seg-item" data-st="clear" onclick="tbMaxStyle('clear',this)">Clear</button>
+                        <button class="seg-item active" data-st="blur" onclick="tbMaxStyle('blur',this)">Blur</button>
+                        <button class="seg-item" data-st="acrylic" onclick="tbMaxStyle('acrylic',this)">Acrylic</button>
+                        <button class="seg-item" data-st="glass" onclick="tbMaxStyle('glass',this)">Glass</button>
+                        <button class="seg-item" data-st="solid" onclick="tbMaxStyle('solid',this)">Opaque</button>
+                      </div>
+                    </div>
+                    <div id="tbMaxOpRow" class="tb-block">
+                      <div class="tb-block-head">
+                        <span class="row-lbl" data-i18n="tb_max_op">Opasitas Maximized</span>
+                        <span id="maxOpV" class="tb-badge">0%</span>
+                      </div>
+                      <input id="tbMaxOp" class="sl" type="range" min="0" max="100" value="0" oninput="onTbMaxOp(this.value)">
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div id="tbRowDock" class="row">
-              <span class="row-lbl" data-i18n="tb_dock">Dock Style</span>
-              <label class="sw"><input id="tbDock" type="checkbox" onchange="onTbDock(this.checked)"><span class="sw-t"></span></label>
+
+            <!-- CARD RIGHT: DOCK & BEHAVIOR -->
+            <div class="card">
+              <div class="tb-sec-head">
+                <span class="tb-sec-title" data-i18n="tb_sec_dock">Dock &amp; Perilaku</span>
+              </div>
+              <div class="tb-sec-body">
+                <div id="tbRowDock" class="row">
+                  <div class="row-stack">
+                    <span class="row-lbl" data-i18n="tb_dock">Dock Style</span>
+                    <span class="tb-row-sub" data-i18n="tb_sub_dock">Kartu mengambang &amp; pembesaran ikon halus</span>
+                  </div>
+                  <label class="sw"><input id="tbDock" type="checkbox" onchange="onTbDock(this.checked)"><span class="sw-t"></span></label>
+                </div>
+
+                <div id="tbRowDockShape" class="tb-block" style="display:none;">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_dock_shape">Bentuk Sudut</span>
+                  </div>
+                  <div class="tb-seg-3" id="tbDockShapeSeg">
+                    <button class="seg-item tb-shape-btn active" data-sh="round" onclick="setTbDockShape('round',this)"><span class="tb-shape-ico is-round"></span><span data-i18n="sh_round">Bulat</span></button>
+                    <button class="seg-item tb-shape-btn" data-sh="rounded" onclick="setTbDockShape('rounded',this)"><span class="tb-shape-ico is-rounded"></span><span data-i18n="sh_rounded">Tumpul</span></button>
+                    <button class="seg-item tb-shape-btn" data-sh="square" onclick="setTbDockShape('square',this)"><span class="tb-shape-ico is-square"></span><span data-i18n="sh_square">Kotak</span></button>
+                  </div>
+                </div>
+
+                <div id="tbRowDockHide" class="row">
+                  <div class="row-stack">
+                    <span class="row-lbl" data-i18n="tb_dock_hide">Sembunyikan otomatis</span>
+                    <span class="tb-row-sub" data-i18n="tb_sub_autohide">Sembunyi otomatis &amp; layar penuh saat maximized</span>
+                  </div>
+                  <label class="sw"><input id="tbDockHide" type="checkbox" onchange="pushTaskbarConfig()"><span class="sw-t"></span></label>
+                </div>
+
+                <div id="tbRowDockDelay" class="tb-block" style="display:none;">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_dock_delay">Jeda Sembunyikan</span>
+                    <span id="dockDelayV" class="tb-badge">0.5 dtk</span>
+                  </div>
+                  <input id="tbDockDelay" class="sl" type="range" min="100" max="5000" step="100" value="500" oninput="onTbDockDelay(this.value)" onchange="pushTaskbarConfig()">
+                </div>
+
+                <div id="tbRowDockFps" class="tb-block" style="display:none;">
+                  <div class="tb-block-head">
+                    <span class="row-lbl" data-i18n="tb_dock_fps">FPS Animasi Dock</span>
+                    <span id="dockFpsV" class="tb-badge">VSync</span>
+                  </div>
+                  <div class="tb-fps-6" id="tbDockFpsSeg">
+                    <button class="seg-item active" data-fps="0" onclick="setTbDockFps(0,this)" data-i18n="tc_auto">Otomatis</button>
+                    <button class="seg-item" data-fps="30" onclick="setTbDockFps(30,this)">30</button>
+                    <button class="seg-item" data-fps="60" onclick="setTbDockFps(60,this)">60</button>
+                    <button class="seg-item" data-fps="90" onclick="setTbDockFps(90,this)">90</button>
+                    <button class="seg-item" data-fps="120" onclick="setTbDockFps(120,this)">120</button>
+                    <button class="seg-item" data-fps="144" onclick="setTbDockFps(144,this)">144</button>
+                  </div>
+                </div>
+
+                <div id="tbRowBorder" class="row">
+                  <div class="row-stack">
+                    <span class="row-lbl" data-i18n="tb_border">Sembunyikan garis tepi</span>
+                    <span class="tb-row-sub" data-i18n="tb_sub_border">Hilangkan garis tipis di tepi taskbar</span>
+                  </div>
+                  <label class="sw"><input id="tbLine" type="checkbox" checked onchange="pushTaskbarConfig()"><span class="sw-t"></span></label>
+                </div>
+              </div>
             </div>
-            <div id="tbRowDockHide" class="row">
-              <span class="row-lbl" data-i18n="tb_dock_hide">Sembunyikan otomatis</span>
-              <label class="sw"><input id="tbDockHide" type="checkbox" onchange="pushTaskbarConfig()"><span class="sw-t"></span></label>
-            </div>
-            <div id="tbRowBorder" class="row">
-              <span class="row-lbl" data-i18n="tb_border">Sembunyikan garis tepi</span>
-              <label class="sw"><input id="tbLine" type="checkbox" checked onchange="pushTaskbarConfig()"><span class="sw-t"></span></label>
-            </div>
-          </div>
           </div>
         </div>
       </section>
@@ -1479,7 +1848,11 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
       <section id="p-settings" class="page">
         <div class="set-grid">
           <div class="set-col">
-          <div class="card" style="padding:6px 18px;">
+          <div class="card set-card">
+            <div class="tb-sec-head">
+              <span class="tb-sec-title" data-i18n="set_sec_pref">Preferensi</span>
+            </div>
+            <div class="tb-sec-body">
             <div class="row">
               <span class="row-lbl" data-i18n="set_lang">Bahasa</span>
               <div id="langDd" class="lang-dd" onclick="event.stopPropagation()">
@@ -1533,11 +1906,16 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
               <span class="row-lbl" data-i18n="set_tray">Tutup (X) ke Tray</span>
               <label class="sw"><input id="swTray" type="checkbox" checked onchange="sendSetting('close_to_tray', this.checked)"><span class="sw-t"></span></label>
             </div>
+            </div>
           </div>
           </div>
 
           <div class="set-col">
-          <div class="card" style="padding:6px 18px;">
+          <div class="card set-card">
+            <div class="tb-sec-head">
+              <span class="tb-sec-title" data-i18n="set_sec_sys">Penyimpanan &amp; Sistem</span>
+            </div>
+            <div class="tb-sec-body">
             <div class="row">
               <div class="row-stack">
                 <span class="row-lbl" data-i18n="set_wall_dir">Folder Wallpaper</span>
@@ -1566,15 +1944,16 @@ html[dir="rtl"] .back-ico { transform: rotate(180deg); }
               <span class="row-lbl" data-i18n="set_reset">Reset Setelan</span>
               <button class="btn-danger" style="height:29px;font-size:12px;flex-shrink:0;" onclick="askResetSettings()" data-i18n="btn_reset">Reset</button>
             </div>
+            </div>
           </div>
 
           <!-- DEDICATED CREDIT CARD -->
           <div class="credit-card">
             <svg width="58" height="58" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><use href="#altwall-logo"/></svg>
             <div class="credit-lines">
-              <div class="credit-name">ALTWALL v1.0</div>
-              <div class="credit-sub">© ALTWALL v1.0 2026</div>
-              <div class="credit-sub">25 Desember 2026</div>
+              <div class="credit-name">ALTWALL v2.0</div>
+              <div class="credit-sub">© ALTWALL v2.0 2026</div>
+              <div class="credit-sub">29 Desember 2026</div>
               <div class="credit-dev">naaltair</div>
             </div>
           </div>
@@ -1667,21 +2046,22 @@ const FLAGS = {
 };
 
 const LANGS = [
-  { code: 'en', label: 'English', dir: 'ltr', ph: 'Search...', t: { nav_wallpaper:'Wallpaper', nav_taskbar:'Taskbar', nav_settings:'Settings', active_card:'Active', collection_card:'Collection', btn_edit:'Settings', btn_pause:'Pause', btn_resume:'Resume', btn_stop:'Stop', flt_all:'All', flt_video:'Video', flt_image:'Image', btn_add:'Add', btn_change_file:'Change File', mode_ratio:'Ratio', mode_manual:'Manual', btn_reset_crop:'Reset Crop', lbl_ratio:'Screen Ratio', lbl_pos:'Position', ratio_screen:'This screen', crop_center:'Center', crop_left:'Left', crop_right:'Right', crop_full:'Full', lbl_res:'Resolution', res_orig:'Original', lbl_speed:'Speed', btn_apply:'Apply', tb_enable:'Enable Taskbar', tb_style:'Style', tb_opacity:'Backdrop Opacity', tb_glass_tex:'Glass Texture', tb_max_en:'On Maximized', tb_max_style:'Maximized Style', tb_max_op:'Maximized Opacity', tb_text:'Text Color', tc_auto:'Auto', tc_white:'White', tc_black:'Black', tb_dock:'Dock Style', tb_dock_hide:'Auto-hide Dock', tb_border:'Hide edge border', tb_pos:'Position', pos_bottom:'Bottom', pos_top:'Top', tb_align:'Icons', set_lang:'Language', set_theme:'Theme', th_system:'System', th_light:'Light', th_dark:'Dark', set_glass_op:'Glass Opacity', set_glass_tex:'Glass Texture', set_scale:'Scale', set_fastboot:'Fast Boot at login', set_instant:'Instant Frame (no black flash)', set_pfull:'Auto-pause on Fullscreen', set_pbatt:'Auto-pause on battery', set_autostop:'Auto-stop on Windows wallpaper change', set_tray:'Close (X) to Tray', set_wall_dir:'Wallpaper Folder', set_app_dir:'App Location', set_cache:'Cache', set_reset:'Reset Settings', btn_change:'Change', btn_open:'Open', btn_clear:'Clear', btn_reset:'Reset', menu_detail:'Details', menu_delete:'Delete', det_fmt:'Format', det_size:'Size', det_loc:'Location', btn_close:'Close', btn_cancel:'Cancel', del_title:'Remove from Collection?', empty_active:'No active wallpaper', empty_wallpapers:'No wallpapers yet', empty_not_found:'Nothing found', btn_pick_folder:'Choose Folder', reset_title:'Reset all settings?', reset_desc:'Theme, language, and taskbar style will revert to default.', dock_na:'Not available while Dock Style is on' } },
-  { code: 'id', label: 'Bahasa Indonesia', dir: 'ltr', ph: 'Cari...', t: { nav_wallpaper:'Wallpaper', nav_taskbar:'Taskbar', nav_settings:'Setelan', active_card:'Active', collection_card:'Collection', btn_edit:'Setting', btn_pause:'Jeda', btn_resume:'Lanjut', btn_stop:'Matikan', flt_all:'Semua', flt_video:'Video', flt_image:'Gambar', btn_add:'Tambah', btn_change_file:'Ganti File', mode_ratio:'Rasio', mode_manual:'Manual', btn_reset_crop:'Reset Crop', lbl_ratio:'Rasio Layar', lbl_pos:'Posisi', ratio_screen:'Layar ini', crop_center:'Tengah', crop_left:'Kiri', crop_right:'Kanan', crop_full:'Penuh', lbl_res:'Resolusi', res_orig:'Asli', lbl_speed:'Kecepatan', btn_apply:'Terapkan', tb_enable:'Aktifkan Taskbar', tb_style:'Gaya', tb_opacity:'Opasitas Latar', tb_glass_tex:'Tekstur Glass', tb_max_en:'Saat Maximized', tb_max_style:'Gaya Maximized', tb_max_op:'Opasitas Maximized', tb_text:'Warna Teks', tc_auto:'Otomatis', tc_white:'Putih', tc_black:'Hitam', tb_dock:'Dock Style', tb_dock_hide:'Sembunyikan otomatis', tb_border:'Sembunyikan garis tepi', tb_pos:'Posisi', pos_bottom:'Bawah', pos_top:'Atas', tb_align:'Ikon', set_lang:'Bahasa', set_theme:'Tema', th_system:'Sistem', th_light:'Terang', th_dark:'Gelap', set_glass_op:'Opasitas Glass', set_glass_tex:'Tekstur Glass', set_scale:'Skala', set_fastboot:'Fast Boot saat login', set_instant:'Instant Frame (anti layar hitam)', set_pfull:'Auto-pause saat Fullscreen', set_pbatt:'Auto-pause saat baterai', set_autostop:'Berhenti otomatis saat ganti wallpaper Windows', set_tray:'Tutup (X) ke Tray', set_wall_dir:'Folder Wallpaper', set_app_dir:'Lokasi Aplikasi', set_cache:'Cache', set_reset:'Reset Setelan', btn_change:'Ubah', btn_open:'Buka', btn_clear:'Bersihkan', btn_reset:'Reset', menu_detail:'Detail', menu_delete:'Hapus', det_fmt:'Format', det_size:'Ukuran', det_loc:'Lokasi', btn_close:'Tutup', btn_cancel:'Batal', del_title:'Hapus dari Collection?', empty_active:'Belum ada wallpaper aktif', empty_wallpapers:'Belum ada wallpaper', empty_not_found:'Tidak ditemukan', btn_pick_folder:'Pilih Folder', reset_title:'Reset semua setelan?', reset_desc:'Tema, bahasa, dan gaya taskbar akan dikembalikan ke bawaan.', dock_na:'Tidak tersedia saat Dock Style aktif' } },
-  { code: 'zh', label: '中文', dir: 'ltr', ph: '搜索...', t: { nav_wallpaper:'壁纸', nav_taskbar:'任务栏', nav_settings:'设置', active_card:'当前壁纸', collection_card:'壁纸库', btn_edit:'设置', btn_pause:'暂停', btn_resume:'继续', btn_stop:'停止', flt_all:'全部', flt_video:'视频', flt_image:'图片', btn_add:'添加', btn_change_file:'更换文件', mode_ratio:'比例', mode_manual:'手动', btn_reset_crop:'重置裁剪', lbl_ratio:'屏幕比例', lbl_pos:'位置', ratio_screen:'当前屏幕', crop_center:'居中', crop_left:'靠左', crop_right:'靠右', crop_full:'完整', lbl_res:'分辨率', res_orig:'原始画质', lbl_speed:'速度', btn_apply:'应用', tb_enable:'启用任务栏样式', tb_style:'样式', tb_opacity:'背景透明度', tb_glass_tex:'玻璃质感', tb_max_en:'窗口最大化时', tb_max_style:'最大化样式', tb_max_op:'最大化透明度', tb_text:'文字颜色', tc_auto:'自动', tc_white:'白色', tc_black:'黑色', tb_dock:'悬浮 Dock 样式', tb_dock_hide:'自动隐藏 Dock', tb_border:'隐藏边缘线', tb_pos:'位置', pos_bottom:'底部', pos_top:'顶部', tb_align:'图标位置', set_lang:'语言', set_theme:'主题', th_system:'系统', th_light:'浅色', th_dark:'深色', set_glass_op:'毛玻璃透明度', set_glass_tex:'玻璃质感', set_scale:'缩放', set_fastboot:'开机快速启动', set_instant:'瞬间首帧（防黑屏）', set_pfull:'全屏自动暂停', set_pbatt:'电池模式自动暂停', set_autostop:'更换系统壁纸时自动停止', set_tray:'关闭时最小化到托盘', set_wall_dir:'壁纸文件夹', set_app_dir:'安装位置', set_cache:'缓存', set_reset:'重置设置', btn_change:'更改', btn_open:'打开', btn_clear:'清理', btn_reset:'重置', menu_detail:'详情', menu_delete:'删除', det_fmt:'格式', det_size:'大小', det_loc:'路径', btn_close:'关闭', btn_cancel:'取消', del_title:'从壁纸库删除？', empty_active:'暂无使用中的壁纸', empty_wallpapers:'暂无壁纸', empty_not_found:'未找到匹配项', btn_pick_folder:'选择文件夹', reset_title:'重置所有设置？', reset_desc:'主题、语言与任务栏样式将恢复默认。', dock_na:'Dock 模式下不可用' } },
-  { code: 'ja', label: '日本語', dir: 'ltr', ph: '検索...', t: { nav_wallpaper:'壁紙', nav_taskbar:'タスクバー', nav_settings:'設定', active_card:'使用中', collection_card:'コレクション', btn_edit:'設定', btn_pause:'一時停止', btn_resume:'再開', btn_stop:'停止', flt_all:'すべて', flt_video:'動画', flt_image:'画像', btn_add:'追加', btn_change_file:'ファイル変更', mode_ratio:'比率', mode_manual:'手動', btn_reset_crop:'リセット', lbl_ratio:'画面比率', lbl_pos:'位置', ratio_screen:'この画面', crop_center:'中央', crop_left:'左', crop_right:'右', crop_full:'全体', lbl_res:'解像度', res_orig:'オリジナル', lbl_speed:'再生速度', btn_apply:'適用', tb_enable:'タスクバー設定を有効化', tb_style:'スタイル', tb_opacity:'背景の不透明度', tb_glass_tex:'ガラス質感', tb_max_en:'最大化時', tb_max_style:'最大化スタイル', tb_max_op:'最大化不透明度', tb_text:'文字色', tc_auto:'自動', tc_white:'白', tc_black:'黒', tb_dock:'ドックスタイル', tb_dock_hide:'ドックを自動で隠す', tb_border:'境界線を非表示', tb_pos:'位置', pos_bottom:'下', pos_top:'上', tb_align:'アイコン', set_lang:'言語', set_theme:'テーマ', th_system:'システム', th_light:'ライト', th_dark:'ダーク', set_glass_op:'ガラス不透明度', set_glass_tex:'ガラス質感', set_scale:'表示倍率', set_fastboot:'ログイン時に高速起動', set_instant:'即時フレーム表示', set_pfull:'全画面時に自動停止', set_pbatt:'バッテリー駆動時に一時停止', set_autostop:'Windows壁紙変更時に自動終了', set_tray:'閉じる(X)でトレイへ', set_wall_dir:'壁紙フォルダ', set_app_dir:'インストール先', set_cache:'キャッシュ', set_reset:'設定をリセット', btn_change:'変更', btn_open:'開く', btn_clear:'削除', btn_reset:'リセット', menu_detail:'詳細', menu_delete:'削除', det_fmt:'形式', det_size:'サイズ', det_loc:'場所', btn_close:'閉じる', btn_cancel:'キャンセル', del_title:'コレクションから削除しますか？', empty_active:'使用中の壁紙はありません', empty_wallpapers:'壁紙がありません', empty_not_found:'見つかりませんでした', btn_pick_folder:'フォルダを選択', reset_title:'設定をリセットしますか？', reset_desc:'テーマ、言語、タスクバー設定が初期状態に戻ります。', dock_na:'ドックスタイル中は選択不可' } },
-  { code: 'ko', label: '한국어', dir: 'ltr', ph: '검색...', t: { nav_wallpaper:'배경화면', nav_taskbar:'작업 표시줄', nav_settings:'설정', active_card:'활성 배경', collection_card:'컬렉션', btn_edit:'설정', btn_pause:'일시정지', btn_resume:'재생', btn_stop:'중지', flt_all:'전체', flt_video:'비디오', flt_image:'이미지', btn_add:'추가', btn_change_file:'파일 변경', mode_ratio:'비율', mode_manual:'수동', btn_reset_crop:'초기화', lbl_ratio:'화면 비율', lbl_pos:'위치', ratio_screen:'현재 화면', crop_center:'가운데', crop_left:'왼쪽', crop_right:'오른쪽', crop_full:'전체', lbl_res:'해상도', res_orig:'원본', lbl_speed:'속도', btn_apply:'적용', tb_enable:'작업 표시줄 활성화', tb_style:'스타일', tb_opacity:'배경 불투명도', tb_glass_tex:'글래스 질감', tb_max_en:'최대화 시', tb_max_style:'최대화 스타일', tb_max_op:'최대화 불투명도', tb_text:'텍스트 색상', tc_auto:'자동', tc_white:'흰색', tc_black:'검정', tb_dock:'독 스타일', tb_dock_hide:'독 자동 숨기기', tb_border:'테두리 선 숨기기', tb_pos:'위치', pos_bottom:'아래', pos_top:'위', tb_align:'아이콘', set_lang:'언어', set_theme:'테마', th_system:'시스템', th_light:'라이트', th_dark:'다크', set_glass_op:'글래스 투명도', set_glass_tex:'글래스 질감', set_scale:'배율', set_fastboot:'로그인 시 빠른 실행', set_instant:'즉시 프레임 표시', set_pfull:'전체 화면 시 자동 일시정지', set_pbatt:'배터리 사용 시 일시정지', set_autostop:'Windows 배경 변경 시 자동 중지', set_tray:'닫기(X) 시 트레이로', set_wall_dir:'배경화면 폴더', set_app_dir:'앱 위치', set_cache:'캐시', set_reset:'설정 초기화', btn_change:'변경', btn_open:'열기', btn_clear:'비우기', btn_reset:'초기화', menu_detail:'상세 정보', menu_delete:'삭제', det_fmt:'형식', det_size:'크기', det_loc:'위치', btn_close:'닫기', btn_cancel:'취소', del_title:'컬렉션에서 삭제할까요?', empty_active:'활성 배경화면 없음', empty_wallpapers:'배경화면이 없습니다', empty_not_found:'결과가 없습니다', btn_pick_folder:'폴더 선택', reset_title:'모든 설정을 초기화할까요?', reset_desc:'테마, 언어 및 작업 표시줄 스타일이 기본값으로 돌아갑니다.', dock_na:'독 스타일에서는 사용할 수 없음' } },
-  { code: 'ru', label: 'Русский', dir: 'ltr', ph: 'Поиск...', t: { nav_wallpaper:'Обои', nav_taskbar:'Панель задач', nav_settings:'Настройки', active_card:'Активные', collection_card:'Коллекция', btn_edit:'Настройки', btn_pause:'Пауза', btn_resume:'Продолжить', btn_stop:'Стоп', flt_all:'Все', flt_video:'Видео', flt_image:'Фото', btn_add:'Добавить', btn_change_file:'Выбрать файл', mode_ratio:'Пропорции', mode_manual:'Вручную', btn_reset_crop:'Сброс', lbl_ratio:'Экран', lbl_pos:'Позиция', ratio_screen:'Этот экран', crop_center:'Центр', crop_left:'Слева', crop_right:'Справа', crop_full:'Полный', lbl_res:'Разрешение', res_orig:'Оригинал', lbl_speed:'Скорость', btn_apply:'Применить', tb_enable:'Включить стиль панели', tb_style:'Стиль', tb_opacity:'Прозрачность фона', tb_glass_tex:'Текстура стекла', tb_max_en:'При разворачивании', tb_max_style:'Стиль при разворачивании', tb_max_op:'Прозрачность при разворачивании', tb_text:'Цвет текста', tc_auto:'Авто', tc_white:'Белый', tc_black:'Чёрный', tb_dock:'Стиль Dock', tb_dock_hide:'Автоскрытие Dock', tb_border:'Скрыть границу', tb_pos:'Расположение', pos_bottom:'Снизу', pos_top:'Сверху', tb_align:'Значки', set_lang:'Язык', set_theme:'Тема', th_system:'Системная', th_light:'Светлая', th_dark:'Тёмная', set_glass_op:'Непрозрачность стекла', set_glass_tex:'Текстура стекла', set_scale:'Масштаб', set_fastboot:'Быстрый запуск при входе', set_instant:'Мгновенный кадр', set_pfull:'Пауза в полном экране', set_pbatt:'Пауза от батареи', set_autostop:'Стоп при смене обоев Windows', set_tray:'Сворачивать в трей', set_wall_dir:'Папка обоев', set_app_dir:'Папка приложения', set_cache:'Кэш', set_reset:'Сброс настроек', btn_change:'Изменить', btn_open:'Открыть', btn_clear:'Очистить', btn_reset:'Сброс', menu_detail:'Подробнее', menu_delete:'Удалить', det_fmt:'Формат', det_size:'Размер', det_loc:'Путь', btn_close:'Закрыть', btn_cancel:'Отмена', del_title:'Удалить из коллекции?', empty_active:'Нет активных обоев', empty_wallpapers:'Обоев пока нет', empty_not_found:'Ничего не найдено', btn_pick_folder:'Выбрать папку', reset_title:'Сбросить все настройки?', reset_desc:'Тема, язык и стиль панели задач вернутся к исходным.', dock_na:'Недоступно в режиме Dock' } },
-  { code: 'ar', label: 'العربية', dir: 'rtl', ph: 'بحث...', t: { nav_wallpaper:'الخلفيات', nav_taskbar:'شريط المهام', nav_settings:'الإعدادات', active_card:'النشطة', collection_card:'المجموعة', btn_edit:'الإعدادات', btn_pause:'إيقاف مؤقت', btn_resume:'استئناف', btn_stop:'إيقاف', flt_all:'الكل', flt_video:'فيديو', flt_image:'صورة', btn_add:'إضافة', btn_change_file:'تغيير الملف', mode_ratio:'النسبة', mode_manual:'يدوي', btn_reset_crop:'إعادة تعيين', lbl_ratio:'نسبة الشاشة', lbl_pos:'الموضع', ratio_screen:'هذه الشاشة', crop_center:'الوسط', crop_left:'يسار', crop_right:'يمين', crop_full:'كامل', lbl_res:'الدقة', res_orig:'الأصلية', lbl_speed:'السرعة', btn_apply:'تطبيق', tb_enable:'تفعيل شريط المهام', tb_style:'النمط', tb_opacity:'شفافية الخلفية', tb_glass_tex:'ملمس الزجاج', tb_max_en:'عند التكبير', tb_max_style:'نمط التكبير', tb_max_op:'شفافية التكبير', tb_text:'لون النص', tc_auto:'تلقائي', tc_white:'أبيض', tc_black:'أسود', tb_dock:'نمط Dock', tb_dock_hide:'إخفاء Dock تلقائياً', tb_border:'إخفاء الحد', tb_pos:'الموضع', pos_bottom:'أسفل', pos_top:'أعلى', tb_align:'الأيقونات', set_lang:'اللغة', set_theme:'المظهر', th_system:'النظام', th_light:'فاتح', th_dark:'داكن', set_glass_op:'شفافية الزجاج', set_glass_tex:'ملمس الزجاج', set_scale:'التكبير', set_fastboot:'تشغيل سريع عند الدخول', set_instant:'إطار فوري بدون شاشة سوداء', set_pfull:'إيقاف تلقائي في ملء الشاشة', set_pbatt:'إيقاف تلقائي على البطارية', set_autostop:'إيقاف عند تغيير خلفية ويندوز', set_tray:'الإغلاق إلى شريط النظام', set_wall_dir:'مجلد الخلفيات', set_app_dir:'موقع التطبيق', set_cache:'الذاكرة المؤقتة', set_reset:'إعادة ضبط الإعدادات', btn_change:'تغيير', btn_open:'فتح', btn_clear:'مسح', btn_reset:'إعادة ضبط', menu_detail:'التفاصيل', menu_delete:'حذف', det_fmt:'الصيغة', det_size:'الحجم', det_loc:'الموقع', btn_close:'إغلاق', btn_cancel:'إلغاء', del_title:'حذف من المجموعة؟', empty_active:'لا توجد خلفية نشطة', empty_wallpapers:'لا توجد خلفيات بعد', empty_not_found:'لم يتم العثور على نتائج', btn_pick_folder:'اختر مجلداً', reset_title:'إعادة ضبط كل الإعدادات؟', reset_desc:'سيتم استرجاع المظهر واللغة ونمط شريط المهام للافتراضي.', dock_na:'غير متاح مع نمط Dock' } },
-  { code: 'hi', label: 'हिन्दी', dir: 'ltr', ph: 'खोजें...', t: { nav_wallpaper:'वॉलपेपर', nav_taskbar:'टास्कबार', nav_settings:'सेटिंग्स', active_card:'सक्रिय', collection_card:'संग्रह', btn_edit:'सेटिंग्स', btn_pause:'रोकें', btn_resume:'जारी रखें', btn_stop:'बंद करें', flt_all:'सभी', flt_video:'वीडियो', flt_image:'छवि', btn_add:'जोड़ें', btn_change_file:'फ़ाइल बदलें', mode_ratio:'अनुपात', mode_manual:'मैनुअल', btn_reset_crop:'रीसेट', lbl_ratio:'स्क्रीन अनुपात', lbl_pos:'स्थिति', ratio_screen:'यह स्क्रीन', crop_center:'मध्य', crop_left:'बाएँ', crop_right:'दाएँ', crop_full:'पूर्ण', lbl_res:'रिज़ॉल्यूशन', res_orig:'मूल', lbl_speed:'गति', btn_apply:'लागू करें', tb_enable:'टास्कबार स्टाइल सक्षम करें', tb_style:'स्टाइल', tb_opacity:'पृष्ठभूमि अपारदर्शिता', tb_glass_tex:'ग्लास टेक्सचर', tb_max_en:'मैक्सिमाइज़ होने पर', tb_max_style:'मैक्सिमाइज़ स्टाइल', tb_max_op:'मैक्सिमाइज़ अपारदर्शिता', tb_text:'टेक्स्ट रंग', tc_auto:'ऑटो', tc_white:'सफ़ेद', tc_black:'काला', tb_dock:'डॉक स्टाइल', tb_dock_hide:'डॉक ऑटो-हाइड', tb_border:'किनारे की रेखा छिपाएँ', tb_pos:'स्थिति', pos_bottom:'नीचे', pos_top:'ऊपर', tb_align:'आइकन', set_lang:'भाषा', set_theme:'थीम', th_system:'सिस्टम', th_light:'लाइट', th_dark:'डार्क', set_glass_op:'ग्लास अपारदर्शिता', set_glass_tex:'ग्लास टेक्सचर', set_scale:'स्केल', set_fastboot:'लॉगिन पर तेज़ स्टार्ट', set_instant:'त्वरित फ़्रेम (काली स्क्रीन नहीं)', set_pfull:'फुलस्क्रीन पर ऑटो-पॉज़', set_pbatt:'बैटरी पर ऑटो-पॉज़', set_autostop:'विंडोज़ वॉलपेपर बदलने पर बंद', set_tray:'ट्रे में छोटा करें', set_wall_dir:'वॉलपेपर फ़ोल्डर', set_app_dir:'ऐप स्थान', set_cache:'कैश', set_reset:'सेटिंग्स रीसेट करें', btn_change:'बदलें', btn_open:'खोलें', btn_clear:'साफ़ करें', btn_reset:'रीसेट', menu_detail:'विवरण', menu_delete:'हटाएँ', det_fmt:'फ़ॉर्मेट', det_size:'आकार', det_loc:'स्थान', btn_close:'बंद करें', btn_cancel:'रद्द करें', del_title:'संग्रह से हटाएँ?', empty_active:'कोई सक्रिय वॉलपेपर नहीं', empty_wallpapers:'अभी कोई वॉलपेपर नहीं', empty_not_found:'कुछ नहीं मिला', btn_pick_folder:'फ़ोल्डर चुनें', reset_title:'सभी सेटिंग्स रीसेट करें?', reset_desc:'थीम, भाषा और टास्कबार स्टाइल डिफ़ॉल्ट पर लौट आएँगे।', dock_na:'डॉक स्टाइल में उपलब्ध नहीं' } },
-  { code: 'th', label: 'ไทย', dir: 'ltr', ph: 'ค้นหา...', t: { nav_wallpaper:'วอลเปเปอร์', nav_taskbar:'ทาสก์บาร์', nav_settings:'การตั้งค่า', active_card:'กำลังใช้งาน', collection_card:'คอลเลกชัน', btn_edit:'ตั้งค่า', btn_pause:'พัก', btn_resume:'เล่นต่อ', btn_stop:'หยุด', flt_all:'ทั้งหมด', flt_video:'วิดีโอ', flt_image:'รูปภาพ', btn_add:'เพิ่ม', btn_change_file:'เปลี่ยนไฟล์', mode_ratio:'สัดส่วน', mode_manual:'กำหนดเอง', btn_reset_crop:'รีเซ็ต', lbl_ratio:'สัดส่วนหน้าจอ', lbl_pos:'ตำแหน่ง', ratio_screen:'หน้าจอนี้', crop_center:'กลาง', crop_left:'ซ้าย', crop_right:'ขวา', crop_full:'เต็มจอ', lbl_res:'ความละเอียด', res_orig:'ต้นฉบับ', lbl_speed:'ความเร็ว', btn_apply:'ใช้งาน', tb_enable:'เปิดใช้ปรับแต่งทาสก์บาร์', tb_style:'รูปแบบ', tb_opacity:'ความทึบพื้นหลัง', tb_glass_tex:'พื้นผิวกระจก', tb_max_en:'เมื่อขยายเต็มจอ', tb_max_style:'รูปแบบเมื่อขยาย', tb_max_op:'ความทึบเมื่อขยาย', tb_text:'สีข้อความ', tc_auto:'อัตโนมัติ', tc_white:'ขาว', tc_black:'ดำ', tb_dock:'สไตล์ Dock', tb_dock_hide:'ซ่อน Dock อัตโนมัติ', tb_border:'ซ่อนเส้นขอบ', tb_pos:'ตำแหน่ง', pos_bottom:'ล่าง', pos_top:'บน', tb_align:'ไอคอน', set_lang:'ภาษา', set_theme:'ธีม', th_system:'ระบบ', th_light:'สว่าง', th_dark:'มืด', set_glass_op:'ความทึบกระจก', set_glass_tex:'พื้นผิวกระจก', set_scale:'ขนาดแสดงผล', set_fastboot:'เริ่มอัตโนมัติแบบเร็ว', set_instant:'เฟรมทันที (ไม่จอดำ)', set_pfull:'หยุดชั่วคราวเมื่อเต็มจอ', set_pbatt:'หยุดชั่วคราวเมื่อใช้แบตเตอรี่', set_autostop:'หยุดอัตโนมัติเมื่อเปลี่ยนภาพ Windows', set_tray:'ปิด (X) ไปที่ถาดระบบ', set_wall_dir:'โฟลเดอร์วอลเปเปอร์', set_app_dir:'ตำแหน่งแอป', set_cache:'แคช', set_reset:'รีเซ็ตการตั้งค่า', btn_change:'เปลี่ยน', btn_open:'เปิด', btn_clear:'ล้าง', btn_reset:'รีเซ็ต', menu_detail:'รายละเอียด', menu_delete:'ลบ', det_fmt:'รูปแบบ', det_size:'ขนาด', det_loc:'ตำแหน่ง', btn_close:'ปิด', btn_cancel:'ยกเลิก', del_title:'ลบออกจากคอลเลกชัน?', empty_active:'ยังไม่มีวอลเปเปอร์ที่ใช้งาน', empty_wallpapers:'ยังไม่มีวอลเปเปอร์', empty_not_found:'ไม่พบรายการ', btn_pick_folder:'เลือกโฟลเดอร์', reset_title:'รีเซ็ตการตั้งค่าทั้งหมด?', reset_desc:'ธีม ภาษา และรูปแบบทาสก์บาร์จะกลับเป็นค่าเริ่มต้น', dock_na:'ใช้ไม่ได้ขณะเปิดสไตล์ Dock' } },
-  { code: 'jv', label: 'ꦧꦱꦗꦮ', dir: 'ltr', ph: 'ꦒꦺꦴꦭꦺꦏ꧀...', t: { nav_wallpaper:'ꦒꦩ꧀ꦧꦂꦭꦪꦂ', nav_taskbar:'ꦠꦱ꧀ꦏ꧀ꦧꦂ', nav_settings:'ꦥꦔꦠꦸꦂ', active_card:'ꦭꦒꦶꦄꦏ꧀ꦠꦶꦥ꦳꧀', collection_card:'ꦏꦺꦴꦭꦺꦏ꧀ꦱꦶ', btn_edit:'ꦥꦔꦠꦸꦂ', btn_pause:'ꦩꦤ꧀ꦝꦼꦒ꧀', btn_resume:'ꦠꦼꦫꦸꦱ꧀', btn_stop:'ꦥꦠꦺꦤꦶ', flt_all:'ꦏꦧꦺꦃ', flt_video:'ꦮ꦳ꦶꦢꦺꦪꦺꦴ', flt_image:'ꦒꦩ꧀ꦧꦂ', btn_add:'ꦠꦩ꧀ꦧꦃ', btn_change_file:'ꦒꦤ꧀ꦠꦶ', mode_ratio:'ꦫꦱꦶꦪꦺꦴ', mode_manual:'ꦩꦤꦸꦮꦭ꧀', btn_reset_crop:'ꦧꦭꦺꦏꦏꦺ', lbl_ratio:'ꦈꦏꦸꦫꦤ꧀ ꦭꦪꦂ', lbl_pos:'ꦥꦺꦴꦱꦶꦱꦶ', ratio_screen:'ꦭꦪꦂ ꦆꦏꦶ', crop_center:'ꦠꦼꦔꦃ', crop_left:'ꦏꦶꦮ', crop_right:'ꦠꦼꦔꦼꦤ꧀', crop_full:'ꦏꦧꦺꦃ', lbl_res:'ꦫꦺꦱꦺꦴꦭꦸꦱꦶ', res_orig:'ꦄꦱ꧀ꦭꦶ', lbl_speed:'ꦏꦼꦕꦼꦥꦼꦠꦤ꧀', btn_apply:'ꦥꦱꦁ', tb_enable:'ꦄꦏ꧀ꦠꦶꦥ꦳꧀ꦏꦺ ꦠꦱ꧀ꦏ꧀ꦧꦂ', tb_style:'ꦒꦪ', tb_opacity:'ꦎꦥꦱꦶꦠꦱ꧀', tb_glass_tex:'ꦠꦺꦏ꧀ꦱ꧀ꦠꦸꦂ ꦏꦕ', tb_max_en:'ꦪꦺꦤ꧀ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_max_style:'ꦒꦪ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_max_op:'ꦎꦥꦱꦶꦠꦱ꧀ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_text:'ꦮꦂꦤ ꦠꦺꦏ꧀ꦱ꧀', tc_auto:'ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', tc_white:'ꦥꦸꦠꦶꦃ', tc_black:'ꦆꦉꦁ', tb_dock:'ꦒꦪ ꦢꦺꦴꦏ꧀', tb_dock_hide:'ꦔꦸꦩ꧀ꦥꦼꦠ꧀ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', tb_border:'ꦲꦶꦭꦁꦏꦺ ꦒꦫꦶꦱ꧀', tb_pos:'ꦥꦺꦴꦱꦶꦱꦶ', pos_bottom:'ꦔꦶꦱꦺꦴꦂ', pos_top:'ꦤ꧀ꦝꦸꦮꦸꦂ', tb_align:'ꦆꦏꦺꦴꦤ꧀', set_lang:'ꦧꦱ', set_theme:'ꦠꦺꦩ', th_system:'ꦱꦶꦱ꧀ꦠꦼꦩ꧀', th_light:'ꦥꦝꦁ', th_dark:'ꦥꦼꦠꦼꦁ', set_glass_op:'ꦎꦥꦱꦶꦠꦱ꧀ ꦏꦕ', set_glass_tex:'ꦠꦺꦏ꧀ꦱ꧀ꦠꦸꦂ ꦏꦕ', set_scale:'ꦱ꧀ꦏꦭ', set_fastboot:'ꦩ꧀ꦭꦏꦸ ꦕꦼꦥꦼꦠ꧀', set_instant:'ꦆꦤ꧀ꦱ꧀ꦠꦤ꧀ ꦥ꦳ꦿꦺꦩ꧀', set_pfull:'ꦩꦤ꧀ꦝꦼꦒ꧀ ꦥ꦳ꦸꦭ꧀ꦱ꧀ꦏꦿꦶꦤ꧀', set_pbatt:'ꦩꦤ꧀ꦝꦼꦒ꧀ ꦧꦠꦼꦫꦺ', set_autostop:'ꦩꦠꦶ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', set_tray:'ꦠꦸꦠꦸꦥ꧀ ꦩꦼꦚꦁ ꦠꦿꦪ꧀', set_wall_dir:'ꦥ꦳ꦺꦴꦭ꧀ꦢꦼꦂ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', set_app_dir:'ꦥꦥꦤ꧀ ꦄꦥ꧀ꦭꦶꦏꦱꦶ', set_cache:'ꦏꦺꦱ꧀', set_reset:'ꦧꦭꦺꦏꦏꦺ ꦥꦔꦠꦸꦂ', btn_change:'ꦒꦤ꧀ꦠꦶ', btn_open:'ꦧꦸꦏꦏ꧀', btn_clear:'ꦫꦼꦱꦶꦏꦶ', btn_reset:'ꦫꦶꦱꦺꦠ꧀', menu_detail:'ꦫꦶꦚ꧀ꦕꦶ', menu_delete:'ꦧꦸꦱꦏ꧀', det_fmt:'ꦥ꦳ꦺꦴꦂꦩꦠ꧀', det_size:'ꦈꦏꦸꦫꦤ꧀', det_loc:'ꦥꦥꦤ꧀', btn_close:'ꦠꦸꦠꦸꦥ꧀', btn_cancel:'ꦧꦠꦭ꧀', del_title:'ꦧꦸꦱꦏ꧀ ꦱꦏ ꦏꦺꦴꦭꦺꦏ꧀ꦱꦶ?', empty_active:'ꦢꦸꦫꦸꦁ ꦄꦤ ꦒꦩ꧀ꦧꦂꦭꦪꦂ ꦄꦏ꧀ꦠꦶꦥ꦳꧀', empty_wallpapers:'ꦢꦸꦫꦸꦁ ꦄꦤ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', empty_not_found:'ꦎꦫ ꦏꦼꦠꦼꦩꦸ', btn_pick_folder:'ꦥꦶꦭꦶꦃ ꦥ꦳ꦺꦴꦭ꧀ꦢꦼꦂ', reset_title:'ꦧꦭꦺꦏꦏꦺ ꦏꦧꦺꦃ ꦥꦔꦠꦸꦂ?', reset_desc:'ꦠꦺꦩ, ꦧꦱ, ꦭꦤ꧀ ꦒꦪ ꦠꦱ꧀ꦏ꧀ꦧꦂ ꦧꦏꦭ꧀ ꦧꦭꦶ ꦒꦮꦤ꧀.', dock_na:'ꦎꦫ ꦆꦱ ꦪꦺꦤ꧀ ꦒꦪ ꦢꦺꦴꦏ꧀ ꦄꦏ꧀ꦠꦶꦥ꦳꧀' } },
-  { code: 'de', label: 'Deutsch', dir: 'ltr', ph: 'Suchen...', t: { nav_wallpaper:'Hintergrund', nav_taskbar:'Taskleiste', nav_settings:'Einstellungen', active_card:'Aktiv', collection_card:'Sammlung', btn_edit:'Einstellungen', btn_pause:'Pause', btn_resume:'Weiter', btn_stop:'Stoppen', flt_all:'Alle', flt_video:'Video', flt_image:'Bild', btn_add:'Neu', btn_change_file:'Datei wählen', mode_ratio:'Format', mode_manual:'Manuell', btn_reset_crop:'Zurücksetzen', lbl_ratio:'Bildschirmformat', lbl_pos:'Position', ratio_screen:'Dieser Bildschirm', crop_center:'Mitte', crop_left:'Links', crop_right:'Rechts', crop_full:'Voll', lbl_res:'Auflösung', res_orig:'Original', lbl_speed:'Tempo', btn_apply:'Anwenden', tb_enable:'Taskleiste anpassen', tb_style:'Stil', tb_opacity:'Deckkraft', tb_glass_tex:'Glas-Textur', tb_max_en:'Bei Maximiert', tb_max_style:'Stil (Maximiert)', tb_max_op:'Deckkraft (Maximiert)', tb_text:'Textfarbe', tc_auto:'Auto', tc_white:'Weiß', tc_black:'Schwarz', tb_dock:'Dock-Stil', tb_dock_hide:'Dock automatisch ausblenden', tb_border:'Randlinie ausblenden', tb_pos:'Position', pos_bottom:'Unten', pos_top:'Oben', tb_align:'Symbole', set_lang:'Sprache', set_theme:'Design', th_system:'System', th_light:'Hell', th_dark:'Dunkel', set_glass_op:'Glas-Deckkraft', set_glass_tex:'Glas-Textur', set_scale:'Skalierung', set_fastboot:'Schnellstart bei Anmeldung', set_instant:'Sofortbild (kein Schwarz)', set_pfull:'Auto-Pause bei Vollbild', set_pbatt:'Auto-Pause im Akkubetrieb', set_autostop:'Stopp bei Windows-Bildwechsel', set_tray:'Schließen in Tray', set_wall_dir:'Wallpaper-Ordner', set_app_dir:'App-Speicherort', set_cache:'Cache', set_reset:'Einstellungen zurücksetzen', btn_change:'Ändern', btn_open:'Öffnen', btn_clear:'Leeren', btn_reset:'Zurücksetzen', menu_detail:'Details', menu_delete:'Löschen', det_fmt:'Format', det_size:'Größe', det_loc:'Pfad', btn_close:'Schließen', btn_cancel:'Abbrechen', del_title:'Aus Sammlung entfernen?', empty_active:'Kein aktiver Hintergrund', empty_wallpapers:'Noch keine Hintergründe', empty_not_found:'Nichts gefunden', btn_pick_folder:'Ordner wählen', reset_title:'Alle Einstellungen zurücksetzen?', reset_desc:'Design, Sprache und Taskleistenstil werden zurückgesetzt.', dock_na:'Im Dock-Stil nicht verfügbar' } },
-  { code: 'it', label: 'Italiano', dir: 'ltr', ph: 'Cerca...', t: { nav_wallpaper:'Sfondo', nav_taskbar:'Barra applicazioni', nav_settings:'Impostazioni', active_card:'Attivo', collection_card:'Raccolta', btn_edit:'Impostazioni', btn_pause:'Pausa', btn_resume:'Riprendi', btn_stop:'Ferma', flt_all:'Tutti', flt_video:'Video', flt_image:'Immagine', btn_add:'Aggiungi', btn_change_file:'Cambia file', mode_ratio:'Formato', mode_manual:'Manuale', btn_reset_crop:'Ripristina', lbl_ratio:'Formato schermo', lbl_pos:'Posizione', ratio_screen:'Questo schermo', crop_center:'Centro', crop_left:'Sinistra', crop_right:'Destra', crop_full:'Intero', lbl_res:'Risoluzione', res_orig:'Originale', lbl_speed:'Velocità', btn_apply:'Applica', tb_enable:'Personalizza barra', tb_style:'Stile', tb_opacity:'Opacità sfondo', tb_glass_tex:'Texture vetro', tb_max_en:'Quando massimizzata', tb_max_style:'Stile massimizzato', tb_max_op:'Opacità massimizzata', tb_text:'Colore testo', tc_auto:'Auto', tc_white:'Bianco', tc_black:'Nero', tb_dock:'Stile Dock', tb_dock_hide:'Nascondi Dock automaticamente', tb_border:'Nascondi bordo', tb_pos:'Posizione', pos_bottom:'Basso', pos_top:'Alto', tb_align:'Icone', set_lang:'Lingua', set_theme:'Tema', th_system:'Sistema', th_light:'Chiaro', th_dark:'Scuro', set_glass_op:'Opacità Glass', set_glass_tex:'Texture vetro', set_scale:'Scala', set_fastboot:'Avvio rapido all’accesso', set_instant:'Frame istantaneo', set_pfull:'Pausa automatica a schermo intero', set_pbatt:'Pausa automatica a batteria', set_autostop:'Ferma al cambio sfondo Windows', set_tray:'Chiudi nella tray', set_wall_dir:'Cartella sfondi', set_app_dir:'Posizione app', set_cache:'Cache', set_reset:'Ripristina impostazioni', btn_change:'Cambia', btn_open:'Apri', btn_clear:'Svuota', btn_reset:'Ripristina', menu_detail:'Dettagli', menu_delete:'Elimina', det_fmt:'Formato', det_size:'Dimensione', det_loc:'Percorso', btn_close:'Chiudi', btn_cancel:'Annulla', del_title:'Rimuovere dalla raccolta?', empty_active:'Nessuno sfondo attivo', empty_wallpapers:'Nessuno sfondo presente', empty_not_found:'Nessun risultato', btn_pick_folder:'Scegli cartella', reset_title:'Ripristinare tutte le impostazioni?', reset_desc:'Tema, lingua e stile della barra torneranno predefiniti.', dock_na:'Non disponibile con Stile Dock' } },
-  { code: 'es', label: 'Español', dir: 'ltr', ph: 'Buscar...', t: { nav_wallpaper:'Fondos', nav_taskbar:'Barra de tareas', nav_settings:'Ajustes', active_card:'Activo', collection_card:'Colección', btn_edit:'Ajustes', btn_pause:'Pausa', btn_resume:'Reanudar', btn_stop:'Detener', flt_all:'Todo', flt_video:'Video', flt_image:'Imagen', btn_add:'Añadir', btn_change_file:'Cambiar archivo', mode_ratio:'Formato', mode_manual:'Manual', btn_reset_crop:'Restablecer', lbl_ratio:'Formato de pantalla', lbl_pos:'Posición', ratio_screen:'Esta pantalla', crop_center:'Centro', crop_left:'Izquierda', crop_right:'Derecha', crop_full:'Completo', lbl_res:'Resolución', res_orig:'Original', lbl_speed:'Velocidad', btn_apply:'Aplicar', tb_enable:'Activar barra', tb_style:'Estilo', tb_opacity:'Opacidad del fondo', tb_glass_tex:'Textura de cristal', tb_max_en:'Al maximizar', tb_max_style:'Estilo al maximizar', tb_max_op:'Opacidad al maximizar', tb_text:'Color de texto', tc_auto:'Auto', tc_white:'Blanco', tc_black:'Negro', tb_dock:'Estilo Dock', tb_dock_hide:'Ocultar Dock automáticamente', tb_border:'Ocultar borde', tb_pos:'Posición', pos_bottom:'Abajo', pos_top:'Arriba', tb_align:'Iconos', set_lang:'Idioma', set_theme:'Tema', th_system:'Sistema', th_light:'Claro', th_dark:'Oscuro', set_glass_op:'Opacidad Glass', set_glass_tex:'Textura de cristal', set_scale:'Escala', set_fastboot:'Inicio rápido al entrar', set_instant:'Fotograma instantáneo', set_pfull:'Pausa en pantalla completa', set_pbatt:'Pausa con batería', set_autostop:'Detener al cambiar fondo de Windows', set_tray:'Cerrar (X) a la bandeja', set_wall_dir:'Carpeta de fondos', set_app_dir:'Ubicación de la app', set_cache:'Caché', set_reset:'Restablecer ajustes', btn_change:'Cambiar', btn_open:'Abrir', btn_clear:'Limpiar', btn_reset:'Restablecer', menu_detail:'Detalles', menu_delete:'Eliminar', det_fmt:'Formato', det_size:'Tamaño', det_loc:'Ubicación', btn_close:'Cerrar', btn_cancel:'Cancelar', del_title:'¿Eliminar de la colección?', empty_active:'Sin fondo activo', empty_wallpapers:'Aún no hay fondos', empty_not_found:'Sin resultados', btn_pick_folder:'Elegir carpeta', reset_title:'¿Restablecer todos los ajustes?', reset_desc:'El tema, idioma y estilo de barra volverán al valor inicial.', dock_na:'No disponible con Estilo Dock' } },
-  { code: 'fr', label: 'Français', dir: 'ltr', ph: 'Rechercher...', t: { nav_wallpaper:'Fonds', nav_taskbar:'Barre des tâches', nav_settings:'Paramètres', active_card:'Actif', collection_card:'Collection', btn_edit:'Paramètres', btn_pause:'Pause', btn_resume:'Reprendre', btn_stop:'Arrêter', flt_all:'Tous', flt_video:'Vidéo', flt_image:'Image', btn_add:'Ajouter', btn_change_file:'Changer fichier', mode_ratio:'Format', mode_manual:'Manuel', btn_reset_crop:'Réinitialiser', lbl_ratio:'Format d’écran', lbl_pos:'Position', ratio_screen:'Cet écran', crop_center:'Centre', crop_left:'Gauche', crop_right:'Droite', crop_full:'Complet', lbl_res:'Résolution', res_orig:'Originale', lbl_speed:'Vitesse', btn_apply:'Appliquer', tb_enable:'Personnaliser la barre', tb_style:'Style', tb_opacity:'Opacité du fond', tb_glass_tex:'Texture de verre', tb_max_en:'Si maximisé', tb_max_style:'Style maximisé', tb_max_op:'Opacité maximisée', tb_text:'Couleur du texte', tc_auto:'Auto', tc_white:'Blanc', tc_black:'Noir', tb_dock:'Style Dock', tb_dock_hide:'Masquer le Dock auto', tb_border:'Masquer la bordure', tb_pos:'Position', pos_bottom:'Bas', pos_top:'Haut', tb_align:'Icônes', set_lang:'Langue', set_theme:'Thème', th_system:'Système', th_light:'Clair', th_dark:'Sombre', set_glass_op:'Opacité Glass', set_glass_tex:'Texture de verre', set_scale:'Échelle', set_fastboot:'Démarrage rapide', set_instant:'Image instantanée', set_pfull:'Pause en plein écran', set_pbatt:'Pause sur batterie', set_autostop:'Arrêt si fond Windows changé', set_tray:'Fermer vers la zone', set_wall_dir:'Dossier des fonds', set_app_dir:'Emplacement de l’app', set_cache:'Cache', set_reset:'Réinitialiser les paramètres', btn_change:'Modifier', btn_open:'Ouvrir', btn_clear:'Vider', btn_reset:'Réinitialiser', menu_detail:'Détails', menu_delete:'Supprimer', det_fmt:'Format', det_size:'Taille', det_loc:'Emplacement', btn_close:'Fermer', btn_cancel:'Annuler', del_title:'Supprimer de la collection ?', empty_active:'Aucun fond actif', empty_wallpapers:'Aucun fond pour le moment', empty_not_found:'Aucun résultat', btn_pick_folder:'Choisir un dossier', reset_title:'Réinitialiser tous les paramètres ?', reset_desc:'Le thème, la langue et le style de la barre seront réinitialisés.', dock_na:'Indisponible en mode Dock' } }
+  { code: 'en', label: 'English', dir: 'ltr', ph: 'Search...', t: { nav_wallpaper:'Wallpaper', nav_taskbar:'Taskbar', nav_settings:'Settings', wp_enable:'Enable Wallpaper', active_card:'Active', collection_card:'Collection', st_playing:'Playing', st_paused:'Paused', st_idle:'Inactive', lbl_quality:'Quality', lbl_static:'Static', btn_add_wall:'Add Wallpaper', set_sec_pref:'Preferences', set_sec_sys:'Storage & System', btn_edit:'Settings', btn_pause:'Pause', btn_resume:'Resume', btn_stop:'Stop', flt_all:'All', flt_video:'Video', flt_image:'Image', btn_add:'Add', btn_change_file:'Change File', mode_ratio:'Ratio', mode_manual:'Manual', btn_reset_crop:'Reset Crop', lbl_ratio:'Screen Ratio', lbl_pos:'Position', ratio_screen:'This screen', crop_center:'Center', crop_left:'Left', crop_right:'Right', crop_full:'Full', lbl_res:'Resolution', lbl_fps:'Video FPS', res_orig:'Original', lbl_speed:'Speed', btn_apply:'Apply', tb_enable:'Enable Taskbar', tb_sec_appearance:'Appearance & Style', tb_sec_dock:'Dock & Behavior', tb_style:'Style', tb_opacity:'Backdrop Opacity', tb_glass_tex:'Glass Texture', tb_max_en:'On Maximized', tb_sub_max:'Override taskbar style when a window is maximized', tb_max_style:'Maximized Style', tb_max_op:'Maximized Opacity', tb_text:'Text Color', tc_auto:'Auto', tc_white:'White', tc_black:'Black', tb_tc_hint_normal:'Follows native Windows theme color', tb_tc_hint_wall:'Adapts automatically to wallpaper brightness', tb_tc_hint_hybrid:'Desktop follows wallpaper · Apps follow screen brightness', tb_tc_hint_white:'Always uses light text and icons', tb_tc_hint_black:'Always uses dark text and icons', tb_dock:'Dock Style', tb_sub_dock:'Floating dock cards with smooth icon magnification', tb_dock_shape:'Corner Shape', sh_round:'Round', sh_rounded:'Rounded', sh_square:'Square', tb_dock_fps:'Dock Animation FPS', tb_dock_hide:'Auto-hide Dock', tb_sub_autohide:'Slide away when idle & allow full-height maximized apps', tb_dock_delay:'Hide Delay', unit_sec:'s', tb_border:'Hide edge border', tb_sub_border:'Remove the subtle border line along the taskbar edge', tb_prev_hide:'Preview hide', tb_off:'Off', tb_pos:'Position', pos_bottom:'Bottom', pos_top:'Top', tb_align:'Icons', set_lang:'Language', set_theme:'Theme', th_system:'System', th_light:'Light', th_dark:'Dark', set_glass_op:'Glass Opacity', set_glass_tex:'Glass Texture', set_scale:'Scale', set_fastboot:'Fast Boot at login', set_instant:'Instant Frame (no black flash)', set_pfull:'Auto-pause on Fullscreen', set_pbatt:'Auto-pause on battery', set_autostop:'Auto-stop on Windows wallpaper change', set_tray:'Close (X) to Tray', set_wall_dir:'Wallpaper Folder', set_app_dir:'App Location', set_cache:'Cache', set_reset:'Reset Settings', btn_change:'Change', btn_open:'Open', btn_clear:'Clear', btn_reset:'Reset', menu_detail:'Details', menu_delete:'Delete', det_fmt:'Format', det_size:'Size', det_loc:'Location', btn_close:'Close', btn_cancel:'Cancel', del_title:'Remove from Collection?', empty_active:'No active wallpaper', empty_wallpapers:'No wallpapers yet', empty_not_found:'Nothing found', btn_pick_folder:'Choose Folder', reset_title:'Reset all settings?', reset_desc:'Theme, language, and taskbar style will revert to default.', dock_na:'Not available while Dock Style is on' } },
+  { code: 'id', label: 'Bahasa Indonesia', dir: 'ltr', ph: 'Cari...', t: { nav_wallpaper:'Wallpaper', nav_taskbar:'Taskbar', nav_settings:'Setelan', wp_enable:'Aktifkan Wallpaper', active_card:'Active', collection_card:'Collection', st_playing:'Berjalan', st_paused:'Dijeda', st_idle:'Nonaktif', lbl_quality:'Kualitas', lbl_static:'Statis', btn_add_wall:'Tambah Wallpaper', set_sec_pref:'Preferensi', set_sec_sys:'Penyimpanan & Sistem', btn_edit:'Setting', btn_pause:'Jeda', btn_resume:'Lanjut', btn_stop:'Matikan', flt_all:'Semua', flt_video:'Video', flt_image:'Gambar', btn_add:'Tambah', btn_change_file:'Ganti File', mode_ratio:'Rasio', mode_manual:'Manual', btn_reset_crop:'Reset Crop', lbl_ratio:'Rasio Layar', lbl_pos:'Posisi', ratio_screen:'Layar ini', crop_center:'Tengah', crop_left:'Kiri', crop_right:'Kanan', crop_full:'Penuh', lbl_res:'Resolusi', lbl_fps:'FPS Video', res_orig:'Asli', lbl_speed:'Kecepatan', btn_apply:'Terapkan', tb_enable:'Aktifkan Taskbar', tb_sec_appearance:'Tampilan & Gaya', tb_sec_dock:'Dock & Perilaku', tb_style:'Gaya', tb_opacity:'Opasitas Latar', tb_glass_tex:'Tekstur Glass', tb_max_en:'Saat Maximized', tb_sub_max:'Ubah gaya otomatis saat jendela layar penuh', tb_max_style:'Gaya Maximized', tb_max_op:'Opasitas Maximized', tb_text:'Warna Teks', tc_auto:'Otomatis', tc_white:'Putih', tc_black:'Hitam', tb_tc_hint_normal:'Mengikuti warna tema bawaan Windows', tb_tc_hint_wall:'Otomatis menyesuaikan kecerahan wallpaper', tb_tc_hint_hybrid:'Desktop ikut wallpaper · Aplikasi ikut kecerahan layar', tb_tc_hint_white:'Teks dan ikon selalu berwarna putih', tb_tc_hint_black:'Teks dan ikon selalu berwarna hitam', tb_dock:'Dock Style', tb_sub_dock:'Kartu mengambang & pembesaran ikon halus', tb_dock_shape:'Bentuk Sudut', sh_round:'Bulat', sh_rounded:'Tumpul', sh_square:'Kotak', tb_dock_fps:'FPS Animasi Dock', tb_dock_hide:'Sembunyikan otomatis', tb_sub_autohide:'Sembunyi otomatis & layar penuh saat maximized', tb_dock_delay:'Jeda Sembunyikan', unit_sec:'dtk', tb_border:'Sembunyikan garis tepi', tb_sub_border:'Hilangkan garis tipis di tepi taskbar', tb_prev_hide:'Uji sembunyi', tb_off:'Nonaktif', tb_pos:'Posisi', pos_bottom:'Bawah', pos_top:'Atas', tb_align:'Ikon', set_lang:'Bahasa', set_theme:'Tema', th_system:'Sistem', th_light:'Terang', th_dark:'Gelap', set_glass_op:'Opasitas Glass', set_glass_tex:'Tekstur Glass', set_scale:'Skala', set_fastboot:'Fast Boot saat login', set_instant:'Instant Frame (anti layar hitam)', set_pfull:'Auto-pause saat Fullscreen', set_pbatt:'Auto-pause saat baterai', set_autostop:'Berhenti otomatis saat ganti wallpaper Windows', set_tray:'Tutup (X) ke Tray', set_wall_dir:'Folder Wallpaper', set_app_dir:'Lokasi Aplikasi', set_cache:'Cache', set_reset:'Reset Setelan', btn_change:'Ubah', btn_open:'Buka', btn_clear:'Bersihkan', btn_reset:'Reset', menu_detail:'Detail', menu_delete:'Hapus', det_fmt:'Format', det_size:'Ukuran', det_loc:'Lokasi', btn_close:'Tutup', btn_cancel:'Batal', del_title:'Hapus dari Collection?', empty_active:'Belum ada wallpaper aktif', empty_wallpapers:'Belum ada wallpaper', empty_not_found:'Tidak ditemukan', btn_pick_folder:'Pilih Folder', reset_title:'Reset semua setelan?', reset_desc:'Tema, bahasa, dan gaya taskbar akan dikembalikan ke bawaan.', dock_na:'Tidak tersedia saat Dock Style aktif' } },
+  { code: 'zh', label: '中文', dir: 'ltr', ph: '搜索...', t: { nav_wallpaper:'壁纸', nav_taskbar:'任务栏', nav_settings:'设置', wp_enable:'启用壁纸', active_card:'当前壁纸', collection_card:'壁纸库', st_playing:'播放中', st_paused:'已暂停', st_idle:'未启用', lbl_quality:'画质', lbl_static:'静态', btn_add_wall:'添加壁纸', set_sec_pref:'偏好设置', set_sec_sys:'存储与系统', btn_edit:'设置', btn_pause:'暂停', btn_resume:'继续', btn_stop:'停止', flt_all:'全部', flt_video:'视频', flt_image:'图片', btn_add:'添加', btn_change_file:'更换文件', mode_ratio:'比例', mode_manual:'手动', btn_reset_crop:'重置裁剪', lbl_ratio:'屏幕比例', lbl_pos:'位置', ratio_screen:'当前屏幕', crop_center:'居中', crop_left:'靠左', crop_right:'靠右', crop_full:'完整', lbl_res:'分辨率', lbl_fps:'视频帧率', res_orig:'原始画质', lbl_speed:'速度', btn_apply:'应用', tb_enable:'启用任务栏样式', tb_sec_appearance:'外观与样式', tb_sec_dock:'Dock 与行为', tb_style:'样式', tb_opacity:'背景透明度', tb_glass_tex:'玻璃质感', tb_max_en:'窗口最大化时', tb_sub_max:'窗口最大化时自动切换样式', tb_max_style:'最大化样式', tb_max_op:'最大化透明度', tb_text:'文字颜色', tc_auto:'自动', tc_white:'白色', tc_black:'黑色', tb_tc_hint_normal:'跟随 Windows 系统主题颜色', tb_tc_hint_wall:'根据壁纸明暗自动适配文字颜色', tb_tc_hint_hybrid:'桌面随壁纸 · 应用随画面明暗适配', tb_tc_hint_white:'始终使用浅色文字和图标', tb_tc_hint_black:'始终使用深色文字和图标', tb_dock:'悬浮 Dock 样式', tb_sub_dock:'悬浮卡片与顺滑图标缩放', tb_dock_shape:'边角形状', sh_round:'胶囊', sh_rounded:'圆角', sh_square:'直角', tb_dock_fps:'Dock 动画帧率', tb_dock_hide:'自动隐藏 Dock', tb_sub_autohide:'空闲时滑出并在最大化时铺满屏幕', tb_dock_delay:'隐藏延迟', unit_sec:'秒', tb_border:'隐藏边缘线', tb_sub_border:'移除任务栏边缘的细分隔线', tb_prev_hide:'预览隐藏', tb_off:'已关闭', tb_pos:'位置', pos_bottom:'底部', pos_top:'顶部', tb_align:'图标位置', set_lang:'语言', set_theme:'主题', th_system:'系统', th_light:'浅色', th_dark:'深色', set_glass_op:'毛玻璃透明度', set_glass_tex:'玻璃质感', set_scale:'缩放', set_fastboot:'开机快速启动', set_instant:'瞬间首帧（防黑屏）', set_pfull:'全屏自动暂停', set_pbatt:'电池模式自动暂停', set_autostop:'更换系统壁纸时自动停止', set_tray:'关闭时最小化到托盘', set_wall_dir:'壁纸文件夹', set_app_dir:'安装位置', set_cache:'缓存', set_reset:'重置设置', btn_change:'更改', btn_open:'打开', btn_clear:'清理', btn_reset:'重置', menu_detail:'详情', menu_delete:'删除', det_fmt:'格式', det_size:'大小', det_loc:'路径', btn_close:'关闭', btn_cancel:'取消', del_title:'从壁纸库删除？', empty_active:'暂无使用中的壁纸', empty_wallpapers:'暂无壁纸', empty_not_found:'未找到匹配项', btn_pick_folder:'选择文件夹', reset_title:'重置所有设置？', reset_desc:'主题、语言与任务栏样式将恢复默认。', dock_na:'Dock 模式下不可用' } },
+  { code: 'ja', label: '日本語', dir: 'ltr', ph: '検索...', t: { nav_wallpaper:'壁紙', nav_taskbar:'タスクバー', nav_settings:'設定', wp_enable:'壁紙を有効にする', active_card:'使用中', collection_card:'コレクション', st_playing:'再生中', st_paused:'一時停止', st_idle:'停止中', lbl_quality:'画質', lbl_static:'静止画', btn_add_wall:'壁紙を追加', set_sec_pref:'一般・外観', set_sec_sys:'ストレージとシステム', btn_edit:'設定', btn_pause:'一時停止', btn_resume:'再開', btn_stop:'停止', flt_all:'すべて', flt_video:'動画', flt_image:'画像', btn_add:'追加', btn_change_file:'ファイル変更', mode_ratio:'比率', mode_manual:'手動', btn_reset_crop:'リセット', lbl_ratio:'画面比率', lbl_pos:'位置', ratio_screen:'この画面', crop_center:'中央', crop_left:'左', crop_right:'右', crop_full:'全体', lbl_res:'解像度', lbl_fps:'動画 FPS', res_orig:'オリジナル', lbl_speed:'再生速度', btn_apply:'適用', tb_enable:'タスクバー設定を有効化', tb_sec_appearance:'外観とスタイル', tb_sec_dock:'ドックと動作', tb_style:'スタイル', tb_opacity:'背景の不透明度', tb_glass_tex:'ガラス質感', tb_max_en:'最大化時', tb_sub_max:'ウィンドウ最大化時にスタイルを自動切替', tb_max_style:'最大化スタイル', tb_max_op:'最大化不透明度', tb_text:'文字色', tc_auto:'自動', tc_white:'白', tc_black:'黒', tb_tc_hint_normal:'Windows の標準テーマに合わせる', tb_tc_hint_wall:'壁紙の明るさに合わせて自動調整', tb_tc_hint_hybrid:'デスクトップは壁紙 · アプリは画面の明るさに連動', tb_tc_hint_white:'常に白い文字とアイコンを使用', tb_tc_hint_black:'常に黒い文字とアイコンを使用', tb_dock:'ドックスタイル', tb_sub_dock:'浮遊ドックカードとなめらかなアイコン拡大', tb_dock_shape:'角の形状', sh_round:'丸型', sh_rounded:'角丸', sh_square:'四角', tb_dock_fps:'ドック FPS', tb_dock_hide:'ドックを自動で隠す', tb_sub_autohide:'自動で隠れ、最大化アプリを画面下端まで表示', tb_dock_delay:'非表示までの遅延', unit_sec:'秒', tb_border:'境界線を非表示', tb_sub_border:'タスクバー端の細い境界線を消す', tb_prev_hide:'非表示をテスト', tb_off:'オフ', tb_pos:'位置', pos_bottom:'下', pos_top:'上', tb_align:'アイコン', set_lang:'言語', set_theme:'テーマ', th_system:'システム', th_light:'ライト', th_dark:'ダーク', set_glass_op:'ガラス不透明度', set_glass_tex:'ガラス質感', set_scale:'表示倍率', set_fastboot:'ログイン時に高速起動', set_instant:'即時フレーム表示', set_pfull:'全画面時に自動停止', set_pbatt:'バッテリー駆動時に一時停止', set_autostop:'Windows壁紙変更時に自動終了', set_tray:'閉じる(X)でトレイへ', set_wall_dir:'壁紙フォルダ', set_app_dir:'インストール先', set_cache:'キャッシュ', set_reset:'設定をリセット', btn_change:'変更', btn_open:'開く', btn_clear:'削除', btn_reset:'リセット', menu_detail:'詳細', menu_delete:'削除', det_fmt:'形式', det_size:'サイズ', det_loc:'場所', btn_close:'閉じる', btn_cancel:'キャンセル', del_title:'コレクションから削除しますか？', empty_active:'使用中の壁紙はありません', empty_wallpapers:'壁紙がありません', empty_not_found:'見つかりませんでした', btn_pick_folder:'フォルダを選択', reset_title:'設定をリセットしますか？', reset_desc:'テーマ、言語、タスクバー設定が初期状態に戻ります。', dock_na:'ドックスタイル中は選択不可' } },
+  { code: 'ko', label: '한국어', dir: 'ltr', ph: '검색...', t: { nav_wallpaper:'배경화면', nav_taskbar:'작업 표시줄', nav_settings:'설정', wp_enable:'배경화면 활성화', active_card:'활성 배경', collection_card:'컬렉션', st_playing:'재생 중', st_paused:'일시정지', st_idle:'비활성', lbl_quality:'품질', lbl_static:'정지 이미지', btn_add_wall:'배경화면 추가', set_sec_pref:'환경설정', set_sec_sys:'저장소 및 시스템', btn_edit:'설정', btn_pause:'일시정지', btn_resume:'재생', btn_stop:'중지', flt_all:'전체', flt_video:'비디오', flt_image:'이미지', btn_add:'추가', btn_change_file:'파일 변경', mode_ratio:'비율', mode_manual:'수동', btn_reset_crop:'초기화', lbl_ratio:'화면 비율', lbl_pos:'위치', ratio_screen:'현재 화면', crop_center:'가운데', crop_left:'왼쪽', crop_right:'오른쪽', crop_full:'전체', lbl_res:'해상도', lbl_fps:'비디오 FPS', res_orig:'원본', lbl_speed:'속도', btn_apply:'적용', tb_enable:'작업 표시줄 활성화', tb_sec_appearance:'외관 및 스타일', tb_sec_dock:'독 및 동작', tb_style:'스타일', tb_opacity:'배경 불투명도', tb_glass_tex:'글래스 질감', tb_max_en:'최대화 시', tb_sub_max:'창 최대화 시 스타일 자동 전환', tb_max_style:'최대화 스타일', tb_max_op:'최대화 불투명도', tb_text:'텍스트 색상', tc_auto:'자동', tc_white:'흰색', tc_black:'검정', tb_tc_hint_normal:'Windows 기본 테마 색상 사용', tb_tc_hint_wall:'배경화면 밝기에 따라 자동 조절', tb_tc_hint_hybrid:'바탕화면은 배경 기준 · 앱은 화면 밝기 기준', tb_tc_hint_white:'항상 밝은 텍스트와 아이콘 사용', tb_tc_hint_black:'항상 어두운 텍스트와 아이콘 사용', tb_dock:'독 스타일', tb_sub_dock:'플로팅 독 카드 및 부드러운 아이콘 확대', tb_dock_shape:'모서리 모양', sh_round:'캡슐', sh_rounded:'둥근 사각', sh_square:'직각', tb_dock_fps:'독 애니메이션 FPS', tb_dock_hide:'독 자동 숨기기', tb_sub_autohide:'자동 숨김 및 최대화 시 전체 높이 표시', tb_dock_delay:'숨기기 지연', unit_sec:'초', tb_border:'테두리 선 숨기기', tb_sub_border:'작업 표시줄 가장자리의 얇은 선 제거', tb_prev_hide:'숨김 미리보기', tb_off:'꺼짐', tb_pos:'위치', pos_bottom:'아래', pos_top:'위', tb_align:'아이콘', set_lang:'언어', set_theme:'테마', th_system:'시스템', th_light:'라이트', th_dark:'다크', set_glass_op:'글래스 투명도', set_glass_tex:'글래스 질감', set_scale:'배율', set_fastboot:'로그인 시 빠른 실행', set_instant:'즉시 프레임 표시', set_pfull:'전체 화면 시 자동 일시정지', set_pbatt:'배터리 사용 시 일시정지', set_autostop:'Windows 배경 변경 시 자동 중지', set_tray:'닫기(X) 시 트레이로', set_wall_dir:'배경화면 폴더', set_app_dir:'앱 위치', set_cache:'캐시', set_reset:'설정 초기화', btn_change:'변경', btn_open:'열기', btn_clear:'비우기', btn_reset:'초기화', menu_detail:'상세 정보', menu_delete:'삭제', det_fmt:'형식', det_size:'크기', det_loc:'위치', btn_close:'닫기', btn_cancel:'취소', del_title:'컬렉션에서 삭제할까요?', empty_active:'활성 배경화면 없음', empty_wallpapers:'배경화면이 없습니다', empty_not_found:'결과가 없습니다', btn_pick_folder:'폴더 선택', reset_title:'모든 설정을 초기화할까요?', reset_desc:'테마, 언어 및 작업 표시줄 스타일이 기본값으로 돌아갑니다.', dock_na:'독 스타일에서는 사용할 수 없음' } },
+  { code: 'ru', label: 'Русский', dir: 'ltr', ph: 'Поиск...', t: { nav_wallpaper:'Обои', nav_taskbar:'Панель задач', nav_settings:'Настройки', wp_enable:'Включить обои', active_card:'Активные', collection_card:'Коллекция', st_playing:'Активно', st_paused:'Пауза', st_idle:'Неактивно', lbl_quality:'Качество', lbl_static:'Статика', btn_add_wall:'Добавить обои', set_sec_pref:'Параметры', set_sec_sys:'Хранилище и система', btn_edit:'Настройки', btn_pause:'Пауза', btn_resume:'Продолжить', btn_stop:'Стоп', flt_all:'Все', flt_video:'Видео', flt_image:'Фото', btn_add:'Добавить', btn_change_file:'Выбрать файл', mode_ratio:'Пропорции', mode_manual:'Вручную', btn_reset_crop:'Сброс', lbl_ratio:'Экран', lbl_pos:'Позиция', ratio_screen:'Этот экран', crop_center:'Центр', crop_left:'Слева', crop_right:'Справа', crop_full:'Полный', lbl_res:'Разрешение', lbl_fps:'FPS видео', res_orig:'Оригинал', lbl_speed:'Скорость', btn_apply:'Применить', tb_enable:'Включить стиль панели', tb_sec_appearance:'Внешний вид', tb_sec_dock:'Dock и поведение', tb_style:'Стиль', tb_opacity:'Прозрачность фона', tb_glass_tex:'Текстура стекла', tb_max_en:'При разворачивании', tb_sub_max:'Менять стиль при развёрнутом окне', tb_max_style:'Стиль при разворачивании', tb_max_op:'Прозрачность при разворачивании', tb_text:'Цвет текста', tc_auto:'Авто', tc_white:'Белый', tc_black:'Чёрный', tb_tc_hint_normal:'Следует стандартной теме Windows', tb_tc_hint_wall:'Подстраивается под яркость обоев', tb_tc_hint_hybrid:'Рабочий стол: обои · Приложения: яркость экрана', tb_tc_hint_white:'Всегда светлый текст и значки', tb_tc_hint_black:'Всегда тёмный текст и значки', tb_dock:'Стиль Dock', tb_sub_dock:'Плавающие карточки и плавное увеличение значков', tb_dock_shape:'Форма углов', sh_round:'Капсула', sh_rounded:'Скруглён', sh_square:'Квадрат', tb_dock_fps:'FPS анимации Dock', tb_dock_hide:'Автоскрытие Dock', tb_sub_autohide:'Скрывать панель и раскрывать окна на весь экран', tb_dock_delay:'Задержка скрытия', unit_sec:'с', tb_border:'Скрыть границу', tb_sub_border:'Убрать тонкую линию по краю панели', tb_prev_hide:'Тест скрытия', tb_off:'Выкл', tb_pos:'Расположение', pos_bottom:'Снизу', pos_top:'Сверху', tb_align:'Значки', set_lang:'Язык', set_theme:'Тема', th_system:'Системная', th_light:'Светлая', th_dark:'Тёмная', set_glass_op:'Непрозрачность стекла', set_glass_tex:'Текстура стекла', set_scale:'Масштаб', set_fastboot:'Быстрый запуск при входе', set_instant:'Мгновенный кадр', set_pfull:'Пауза в полном экране', set_pbatt:'Пауза от батареи', set_autostop:'Стоп при смене обоев Windows', set_tray:'Сворачивать в трей', set_wall_dir:'Папка обоев', set_app_dir:'Папка приложения', set_cache:'Кэш', set_reset:'Сброс настроек', btn_change:'Изменить', btn_open:'Открыть', btn_clear:'Очистить', btn_reset:'Сброс', menu_detail:'Подробнее', menu_delete:'Удалить', det_fmt:'Формат', det_size:'Размер', det_loc:'Путь', btn_close:'Закрыть', btn_cancel:'Отмена', del_title:'Удалить из коллекции?', empty_active:'Нет активных обоев', empty_wallpapers:'Обоев пока нет', empty_not_found:'Ничего не найдено', btn_pick_folder:'Выбрать папку', reset_title:'Сбросить все настройки?', reset_desc:'Тема, язык и стиль панели задач вернутся к исходным.', dock_na:'Недоступно в режиме Dock' } },
+  { code: 'ar', label: 'العربية', dir: 'rtl', ph: 'بحث...', t: { nav_wallpaper:'الخلفيات', nav_taskbar:'شريط المهام', nav_settings:'الإعدادات', wp_enable:'تفعيل الخلفية', active_card:'النشطة', collection_card:'المجموعة', st_playing:'قيد التشغيل', st_paused:'متوقف مؤقتاً', st_idle:'غير نشط', lbl_quality:'الجودة', lbl_static:'ثابت', btn_add_wall:'إضافة خلفية', set_sec_pref:'التفضيلات', set_sec_sys:'التخزين والنظام', btn_edit:'الإعدادات', btn_pause:'إيقاف مؤقت', btn_resume:'استئناف', btn_stop:'إيقاف', flt_all:'الكل', flt_video:'فيديو', flt_image:'صورة', btn_add:'إضافة', btn_change_file:'تغيير الملف', mode_ratio:'النسبة', mode_manual:'يدوي', btn_reset_crop:'إعادة تعيين', lbl_ratio:'نسبة الشاشة', lbl_pos:'الموضع', ratio_screen:'هذه الشاشة', crop_center:'الوسط', crop_left:'يسار', crop_right:'يمين', crop_full:'كامل', lbl_res:'الدقة', lbl_fps:'إطارات الفيديو', res_orig:'الأصلية', lbl_speed:'السرعة', btn_apply:'تطبيق', tb_enable:'تفعيل شريط المهام', tb_sec_appearance:'المظهر والنمط', tb_sec_dock:'الـ Dock والسلوك', tb_style:'النمط', tb_opacity:'شفافية الخلفية', tb_glass_tex:'ملمس الزجاج', tb_max_en:'عند التكبير', tb_sub_max:'تغيير النمط تلقائياً عند تكبير النوافذ', tb_max_style:'نمط التكبير', tb_max_op:'شفافية التكبير', tb_text:'لون النص', tc_auto:'تلقائي', tc_white:'أبيض', tc_black:'أسود', tb_tc_hint_normal:'يتبع لون سمة ويندوز الأصلية', tb_tc_hint_wall:'يتكيف تلقائياً مع سطوع الخلفية', tb_tc_hint_hybrid:'سطح المكتب: الخلفية · التطبيقات: سطوع الشاشة', tb_tc_hint_white:'استخدام نص وأيقونات فاتحة دائماً', tb_tc_hint_black:'استخدام نص وأيقونات داكنة دائماً', tb_dock:'نمط Dock', tb_sub_dock:'بطاقات عائمة مع تكبير سلس للأيقونات', tb_dock_shape:'شكل الزوايا', sh_round:'دائري', sh_rounded:'ناعم', sh_square:'مربع', tb_dock_fps:'إطارات حركة Dock', tb_dock_hide:'إخفاء Dock تلقائياً', tb_sub_autohide:'إخفاء تلقائي ومساحة كاملة عند التكبير', tb_dock_delay:'تأخير الإخفاء', unit_sec:'ث', tb_border:'إخفاء الحد', tb_sub_border:'إزالة الخط الرفيع عند حافة شريط المهام', tb_prev_hide:'معاينة الإخفاء', tb_off:'معطل', tb_pos:'الموضع', pos_bottom:'أسفل', pos_top:'أعلى', tb_align:'الأيقونات', set_lang:'اللغة', set_theme:'المظهر', th_system:'النظام', th_light:'فاتح', th_dark:'داكن', set_glass_op:'شفافية الزجاج', set_glass_tex:'ملمس الزجاج', set_scale:'التكبير', set_fastboot:'تشغيل سريع عند الدخول', set_instant:'إطار فوري بدون شاشة سوداء', set_pfull:'إيقاف تلقائي في ملء الشاشة', set_pbatt:'إيقاف تلقائي على البطارية', set_autostop:'إيقاف عند تغيير خلفية ويندوز', set_tray:'الإغلاق إلى شريط النظام', set_wall_dir:'مجلد الخلفيات', set_app_dir:'موقع التطبيق', set_cache:'الذاكرة المؤقتة', set_reset:'إعادة ضبط الإعدادات', btn_change:'تغيير', btn_open:'فتح', btn_clear:'مسح', btn_reset:'إعادة ضبط', menu_detail:'التفاصيل', menu_delete:'حذف', det_fmt:'الصيغة', det_size:'الحجم', det_loc:'الموقع', btn_close:'إغلاق', btn_cancel:'إلغاء', del_title:'حذف من المجموعة؟', empty_active:'لا توجد خلفية نشطة', empty_wallpapers:'لا توجد خلفيات بعد', empty_not_found:'لم يتم العثور على نتائج', btn_pick_folder:'اختر مجلداً', reset_title:'إعادة ضبط كل الإعدادات؟', reset_desc:'سيتم استرجاع المظهر واللغة ونمط شريط المهام للافتراضي.', dock_na:'غير متاح مع نمط Dock' } },
+  { code: 'hi', label: 'हिन्दी', dir: 'ltr', ph: 'खोजें...', t: { nav_wallpaper:'वॉलपेपर', nav_taskbar:'टास्कबार', nav_settings:'सेटिंग्स', wp_enable:'वॉलपेपर सक्षम करें', active_card:'सक्रिय', collection_card:'संग्रह', st_playing:'चल रहा है', st_paused:'रुका हुआ', st_idle:'निष्क्रिय', lbl_quality:'गुणवत्ता', lbl_static:'स्थिर', btn_add_wall:'वॉलपेपर जोड़ें', set_sec_pref:'प्राथमिकताएँ', set_sec_sys:'स्टोरेज और सिस्टम', btn_edit:'सेटिंग्स', btn_pause:'रोकें', btn_resume:'जारी रखें', btn_stop:'बंद करें', flt_all:'सभी', flt_video:'वीडियो', flt_image:'छवि', btn_add:'जोड़ें', btn_change_file:'फ़ाइल बदलें', mode_ratio:'अनुपात', mode_manual:'मैनुअल', btn_reset_crop:'रीसेट', lbl_ratio:'स्क्रीन अनुपात', lbl_pos:'स्थिति', ratio_screen:'यह स्क्रीन', crop_center:'मध्य', crop_left:'बाएँ', crop_right:'दाएँ', crop_full:'पूर्ण', lbl_res:'रिज़ॉल्यूशन', lbl_fps:'वीडियो FPS', res_orig:'मूल', lbl_speed:'गति', btn_apply:'लागू करें', tb_enable:'टास्कबार स्टाइल सक्षम करें', tb_sec_appearance:'रूप और स्टाइल', tb_sec_dock:'डॉक और व्यवहार', tb_style:'स्टाइल', tb_opacity:'पृष्ठभूमि अपारदर्शिता', tb_glass_tex:'ग्लास टेक्सचर', tb_max_en:'मैक्सिमाइज़ होने पर', tb_sub_max:'विंडो मैक्सिमाइज़ होने पर स्टाइल बदलें', tb_max_style:'मैक्सिमाइज़ स्टाइल', tb_max_op:'मैक्सिमाइज़ अपारदर्शिता', tb_text:'टेक्स्ट रंग', tc_auto:'ऑटो', tc_white:'सफ़ेद', tc_black:'काला', tb_tc_hint_normal:'विंडोज़ की डिफ़ॉल्ट थीम का पालन करता है', tb_tc_hint_wall:'वॉलपेपर की चमक के अनुसार स्वतः बदलता है', tb_tc_hint_hybrid:'डेस्कटॉप: वॉलपेपर · ऐप्स: स्क्रीन की चमक', tb_tc_hint_white:'हमेशा सफ़ेद टेक्स्ट और आइकन', tb_tc_hint_black:'हमेशा काला टेक्स्ट और आइकन', tb_dock:'डॉक स्टाइल', tb_sub_dock:'फ़्लोटिंग डॉक कार्ड और सहज आइकन ज़ूम', tb_dock_shape:'कोनों का आकार', sh_round:'गोल', sh_rounded:'हल्का गोल', sh_square:'चौकोर', tb_dock_fps:'डॉक एनिमेशन FPS', tb_dock_hide:'डॉक ऑटो-हाइड', tb_sub_autohide:'अपने-आप छिपे और मैक्सिमाइज़ ऐप्स पूरी स्क्रीन लें', tb_dock_delay:'छिपाने की देरी', unit_sec:'से', tb_border:'किनारे की रेखा छिपाएँ', tb_sub_border:'टास्कबार के किनारे की पतली रेखा हटाएँ', tb_prev_hide:'छिपाव जांचें', tb_off:'बंद', tb_pos:'स्थिति', pos_bottom:'नीचे', pos_top:'ऊपर', tb_align:'आइकन', set_lang:'भाषा', set_theme:'थीम', th_system:'सिस्टम', th_light:'लाइट', th_dark:'डार्क', set_glass_op:'ग्लास अपारदर्शिता', set_glass_tex:'ग्लास टेक्सचर', set_scale:'स्केल', set_fastboot:'लॉगिन पर तेज़ स्टार्ट', set_instant:'त्वरित फ़्रेम (काली स्क्रीन नहीं)', set_pfull:'फुलस्क्रीन पर ऑटो-पॉज़', set_pbatt:'बैटरी पर ऑटो-पॉज़', set_autostop:'विंडोज़ वॉलपेपर बदलने पर बंद', set_tray:'ट्रे में छोटा करें', set_wall_dir:'वॉलपेपर फ़ोल्डर', set_app_dir:'ऐप स्थान', set_cache:'कैश', set_reset:'सेटिंग्स रीसेट करें', btn_change:'बदलें', btn_open:'खोलें', btn_clear:'साफ़ करें', btn_reset:'रीसेट', menu_detail:'विवरण', menu_delete:'हटाएँ', det_fmt:'फ़ॉर्मेट', det_size:'आकार', det_loc:'स्थान', btn_close:'बंद करें', btn_cancel:'रद्द करें', del_title:'संग्रह से हटाएँ?', empty_active:'कोई सक्रिय वॉलपेपर नहीं', empty_wallpapers:'अभी कोई वॉलपेपर नहीं', empty_not_found:'कुछ नहीं मिला', btn_pick_folder:'फ़ोल्डर चुनें', reset_title:'सभी सेटिंग्स रीसेट करें?', reset_desc:'थीम, भाषा और टास्कबार स्टाइल डिफ़ॉल्ट पर लौट आएँगे।', dock_na:'डॉक स्टाइल में उपलब्ध नहीं' } },
+  { code: 'th', label: 'ไทย', dir: 'ltr', ph: 'ค้นหา...', t: { nav_wallpaper:'วอลเปเปอร์', nav_taskbar:'ทาสก์บาร์', nav_settings:'การตั้งค่า', wp_enable:'เปิดใช้วอลเปเปอร์', active_card:'กำลังใช้งาน', collection_card:'คอลเลกชัน', st_playing:'กำลังเล่น', st_paused:'หยุดชั่วคราว', st_idle:'ปิดอยู่', lbl_quality:'คุณภาพ', lbl_static:'ภาพนิ่ง', btn_add_wall:'เพิ่มวอลเปเปอร์', set_sec_pref:'การตั้งค่าทั่วไป', set_sec_sys:'พื้นที่เก็บข้อมูลและระบบ', btn_edit:'ตั้งค่า', btn_pause:'พัก', btn_resume:'เล่นต่อ', btn_stop:'หยุด', flt_all:'ทั้งหมด', flt_video:'วิดีโอ', flt_image:'รูปภาพ', btn_add:'เพิ่ม', btn_change_file:'เปลี่ยนไฟล์', mode_ratio:'สัดส่วน', mode_manual:'กำหนดเอง', btn_reset_crop:'รีเซ็ต', lbl_ratio:'สัดส่วนหน้าจอ', lbl_pos:'ตำแหน่ง', ratio_screen:'หน้าจอนี้', crop_center:'กลาง', crop_left:'ซ้าย', crop_right:'ขวา', crop_full:'เต็มจอ', lbl_res:'ความละเอียด', lbl_fps:'FPS วิดีโอ', res_orig:'ต้นฉบับ', lbl_speed:'ความเร็ว', btn_apply:'ใช้งาน', tb_enable:'เปิดใช้ปรับแต่งทาสก์บาร์', tb_sec_appearance:'รูปลักษณ์และสไตล์', tb_sec_dock:'Dock และการทำงาน', tb_style:'รูปแบบ', tb_opacity:'ความทึบพื้นหลัง', tb_glass_tex:'พื้นผิวกระจก', tb_max_en:'เมื่อขยายเต็มจอ', tb_sub_max:'เปลี่ยนรูปแบบอัตโนมัติเมื่อขยายหน้าต่าง', tb_max_style:'รูปแบบเมื่อขยาย', tb_max_op:'ความทึบเมื่อขยาย', tb_text:'สีข้อความ', tc_auto:'อัตโนมัติ', tc_white:'ขาว', tc_black:'ดำ', tb_tc_hint_normal:'ใช้สีตามธีมมาตรฐานของ Windows', tb_tc_hint_wall:'ปรับสีอัตโนมัติตามความสว่างของวอลเปเปอร์', tb_tc_hint_hybrid:'เดสก์ท็อปตามวอลเปเปอร์ · แอปตามความสว่างหน้าจอ', tb_tc_hint_white:'ใช้ข้อความและไอคอนสีขาวเสมอ', tb_tc_hint_black:'ใช้ข้อความและไอคอนสีดำเสมอ', tb_dock:'สไตล์ Dock', tb_sub_dock:'การ์ดลอยพร้อมขยายไอคอนอย่างลื่นไหล', tb_dock_shape:'ทรงมุมการ์ด', sh_round:'มนกลม', sh_rounded:'มุมโค้ง', sh_square:'เหลี่ยม', tb_dock_fps:'FPS แอนิเมชัน Dock', tb_dock_hide:'ซ่อน Dock อัตโนมัติ', tb_sub_autohide:'ซ่อนอัตโนมัติและให้แอปขยายเต็มความสูงจอ', tb_dock_delay:'หน่วงเวลาก่อนซ่อน', unit_sec:'วิ', tb_border:'ซ่อนเส้นขอบ', tb_sub_border:'ลบเส้นขอบบางๆ บริเวณขอบทาสก์บาร์', tb_prev_hide:'ทดสอบซ่อน', tb_off:'ปิดอยู่', tb_pos:'ตำแหน่ง', pos_bottom:'ล่าง', pos_top:'บน', tb_align:'ไอคอน', set_lang:'ภาษา', set_theme:'ธีม', th_system:'ระบบ', th_light:'สว่าง', th_dark:'มืด', set_glass_op:'ความทึบกระจก', set_glass_tex:'พื้นผิวกระจก', set_scale:'ขนาดแสดงผล', set_fastboot:'เริ่มอัตโนมัติแบบเร็ว', set_instant:'เฟรมทันที (ไม่จอดำ)', set_pfull:'หยุดชั่วคราวเมื่อเต็มจอ', set_pbatt:'หยุดชั่วคราวเมื่อใช้แบตเตอรี่', set_autostop:'หยุดอัตโนมัติเมื่อเปลี่ยนภาพ Windows', set_tray:'ปิด (X) ไปที่ถาดระบบ', set_wall_dir:'โฟลเดอร์วอลเปเปอร์', set_app_dir:'ตำแหน่งแอป', set_cache:'แคช', set_reset:'รีเซ็ตการตั้งค่า', btn_change:'เปลี่ยน', btn_open:'เปิด', btn_clear:'ล้าง', btn_reset:'รีเซ็ต', menu_detail:'รายละเอียด', menu_delete:'ลบ', det_fmt:'รูปแบบ', det_size:'ขนาด', det_loc:'ตำแหน่ง', btn_close:'ปิด', btn_cancel:'ยกเลิก', del_title:'ลบออกจากคอลเลกชัน?', empty_active:'ยังไม่มีวอลเปเปอร์ที่ใช้งาน', empty_wallpapers:'ยังไม่มีวอลเปเปอร์', empty_not_found:'ไม่พบรายการ', btn_pick_folder:'เลือกโฟลเดอร์', reset_title:'รีเซ็ตการตั้งค่าทั้งหมด?', reset_desc:'ธีม ภาษา และรูปแบบทาสก์บาร์จะกลับเป็นค่าเริ่มต้น', dock_na:'ใช้ไม่ได้ขณะเปิดสไตล์ Dock' } },
+  { code: 'jv', label: 'ꦧꦱꦗꦮ', dir: 'ltr', ph: 'ꦒꦺꦴꦭꦺꦏ꧀...', t: { nav_wallpaper:'ꦒꦩ꧀ꦧꦂꦭꦪꦂ', nav_taskbar:'ꦠꦱ꧀ꦏ꧀ꦧꦂ', nav_settings:'ꦥꦔꦠꦸꦂ', wp_enable:'ꦄꦏ꧀ꦠꦶꦥ꦳꧀ꦏꦺ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', active_card:'ꦭꦒꦶꦄꦏ꧀ꦠꦶꦥ꦳꧀', collection_card:'ꦏꦺꦴꦭꦺꦏ꧀ꦱꦶ', st_playing:'ꦩ꧀ꦭꦏꦸ', st_paused:'ꦩꦤ꧀ꦝꦼꦒ꧀', st_idle:'ꦩꦠꦶ', lbl_quality:'ꦏꦸꦮꦭꦶꦠꦱ꧀', lbl_static:'ꦩꦼꦤꦼꦁ', btn_add_wall:'ꦠꦩ꧀ꦧꦃ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', set_sec_pref:'ꦥꦔꦠꦸꦂ ꦈꦩꦸꦩ꧀', set_sec_sys:'ꦥꦚꦶꦩ꧀ꦥꦼꦤꦤ꧀ ꦭꦤ꧀ ꦱꦶꦱ꧀ꦠꦼꦩ꧀', btn_edit:'ꦥꦔꦠꦸꦂ', btn_pause:'ꦩꦤ꧀ꦝꦼꦒ꧀', btn_resume:'ꦠꦼꦫꦸꦱ꧀', btn_stop:'ꦥꦠꦺꦤꦶ', flt_all:'ꦏꦧꦺꦃ', flt_video:'ꦮ꦳ꦶꦢꦺꦪꦺꦴ', flt_image:'ꦒꦩ꧀ꦧꦂ', btn_add:'ꦠꦩ꧀ꦧꦃ', btn_change_file:'ꦒꦤ꧀ꦠꦶ', mode_ratio:'ꦫꦱꦶꦪꦺꦴ', mode_manual:'ꦩꦤꦸꦮꦭ꧀', btn_reset_crop:'ꦧꦭꦺꦏꦏꦺ', lbl_ratio:'ꦈꦏꦸꦫꦤ꧀ ꦭꦪꦂ', lbl_pos:'ꦥꦺꦴꦱꦶꦱꦶ', ratio_screen:'ꦭꦪꦂ ꦆꦏꦶ', crop_center:'ꦠꦼꦔꦃ', crop_left:'ꦏꦶꦮ', crop_right:'ꦠꦼꦔꦼꦤ꧀', crop_full:'ꦏꦧꦺꦃ', lbl_res:'ꦫꦺꦱꦺꦴꦭꦸꦱꦶ', lbl_fps:'FPS ꦮ꦳ꦶꦢꦺꦪꦺꦴ', res_orig:'ꦄꦱ꧀ꦭꦶ', lbl_speed:'ꦏꦼꦕꦼꦥꦼꦠꦤ꧀', btn_apply:'ꦥꦱꦁ', tb_enable:'ꦄꦏ꧀ꦠꦶꦥ꦳꧀ꦏꦺ ꦠꦱ꧀ꦏ꧀ꦧꦂ', tb_sec_appearance:'ꦠꦩ꧀ꦥꦶꦭꦤ꧀ ꦭꦤ꧀ ꦒꦪ', tb_sec_dock:'ꦢꦺꦴꦏ꧀ ꦭꦤ꧀ ꦭꦏꦸ', tb_style:'ꦒꦪ', tb_opacity:'ꦎꦥꦱꦶꦠꦱ꧀', tb_glass_tex:'ꦠꦺꦏ꧀ꦱ꧀ꦠꦸꦂ ꦏꦕ', tb_max_en:'ꦪꦺꦤ꧀ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_sub_max:'ꦒꦤ꧀ꦠꦶ ꦒꦪ ꦪꦺꦤ꧀ ꦗꦼꦤ꧀ꦝꦺꦭ ꦥꦼꦤꦸꦃ', tb_max_style:'ꦒꦪ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_max_op:'ꦎꦥꦱꦶꦠꦱ꧀ ꦩꦏ꧀ꦱꦶꦩꦭ꧀', tb_text:'ꦮꦂꦤ ꦠꦺꦏ꧀ꦱ꧀', tc_auto:'ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', tc_white:'ꦥꦸꦠꦶꦃ', tc_black:'ꦆꦉꦁ', tb_tc_hint_normal:'ꦩꦺꦭꦸ ꦠꦺꦩ ꦮꦶꦤ꧀ꦢꦺꦴꦱ꧀', tb_tc_hint_wall:'ꦩꦺꦭꦸ ꦥꦝꦁ ꦥꦼꦠꦼꦔꦺ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', tb_tc_hint_hybrid:'ꦢꦺꦱ꧀ꦏ꧀ꦠꦺꦴꦥ꧀ ꦩꦺꦭꦸ ꦒꦩ꧀ꦧꦂꦭꦪꦂ · ꦄꦥ꧀ꦭꦶꦏꦱꦶ ꦩꦺꦭꦸ ꦭꦪꦂ', tb_tc_hint_white:'ꦠꦺꦏ꧀ꦱ꧀ ꦭꦤ꧀ ꦆꦏꦺꦴꦤ꧀ ꦥꦸꦠꦶꦃ', tb_tc_hint_black:'ꦠꦺꦏ꧀ꦱ꧀ ꦭꦤ꧀ ꦆꦏꦺꦴꦤ꧀ ꦆꦉꦁ', tb_dock:'ꦒꦪ ꦢꦺꦴꦏ꧀', tb_sub_dock:'ꦏꦂꦠꦸ ꦔꦩ꧀ꦧꦁ ꦭꦤ꧀ ꦆꦏꦺꦴꦤ꧀ ꦒꦼꦝꦺ', tb_dock_shape:'ꦮꦔꦸꦤ꧀ ꦥꦺꦴꦗꦺꦴꦏ꧀', sh_round:'ꦧꦸꦤ꧀ꦢꦼꦂ', sh_rounded:'ꦠꦸꦩ꧀ꦥꦸꦭ꧀', sh_square:'ꦏꦺꦴꦛꦏ꧀', tb_dock_fps:'FPS ꦢꦺꦴꦏ꧀', tb_dock_hide:'ꦔꦸꦩ꧀ꦥꦼꦠ꧀ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', tb_sub_autohide:'ꦔꦸꦩ꧀ꦥꦼꦠ꧀ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀ ꦭꦤ꧀ ꦭꦪꦂ ꦥꦼꦤꦸꦃ', tb_dock_delay:'ꦮꦼꦏ꧀ꦠꦸ ꦔꦸꦩ꧀ꦥꦼꦠ꧀', unit_sec:'dtk', tb_border:'ꦲꦶꦭꦁꦏꦺ ꦒꦫꦶꦱ꧀', tb_sub_border:'ꦲꦶꦭꦁꦏꦺ ꦒꦫꦶꦱ꧀ ꦠꦶꦥꦶꦱ꧀ ꦆꦁ ꦠꦱ꧀ꦏ꧀ꦧꦂ', tb_prev_hide:'ꦕꦺꦴꦧ ꦔꦸꦩ꧀ꦥꦼꦠ꧀', tb_off:'ꦩꦠꦶ', tb_pos:'ꦥꦺꦴꦱꦶꦱꦶ', pos_bottom:'ꦔꦶꦱꦺꦴꦂ', pos_top:'ꦤ꧀ꦝꦸꦮꦸꦂ', tb_align:'ꦆꦏꦺꦴꦤ꧀', set_lang:'ꦧꦱ', set_theme:'ꦠꦺꦩ', th_system:'ꦱꦶꦱ꧀ꦠꦼꦩ꧀', th_light:'ꦥꦝꦁ', th_dark:'ꦥꦼꦠꦼꦁ', set_glass_op:'ꦎꦥꦱꦶꦠꦱ꧀ ꦏꦕ', set_glass_tex:'ꦠꦺꦏ꧀ꦱ꧀ꦠꦸꦂ ꦏꦕ', set_scale:'ꦱ꧀ꦏꦭ', set_fastboot:'ꦩ꧀ꦭꦏꦸ ꦕꦼꦥꦼꦠ꧀', set_instant:'ꦆꦤ꧀ꦱ꧀ꦠꦤ꧀ ꦥ꦳ꦿꦺꦩ꧀', set_pfull:'ꦩꦤ꧀ꦝꦼꦒ꧀ ꦥ꦳ꦸꦭ꧀ꦱ꧀ꦏꦿꦶꦤ꧀', set_pbatt:'ꦩꦤ꧀ꦝꦼꦒ꧀ ꦧꦠꦼꦫꦺ', set_autostop:'ꦩꦠꦶ ꦎꦠꦺꦴꦩꦠꦶꦱ꧀', set_tray:'ꦠꦸꦠꦸꦥ꧀ ꦩꦼꦚꦁ ꦠꦿꦪ꧀', set_wall_dir:'ꦥ꦳ꦺꦴꦭ꧀ꦢꦼꦂ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', set_app_dir:'ꦥꦥꦤ꧀ ꦄꦥ꧀ꦭꦶꦏꦱꦶ', set_cache:'ꦏꦺꦱ꧀', set_reset:'ꦧꦭꦺꦏꦏꦺ ꦥꦔꦠꦸꦂ', btn_change:'ꦒꦤ꧀ꦠꦶ', btn_open:'ꦧꦸꦏꦏ꧀', btn_clear:'ꦫꦼꦱꦶꦏꦶ', btn_reset:'ꦫꦶꦱꦺꦠ꧀', menu_detail:'ꦫꦶꦚ꧀ꦕꦶ', menu_delete:'ꦧꦸꦱꦏ꧀', det_fmt:'ꦥ꦳ꦺꦴꦂꦩꦠ꧀', det_size:'ꦈꦏꦸꦫꦤ꧀', det_loc:'ꦥꦥꦤ꧀', btn_close:'ꦠꦸꦠꦸꦥ꧀', btn_cancel:'ꦧꦠꦭ꧀', del_title:'ꦧꦸꦱꦏ꧀ ꦱꦏ ꦏꦺꦴꦭꦺꦏ꧀ꦱꦶ?', empty_active:'ꦢꦸꦫꦸꦁ ꦄꦤ ꦒꦩ꧀ꦧꦂꦭꦪꦂ ꦄꦏ꧀ꦠꦶꦥ꦳꧀', empty_wallpapers:'ꦢꦸꦫꦸꦁ ꦄꦤ ꦒꦩ꧀ꦧꦂꦭꦪꦂ', empty_not_found:'ꦎꦫ ꦏꦼꦠꦼꦩꦸ', btn_pick_folder:'ꦥꦶꦭꦶꦃ ꦥ꦳ꦺꦴꦭ꧀ꦢꦼꦂ', reset_title:'ꦧꦭꦺꦏꦏꦺ ꦏꦧꦺꦃ ꦥꦔꦠꦸꦂ?', reset_desc:'ꦠꦺꦩ, ꦧꦱ, ꦭꦤ꧀ ꦒꦪ ꦠꦱ꧀ꦏ꧀ꦧꦂ ꦧꦏꦭ꧀ ꦧꦭꦶ ꦒꦮꦤ꧀.', dock_na:'ꦎꦫ ꦆꦱ ꦪꦺꦤ꧀ ꦒꦪ ꦢꦺꦴꦏ꧀ ꦄꦏ꧀ꦠꦶꦥ꦳꧀' } },
+  { code: 'de', label: 'Deutsch', dir: 'ltr', ph: 'Suchen...', t: { nav_wallpaper:'Hintergrund', nav_taskbar:'Taskleiste', nav_settings:'Einstellungen', wp_enable:'Hintergrund aktivieren', active_card:'Aktiv', collection_card:'Sammlung', st_playing:'Aktiv', st_paused:'Pausiert', st_idle:'Inaktiv', lbl_quality:'Qualität', lbl_static:'Statisch', btn_add_wall:'Hintergrund hinzufügen', set_sec_pref:'Einstellungen', set_sec_sys:'Speicher & System', btn_edit:'Einstellungen', btn_pause:'Pause', btn_resume:'Weiter', btn_stop:'Stoppen', flt_all:'Alle', flt_video:'Video', flt_image:'Bild', btn_add:'Neu', btn_change_file:'Datei wählen', mode_ratio:'Format', mode_manual:'Manuell', btn_reset_crop:'Zurücksetzen', lbl_ratio:'Bildschirmformat', lbl_pos:'Position', ratio_screen:'Dieser Bildschirm', crop_center:'Mitte', crop_left:'Links', crop_right:'Rechts', crop_full:'Voll', lbl_res:'Auflösung', lbl_fps:'Video-FPS', res_orig:'Original', lbl_speed:'Tempo', btn_apply:'Anwenden', tb_enable:'Taskleiste anpassen', tb_sec_appearance:'Aussehen & Stil', tb_sec_dock:'Dock & Verhalten', tb_style:'Stil', tb_opacity:'Deckkraft', tb_glass_tex:'Glas-Textur', tb_max_en:'Bei Maximiert', tb_sub_max:'Stil bei maximiertem Fenster überschreiben', tb_max_style:'Stil (Maximiert)', tb_max_op:'Deckkraft (Maximiert)', tb_text:'Textfarbe', tc_auto:'Auto', tc_white:'Weiß', tc_black:'Schwarz', tb_tc_hint_normal:'Folgt dem nativen Windows-Design', tb_tc_hint_wall:'Passt sich automatisch an das Hintergrundbild an', tb_tc_hint_hybrid:'Desktop: Hintergrund · Apps: Bildschirmhelligkeit', tb_tc_hint_white:'Immer heller Text und helle Symbole', tb_tc_hint_black:'Immer dunkler Text und dunkle Symbole', tb_dock:'Dock-Stil', tb_sub_dock:'Schwebende Dock-Karten mit flüssigem Symbol-Zoom', tb_dock_shape:'Eckenform', sh_round:'Rund', sh_rounded:'Abgerundet', sh_square:'Eckig', tb_dock_fps:'Dock-Animation FPS', tb_dock_hide:'Dock automatisch ausblenden', tb_sub_autohide:'Bei Inaktivität ausblenden & volle Fensterhöhe', tb_dock_delay:'Ausblend-Verzögerung', unit_sec:'s', tb_border:'Randlinie ausblenden', tb_sub_border:'Feine Trennlinie am Rand entfernen', tb_prev_hide:'Ausblenden testen', tb_off:'Aus', tb_pos:'Position', pos_bottom:'Unten', pos_top:'Oben', tb_align:'Symbole', set_lang:'Sprache', set_theme:'Design', th_system:'System', th_light:'Hell', th_dark:'Dunkel', set_glass_op:'Glas-Deckkraft', set_glass_tex:'Glas-Textur', set_scale:'Skalierung', set_fastboot:'Schnellstart bei Anmeldung', set_instant:'Sofortbild (kein Schwarz)', set_pfull:'Auto-Pause bei Vollbild', set_pbatt:'Auto-Pause im Akkubetrieb', set_autostop:'Stopp bei Windows-Bildwechsel', set_tray:'Schließen in Tray', set_wall_dir:'Wallpaper-Ordner', set_app_dir:'App-Speicherort', set_cache:'Cache', set_reset:'Einstellungen zurücksetzen', btn_change:'Ändern', btn_open:'Öffnen', btn_clear:'Leeren', btn_reset:'Zurücksetzen', menu_detail:'Details', menu_delete:'Löschen', det_fmt:'Format', det_size:'Größe', det_loc:'Pfad', btn_close:'Schließen', btn_cancel:'Abbrechen', del_title:'Aus Sammlung entfernen?', empty_active:'Kein aktiver Hintergrund', empty_wallpapers:'Noch keine Hintergründe', empty_not_found:'Nichts gefunden', btn_pick_folder:'Ordner wählen', reset_title:'Alle Einstellungen zurücksetzen?', reset_desc:'Design, Sprache und Taskleistenstil werden zurückgesetzt.', dock_na:'Im Dock-Stil nicht verfügbar' } },
+  { code: 'it', label: 'Italiano', dir: 'ltr', ph: 'Cerca...', t: { nav_wallpaper:'Sfondo', nav_taskbar:'Barra applicazioni', nav_settings:'Impostazioni', wp_enable:'Attiva sfondo', active_card:'Attivo', collection_card:'Raccolta', st_playing:'In riproduzione', st_paused:'In pausa', st_idle:'Inattivo', lbl_quality:'Qualità', lbl_static:'Statico', btn_add_wall:'Aggiungi sfondo', set_sec_pref:'Preferenze', set_sec_sys:'Archiviazione e Sistema', btn_edit:'Impostazioni', btn_pause:'Pausa', btn_resume:'Riprendi', btn_stop:'Ferma', flt_all:'Tutti', flt_video:'Video', flt_image:'Immagine', btn_add:'Aggiungi', btn_change_file:'Cambia file', mode_ratio:'Formato', mode_manual:'Manuale', btn_reset_crop:'Ripristina', lbl_ratio:'Formato schermo', lbl_pos:'Posizione', ratio_screen:'Questo schermo', crop_center:'Centro', crop_left:'Sinistra', crop_right:'Destra', crop_full:'Intero', lbl_res:'Risoluzione', lbl_fps:'FPS Video', res_orig:'Originale', lbl_speed:'Velocità', btn_apply:'Applica', tb_enable:'Personalizza barra', tb_sec_appearance:'Aspetto e Stile', tb_sec_dock:'Dock e Comportamento', tb_style:'Stile', tb_opacity:'Opacità sfondo', tb_glass_tex:'Texture vetro', tb_max_en:'Quando massimizzata', tb_sub_max:'Cambia stile automaticamente con finestre massimizzate', tb_max_style:'Stile massimizzato', tb_max_op:'Opacità massimizzata', tb_text:'Colore testo', tc_auto:'Auto', tc_white:'Bianco', tc_black:'Nero', tb_tc_hint_normal:'Segue il tema nativo di Windows', tb_tc_hint_wall:'Si adatta automaticamente alla luminosità dello sfondo', tb_tc_hint_hybrid:'Desktop: sfondo · App: luminosità dello schermo', tb_tc_hint_white:'Usa sempre testo e icone chiare', tb_tc_hint_black:'Usa sempre testo e icone scure', tb_dock:'Stile Dock', tb_sub_dock:'Schede flottanti con zoom fluido delle icone', tb_dock_shape:'Forma angoli', sh_round:'Capsula', sh_rounded:'Smussato', sh_square:'Squadrato', tb_dock_fps:'FPS animazione Dock', tb_dock_hide:'Nascondi Dock automaticamente', tb_sub_autohide:'Si ritrae in automatico e libera l’intera altezza', tb_dock_delay:'Ritardo scomparsa', unit_sec:'s', tb_border:'Nascondi bordo', tb_sub_border:'Rimuove la linea sottile lungo il bordo', tb_prev_hide:'Prova scomparsa', tb_off:'Disattivata', tb_pos:'Posizione', pos_bottom:'Basso', pos_top:'Alto', tb_align:'Icone', set_lang:'Lingua', set_theme:'Tema', th_system:'Sistema', th_light:'Chiaro', th_dark:'Scuro', set_glass_op:'Opacità Glass', set_glass_tex:'Texture vetro', set_scale:'Scala', set_fastboot:'Avvio rapido all’accesso', set_instant:'Frame istantaneo', set_pfull:'Pausa automatica a schermo intero', set_pbatt:'Pausa automatica a batteria', set_autostop:'Ferma al cambio sfondo Windows', set_tray:'Chiudi nella tray', set_wall_dir:'Cartella sfondi', set_app_dir:'Posizione app', set_cache:'Cache', set_reset:'Ripristina impostazioni', btn_change:'Cambia', btn_open:'Apri', btn_clear:'Svuota', btn_reset:'Ripristina', menu_detail:'Dettagli', menu_delete:'Elimina', det_fmt:'Formato', det_size:'Dimensione', det_loc:'Percorso', btn_close:'Chiudi', btn_cancel:'Annulla', del_title:'Rimuovere dalla raccolta?', empty_active:'Nessuno sfondo attivo', empty_wallpapers:'Nessuno sfondo presente', empty_not_found:'Nessun risultato', btn_pick_folder:'Scegli cartella', reset_title:'Ripristinare tutte le impostazioni?', reset_desc:'Tema, lingua e stile della barra torneranno predefiniti.', dock_na:'Non disponibile con Stile Dock' } },
+  { code: 'es', label: 'Español', dir: 'ltr', ph: 'Buscar...', t: { nav_wallpaper:'Fondos', nav_taskbar:'Barra de tareas', nav_settings:'Ajustes', wp_enable:'Activar fondo', active_card:'Activo', collection_card:'Colección', st_playing:'En marcha', st_paused:'En pausa', st_idle:'Inactivo', lbl_quality:'Calidad', lbl_static:'Estático', btn_add_wall:'Añadir fondo', set_sec_pref:'Preferencias', set_sec_sys:'Almacenamiento y Sistema', btn_edit:'Ajustes', btn_pause:'Pausa', btn_resume:'Reanudar', btn_stop:'Detener', flt_all:'Todo', flt_video:'Video', flt_image:'Imagen', btn_add:'Añadir', btn_change_file:'Cambiar archivo', mode_ratio:'Formato', mode_manual:'Manual', btn_reset_crop:'Restablecer', lbl_ratio:'Formato de pantalla', lbl_pos:'Posición', ratio_screen:'Esta pantalla', crop_center:'Centro', crop_left:'Izquierda', crop_right:'Derecha', crop_full:'Completo', lbl_res:'Resolución', lbl_fps:'FPS del video', res_orig:'Original', lbl_speed:'Velocidad', btn_apply:'Aplicar', tb_enable:'Activar barra', tb_sec_appearance:'Apariencia y Estilo', tb_sec_dock:'Dock y Comportamiento', tb_style:'Estilo', tb_opacity:'Opacidad del fondo', tb_glass_tex:'Textura de cristal', tb_max_en:'Al maximizar', tb_sub_max:'Cambiar estilo automáticamente al maximizar ventanas', tb_max_style:'Estilo al maximizar', tb_max_op:'Opacidad al maximizar', tb_text:'Color de texto', tc_auto:'Auto', tc_white:'Blanco', tc_black:'Negro', tb_tc_hint_normal:'Sigue el tema nativo de Windows', tb_tc_hint_wall:'Se adapta automáticamente al brillo del fondo', tb_tc_hint_hybrid:'Escritorio: fondo · Apps: brillo de pantalla', tb_tc_hint_white:'Usa siempre texto e iconos claros', tb_tc_hint_black:'Usa siempre texto e iconos oscuros', tb_dock:'Estilo Dock', tb_sub_dock:'Tarjetas flotantes con zoom fluido de iconos', tb_dock_shape:'Forma de esquinas', sh_round:'Cápsula', sh_rounded:'Suave', sh_square:'Cuadrado', tb_dock_fps:'FPS animación Dock', tb_dock_hide:'Ocultar Dock automáticamente', tb_sub_autohide:'Se oculta al reposar y permite altura completa', tb_dock_delay:'Retraso al ocultar', unit_sec:'s', tb_border:'Ocultar borde', tb_sub_border:'Elimina la línea fina del borde de la barra', tb_prev_hide:'Probar ocultar', tb_off:'Desactivada', tb_pos:'Posición', pos_bottom:'Abajo', pos_top:'Arriba', tb_align:'Iconos', set_lang:'Idioma', set_theme:'Tema', th_system:'Sistema', th_light:'Claro', th_dark:'Oscuro', set_glass_op:'Opacidad Glass', set_glass_tex:'Textura de cristal', set_scale:'Escala', set_fastboot:'Inicio rápido al entrar', set_instant:'Fotograma instantáneo', set_pfull:'Pausa en pantalla completa', set_pbatt:'Pausa con batería', set_autostop:'Detener al cambiar fondo de Windows', set_tray:'Cerrar (X) a la bandeja', set_wall_dir:'Carpeta de fondos', set_app_dir:'Ubicación de la app', set_cache:'Caché', set_reset:'Restablecer ajustes', btn_change:'Cambiar', btn_open:'Abrir', btn_clear:'Limpiar', btn_reset:'Restablecer', menu_detail:'Detalles', menu_delete:'Eliminar', det_fmt:'Formato', det_size:'Tamaño', det_loc:'Ubicación', btn_close:'Cerrar', btn_cancel:'Cancelar', del_title:'¿Eliminar de la colección?', empty_active:'Sin fondo activo', empty_wallpapers:'Aún no hay fondos', empty_not_found:'Sin resultados', btn_pick_folder:'Elegir carpeta', reset_title:'¿Restablecer todos los ajustes?', reset_desc:'El tema, idioma y estilo de barra volverán al valor inicial.', dock_na:'No disponible con Estilo Dock' } },
+  { code: 'fr', label: 'Français', dir: 'ltr', ph: 'Rechercher...', t: { nav_wallpaper:'Fonds', nav_taskbar:'Barre des tâches', nav_settings:'Paramètres', wp_enable:'Activer le fond', active_card:'Actif', collection_card:'Collection', st_playing:'En lecture', st_paused:'En pause', st_idle:'Inactif', lbl_quality:'Qualité', lbl_static:'Statique', btn_add_wall:'Ajouter un fond', set_sec_pref:'Préférences', set_sec_sys:'Stockage et Système', btn_edit:'Paramètres', btn_pause:'Pause', btn_resume:'Reprendre', btn_stop:'Arrêter', flt_all:'Tous', flt_video:'Vidéo', flt_image:'Image', btn_add:'Ajouter', btn_change_file:'Changer fichier', mode_ratio:'Format', mode_manual:'Manuel', btn_reset_crop:'Réinitialiser', lbl_ratio:'Format d’écran', lbl_pos:'Position', ratio_screen:'Cet écran', crop_center:'Centre', crop_left:'Gauche', crop_right:'Droite', crop_full:'Complet', lbl_res:'Résolution', lbl_fps:'FPS Vidéo', res_orig:'Originale', lbl_speed:'Vitesse', btn_apply:'Appliquer', tb_enable:'Personnaliser la barre', tb_sec_appearance:'Apparence et Style', tb_sec_dock:'Dock et Comportement', tb_style:'Style', tb_opacity:'Opacité du fond', tb_glass_tex:'Texture de verre', tb_max_en:'Si maximisé', tb_sub_max:'Changer de style lorsqu’une fenêtre est maximisée', tb_max_style:'Style maximisé', tb_max_op:'Opacité maximisée', tb_text:'Couleur du texte', tc_auto:'Auto', tc_white:'Blanc', tc_black:'Noir', tb_tc_hint_normal:'Suit le thème natif de Windows', tb_tc_hint_wall:'S’adapte automatiquement à la luminosité du fond', tb_tc_hint_hybrid:'Bureau : fond · Apps : luminosité de l’écran', tb_tc_hint_white:'Toujours utiliser texte et icônes clairs', tb_tc_hint_black:'Toujours utiliser texte et icônes sombres', tb_dock:'Style Dock', tb_sub_dock:'Cartes flottantes avec zoom fluide des icônes', tb_dock_shape:'Forme des coins', sh_round:'Pilule', sh_rounded:'Arrondi', sh_square:'Carré', tb_dock_fps:'FPS animation Dock', tb_dock_hide:'Masquer le Dock auto', tb_sub_autohide:'Se masque au repos et libère toute la hauteur', tb_dock_delay:'Délai de masquage', unit_sec:'s', tb_border:'Masquer la bordure', tb_sub_border:'Retire la fine ligne en bordure de barre', tb_prev_hide:'Tester le masquage', tb_off:'Désactivée', tb_pos:'Position', pos_bottom:'Bas', pos_top:'Haut', tb_align:'Icônes', set_lang:'Langue', set_theme:'Thème', th_system:'Système', th_light:'Clair', th_dark:'Sombre', set_glass_op:'Opacité Glass', set_glass_tex:'Texture de verre', set_scale:'Échelle', set_fastboot:'Démarrage rapide', set_instant:'Image instantanée', set_pfull:'Pause en plein écran', set_pbatt:'Pause sur batterie', set_autostop:'Arrêt si fond Windows changé', set_tray:'Fermer vers la zone', set_wall_dir:'Dossier des fonds', set_app_dir:'Emplacement de l’app', set_cache:'Cache', set_reset:'Réinitialiser les paramètres', btn_change:'Modifier', btn_open:'Ouvrir', btn_clear:'Vider', btn_reset:'Réinitialiser', menu_detail:'Détails', menu_delete:'Supprimer', det_fmt:'Format', det_size:'Taille', det_loc:'Emplacement', btn_close:'Fermer', btn_cancel:'Annuler', del_title:'Supprimer de la collection ?', empty_active:'Aucun fond actif', empty_wallpapers:'Aucun fond pour le moment', empty_not_found:'Aucun résultat', btn_pick_folder:'Choisir un dossier', reset_title:'Réinitialiser tous les paramètres ?', reset_desc:'Le thème, la langue et le style de la barre seront réinitialisés.', dock_na:'Indisponible en mode Dock' } }
 ];
+const FPS_TIERS = [60, 48, 30, 24, 15];
 const RES_TIERS = [
   { h: 4320, label: '8K (4320p)' },
   { h: 2160, label: '4K (2160p)' },
@@ -1696,6 +2076,7 @@ const RES_TIERS = [
 
 let ITEMS = [];
 let ACTIVE_ID = null;
+let LAST_ACTIVE_ID = null;
 let EDIT_ID = null;
 let CUR_PAGE = 'library';
 let CUR_LANG = 'id';
@@ -1728,9 +2109,13 @@ let TB_MAX_ENABLED = false;
 let TB_MAX_STYLE = 'blur';
 let TB_MAX_OP = 0;
 let TB_PREVIEW_MAX = false;
+let TB_PREVIEW_HIDE = false;
 let TB_TEXT_COLOR = 'auto';
 let TB_DOCK_STYLE = false;
+let TB_DOCK_SHAPE = 'round';
 let TB_DOCK_AUTOHIDE = false;
+let TB_DOCK_DELAY = 500;
+let TB_DOCK_FPS = 0;
 let TB_HIDE_BORDER = true;
 let TB_AUTO_HIDE = false;
 
@@ -1832,6 +2217,7 @@ window.__onRustState = function(state) {
 
   ITEMS = Array.isArray(state.items) ? state.items : [];
   ACTIVE_ID = state.active_id || null;
+  LAST_ACTIVE_ID = state.last_active_id || ACTIVE_ID || null;
   PAUSED = !!state.paused;
 
   const s = state.settings || {};
@@ -1875,7 +2261,10 @@ window.__onRustState = function(state) {
   TB_AUTO_HIDE = !!lt.auto_hide;
   TB_ENABLED = !!tb.enabled;
   TB_DOCK_STYLE = !!tb.dock_style;
+  TB_DOCK_SHAPE = (tb.dock_shape === 'rounded' || tb.dock_shape === 'square') ? tb.dock_shape : 'round';
   TB_DOCK_AUTOHIDE = !!tb.dock_autohide;
+  TB_DOCK_DELAY = Math.min(5000, Math.max(100, parseInt(tb.dock_autohide_delay_ms ?? 500, 10) || 500));
+  TB_DOCK_FPS = parseInt(tb.dock_fps ?? 0, 10) || 0;
   TB_STYLE = tb.style || 'clear';
   TB_OP = tb.opacity ?? 0;
   TB_GLASS_TEX = (tb.glass_texture === 'natural' || tb.glass_texture === 'soft') ? tb.glass_texture : 'realistic';
@@ -1898,6 +2287,7 @@ window.__onRustState = function(state) {
   document.getElementById('tbMaxOp').value = TB_MAX_OP;
   document.getElementById('tbDock').checked = TB_DOCK_STYLE;
   document.getElementById('tbDockHide').checked = TB_DOCK_AUTOHIDE;
+  document.getElementById('tbDockDelay').value = TB_DOCK_DELAY;
   document.getElementById('tbLine').checked = TB_HIDE_BORDER;
   syncTbControls();
   renderTb();
@@ -1959,6 +2349,14 @@ function onSearch(val) {
 function stopActive() {
   sendIpc('stop_wallpaper');
 }
+function onWpEnable(on) {
+  if (on && ITEMS.length === 0) {
+    const el = document.getElementById('wpEnable');
+    if (el) el.checked = false;
+    return;
+  }
+  sendIpc('set_wallpaper_enabled', { enabled: !!on });
+}
 function toggleP() {
   if (!ACTIVE_ID) return;
   PAUSED = !PAUSED;
@@ -2004,7 +2402,8 @@ function stopHoverVideo(vid) {
   try { vid.load(); } catch (_) {}
 }
 function playActHover() {
-  const it = ACTIVE_ID ? ITEMS.find(x => x.id === ACTIVE_ID) : null;
+  const tid = ACTIVE_ID || LAST_ACTIVE_ID;
+  const it = tid ? ITEMS.find(x => x.id === tid) : null;
   startHoverVideo(document.getElementById('actVid'), it);
 }
 function stopActHover() {
@@ -2020,18 +2419,32 @@ function stopTileHover(el) {
 
 function renderActive() {
   stopActHover();
-  const it = ACTIVE_ID ? ITEMS.find(x => x.id === ACTIVE_ID) : null;
+  const activeIt = ACTIVE_ID ? ITEMS.find(x => x.id === ACTIVE_ID) : null;
+  const it = activeIt || (LAST_ACTIVE_ID ? ITEMS.find(x => x.id === LAST_ACTIVE_ID) : null);
+  const isPlaying = !!activeIt;
   const L = getL();
   const cardEl = document.getElementById('activeCard');
   const thumbBox = document.querySelector('.active-thumb');
+  const stTxt = document.getElementById('actStatusTxt');
   const bEdit = document.getElementById('btnActEdit');
   const bPause = document.getElementById('btnPause');
   const bStop = document.getElementById('btnStop');
-  if (cardEl) cardEl.classList.toggle('is-on', !!it);
+  const wpBar = document.getElementById('wpMasterBar');
+  const wpSw = document.getElementById('wpEnable');
+  if (wpSw) {
+    wpSw.checked = isPlaying;
+    wpSw.disabled = ITEMS.length === 0;
+  }
+  if (wpBar) {
+    wpBar.classList.toggle('is-on', isPlaying);
+    wpBar.classList.toggle('is-disabled', ITEMS.length === 0);
+  }
+  if (cardEl) cardEl.classList.toggle('is-on', isPlaying);
   if (!it) {
     if (thumbBox) thumbBox.classList.add('off');
+    if (stTxt) stTxt.textContent = L.t.st_idle || 'Off';
     document.getElementById('actName').textContent = '—';
-    document.getElementById('actMeta').textContent = '—';
+    document.getElementById('actMeta').textContent = L.t.empty_active || '—';
     if (bEdit) bEdit.disabled = true;
     if (bPause) bPause.disabled = true;
     if (bStop) bStop.disabled = true;
@@ -2047,20 +2460,28 @@ function renderActive() {
     return;
   }
   if (thumbBox) thumbBox.classList.remove('off');
+  if (stTxt) stTxt.textContent = isPlaying
+    ? (PAUSED ? (L.t.st_paused || 'Paused') : (L.t.st_playing || 'Playing'))
+    : (L.t.st_idle || 'Off');
   if (bEdit) bEdit.disabled = false;
-  if (bPause) bPause.disabled = false;
-  if (bStop) bStop.disabled = false;
+  if (bPause) bPause.disabled = !isPlaying;
+  if (bStop) bStop.disabled = !isPlaying;
+
   const qLabel = it.chosen_h ? `${it.chosen_h}p` : L.t.res_orig;
   const rLabel = it.crop.mode === 'manual' ? 'Manual' : (it.crop.ratio === 'screen' ? screenRatioText() : (it.crop.ratio === 'orig' ? L.t.res_orig : it.crop.ratio));
+  const effFps = it.chosen_fps || it.fps;
+  const fpsPart = effFps ? ` · ${effFps} fps` : '';
   const src = itemDisplayThumb(it);
   document.getElementById('actThumb').src = src;
+  const bgSrc = isPlaying
+    ? src
+    : (window.ipc ? 'http://altwall.localhost/win-wallpaper' : src);
   const tbBg = document.getElementById('tbSceneBg');
-  if (tbBg) tbBg.src = src;
+  if (tbBg) tbBg.src = bgSrc;
   const gwBg = document.getElementById('glassWallImg');
-  if (gwBg) gwBg.src = src;
+  if (gwBg) gwBg.src = bgSrc;
   document.getElementById('actName').textContent = it.name;
-  const fpsPart = it.fps ? ` · ${it.fps} fps` : '';
-  document.getElementById('actMeta').textContent = `${it.w}×${it.h} · ${rLabel}${fpsPart} · ${qLabel} · ${it.size}`;
+  document.getElementById('actMeta').textContent = `${it.w}×${it.h} · ${qLabel}${fpsPart} · ${rLabel} · ${it.size}`;
   document.getElementById('pauseTxt').textContent = PAUSED ? L.t.btn_resume : L.t.btn_pause;
   document.getElementById('pauseIco').innerHTML = PAUSED
     ? '<path d="M7 4.5v15l13-7.5L7 4.5z"/>'
@@ -2070,6 +2491,8 @@ function renderActive() {
 function renderCollection() {
   const L = getL();
   const g = document.getElementById('colGrid');
+  const cnt = document.getElementById('colCount');
+  if (cnt) cnt.textContent = String(ITEMS.length);
   if (ITEMS.length === 0) {
     const sub = WALL_DIR_IS_DEFAULT
       ? `${escHtml(WALL_DIR)} (Default)`
@@ -2089,12 +2512,16 @@ function renderCollection() {
     const okQ = !SEARCH_Q || it.name.toLowerCase().includes(SEARCH_Q);
     return okFlt && okQ;
   });
+  if (cnt) cnt.textContent = (filtered.length === ITEMS.length) ? String(ITEMS.length) : `${filtered.length}/${ITEMS.length}`;
   if (filtered.length === 0) {
     g.innerHTML = `<div class="col-empty">${escHtml(L.t.empty_not_found)}</div>`;
     return;
   }
-  g.innerHTML = filtered.map(it => `
-    <div class="tile ${it.id === ACTIVE_ID ? 'is-active' : ''}" onclick="openEditor('${it.id}')">
+  g.innerHTML = filtered.map(it => {
+    const isAct = it.id === ACTIVE_ID;
+    const fpsSub = it.fps ? ` · ${it.fps} fps` : '';
+    return `
+    <div class="tile ${isAct ? 'is-active' : ''}" onclick="openEditor('${it.id}')">
       <div class="thumb" onmouseenter="playTileHover(this,'${it.id}')" onmouseleave="stopTileHover(this)">
         <img src="${itemDisplayThumb(it)}" alt="" loading="lazy">
         ${it.kind === 'video' ? '<video class="hover-vid" muted loop playsinline preload="none"></video>' : ''}
@@ -2111,7 +2538,7 @@ function renderCollection() {
       <div class="tile-meta">
         <div class="tile-info">
           <div class="tile-title">${escHtml(it.name)}</div>
-          <span class="tile-sub">${resTag(it)} · ${escHtml(it.size)}</span>
+          <span class="tile-sub">${resTag(it)}${fpsSub} · ${escHtml(it.size)}</span>
         </div>
         <div class="more-wrap" onclick="event.stopPropagation()">
           <button class="more-btn ${OPEN_MENU_ID === it.id ? 'open' : ''}" onclick="toggleMenu('${it.id}')" title="...">
@@ -2129,8 +2556,8 @@ function renderCollection() {
           </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 function toggleMenu(id) {
@@ -2217,6 +2644,25 @@ function populateResolution(item) {
   sel.value = String(item.chosen_h || 0);
 }
 
+function populateVideoFps(item) {
+  const field = document.getElementById('fpsField');
+  const sel = document.getElementById('fpsSelect');
+  if (!field || !sel) return;
+  const L = getL();
+  const srcFps = item.fps || 60;
+  const lower = FPS_TIERS.filter(f => f < srcFps);
+  if (item.kind !== 'video' || lower.length === 0) {
+    field.style.display = 'none';
+    sel.innerHTML = '';
+    return;
+  }
+  field.style.display = 'flex';
+  const opts = [`<option value="0">${L.t.res_orig} (${srcFps} FPS)</option>`]
+    .concat(lower.map(f => `<option value="${f}">${f} FPS</option>`));
+  sel.innerHTML = opts.join('');
+  sel.value = String(item.chosen_fps || 0);
+}
+
 function populateRatios() {
   const L = getL();
   const sel = document.getElementById('ratioSelect');
@@ -2267,6 +2713,7 @@ function onRatioChange() {
 function onZoomChange(val) {
   EDIT_CROP.zoom = parseFloat(val) || 1;
   document.getElementById('zoomV').textContent = EDIT_CROP.zoom.toFixed(2) + '×';
+  updateSliderFill(document.getElementById('zoomSl'));
   updateCropBox();
 }
 function resetManualCrop() {
@@ -2308,6 +2755,11 @@ function syncEditorFields() {
     const lower = RES_TIERS.filter(r => r.h < it.h);
     resF.style.display = (isVid && lower.length > 0) ? 'flex' : 'none';
   }
+  const fpsF = document.getElementById('fpsField');
+  if (fpsF) {
+    const lowerF = FPS_TIERS.filter(f => f < (it.fps || 60));
+    fpsF.style.display = (isVid && lowerF.length > 0) ? 'flex' : 'none';
+  }
 }
 
 function fmtTime(s) {
@@ -2338,10 +2790,12 @@ function seekEdVideo(v) {
   if (vid && isFinite(vid.duration) && vid.duration > 0) {
     vid.currentTime = parseFloat(v) || 0;
   }
+  updateSliderFill(document.getElementById('edSeek'));
 }
 function onSpeedInput(v) {
   EDIT_SPEED = parseFloat(v) || 1.0;
   document.getElementById('spdV').textContent = EDIT_SPEED.toFixed(2) + '×';
+  updateSliderFill(document.getElementById('spdSl'));
   const vid = document.getElementById('edVideo');
   if (vid) vid.playbackRate = EDIT_SPEED;
   if (EDIT_ID && EDIT_ID === ACTIVE_ID) sendIpc('set_speed', { speed: EDIT_SPEED });
@@ -2349,6 +2803,7 @@ function onSpeedInput(v) {
 function onVolInput(v) {
   EDIT_VOL = parseInt(v, 10) || 0;
   document.getElementById('volV').textContent = EDIT_VOL === 0 ? 'Mute' : EDIT_VOL + '%';
+  updateSliderFill(document.getElementById('volSl'));
   if (EDIT_ID && EDIT_ID === ACTIVE_ID) sendIpc('set_volume', { volume: EDIT_VOL });
 }
 
@@ -2387,7 +2842,9 @@ function openEditor(id) {
     };
     vid.ontimeupdate = () => {
       if (!isFinite(vid.duration)) return;
-      document.getElementById('edSeek').value = vid.currentTime;
+      const sk = document.getElementById('edSeek');
+      sk.value = vid.currentTime;
+      updateSliderFill(sk);
       document.getElementById('edTime').textContent = `${fmtTime(vid.currentTime)} / ${fmtTime(vid.duration)}`;
     };
     vid.onerror = () => {
@@ -2410,20 +2867,28 @@ function openEditor(id) {
 
   populateRatios();
   populateResolution(it);
+  populateVideoFps(it);
   syncCropModeUI();
   syncEditorFields();
   updateCropBox();
 
   document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
   document.getElementById('p-editor').classList.add('active');
+  const wb = document.getElementById('wpMasterBar');
+  if (wb) wb.classList.remove('show');
+  const mb = document.getElementById('tbMasterBar');
+  if (mb) mb.classList.remove('show');
   CUR_PAGE = 'editor';
   updateTopTitle();
+  syncAllSliders();
 }
 
 function applyEditor() {
   if (APPLY_BUSY || !EDIT_ID) return;
   const sel = document.getElementById('resSelect');
   const chosenH = sel.options.length ? (parseInt(sel.value, 10) || 0) : 0;
+  const fpsSel = document.getElementById('fpsSelect');
+  const chosenFps = (fpsSel && fpsSel.options.length) ? (parseInt(fpsSel.value, 10) || 0) : 0;
   APPLY_BUSY = true;
   const btn = document.getElementById('btnApply');
   const txt = document.getElementById('btnApplyTxt');
@@ -2434,6 +2899,7 @@ function applyEditor() {
     id: EDIT_ID,
     crop: EDIT_CROP,
     chosen_h: chosenH,
+    chosen_fps: chosenFps,
     target: 'desktop',
     speed: EDIT_SPEED,
     volume: EDIT_VOL
@@ -2497,6 +2963,10 @@ function go(p) {
   document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.p === p));
   document.getElementById('p-' + p).classList.add('active');
+  const wb = document.getElementById('wpMasterBar');
+  if (wb) wb.classList.toggle('show', p === 'library');
+  const mb = document.getElementById('tbMasterBar');
+  if (mb) mb.classList.toggle('show', p === 'taskbar');
   updateTopTitle();
   if (p === 'taskbar') sendIpc('refresh_taskbar_env');
 }
@@ -2599,17 +3069,58 @@ function styleUsesOpacity(style) {
   return style !== 'normal' && style !== 'clear' && style !== 'glass';
 }
 
+function updateSliderFill(el) {
+  if (!el) return;
+  const min = parseFloat(el.min) || 0;
+  const max = parseFloat(el.max) || 100;
+  const val = parseFloat(el.value) || 0;
+  const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0;
+  el.style.setProperty('--pct', pct.toFixed(1) + '%');
+}
+
+function syncAllSliders() {
+  document.querySelectorAll('input[type="range"].sl').forEach(updateSliderFill);
+}
+
+function tbStyleLabel(st) {
+  if (st === 'normal') return 'Normal';
+  if (st === 'clear') return 'Clear';
+  if (st === 'blur') return 'Blur';
+  if (st === 'acrylic') return 'Acrylic';
+  if (st === 'glass') return 'Glass';
+  return 'Opaque';
+}
+
+function tbGlassTexLabel(gt) {
+  if (gt === 'natural') return 'Natural';
+  if (gt === 'soft') return 'Soft';
+  return 'Realistic';
+}
+
+function toggleTbPreviewHide() {
+  if (!TB_ENABLED || !TB_DOCK_STYLE || !TB_DOCK_AUTOHIDE) return;
+  TB_PREVIEW_HIDE = !TB_PREVIEW_HIDE;
+  syncTbControls();
+  renderTb();
+}
+
 function syncTbControls() {
   const L = getL();
   const disAll = !TB_ENABLED;
 
-  // Hide opacity row completely when Glass is selected; show Maximized sub-rows cleanly
+  // Master toggle bar & cards dimming
+  const mb = document.getElementById('tbMasterBar');
+  if (mb) mb.classList.toggle('is-on', TB_ENABLED);
+  const cards = document.getElementById('tbCards');
+  if (cards) cards.classList.toggle('is-off', disAll);
+
+  // Show Opacity row ONLY for styles that actually use Opacity (Blur, Acrylic, Opaque)
   const rBaseOp = document.getElementById('tbRowOp');
-  if (rBaseOp) rBaseOp.style.display = (TB_STYLE === 'glass') ? 'none' : 'flex';
-  const rMaxSt = document.getElementById('tbMaxStyleRow');
+  if (rBaseOp) rBaseOp.style.display = styleUsesOpacity(TB_STYLE) ? 'flex' : 'none';
+  const maxPanel = document.getElementById('tbMaxPanel');
+  if (maxPanel) maxPanel.classList.toggle('open', TB_MAX_ENABLED);
   const rMaxOp = document.getElementById('tbMaxOpRow');
-  if (rMaxSt) rMaxSt.style.display = TB_MAX_ENABLED ? 'flex' : 'none';
-  if (rMaxOp) rMaxOp.style.display = (TB_MAX_ENABLED && TB_MAX_STYLE !== 'glass') ? 'flex' : 'none';
+  if (rMaxOp) rMaxOp.style.display = (TB_MAX_ENABLED && styleUsesOpacity(TB_MAX_STYLE)) ? 'flex' : 'none';
 
   // Enforce Dock Style mutual exclusions: ONLY Clear is disabled when Dock Style is ON (Normal works for Dock!)
   const dockTip = L.t.dock_na || 'Not available in Dock Style';
@@ -2633,19 +3144,50 @@ function syncTbControls() {
   document.querySelectorAll('#tbGlassTexSeg .seg-item').forEach(b => {
     b.classList.toggle('active', b.dataset.gt === TB_GLASS_TEX);
   });
+  document.querySelectorAll('#tbDockFpsSeg .seg-item').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.fps, 10) === TB_DOCK_FPS);
+  });
+  document.querySelectorAll('#tbDockShapeSeg .seg-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.sh === TB_DOCK_SHAPE);
+  });
 
-  // OriginOS 7 Glass Texture selector shown whenever Glass is active (base or maximized)
+  // Dynamic hint under Text Color so Auto behavior is immediately clear
+  const tcHint = document.getElementById('tbTextHint');
+  if (tcHint) {
+    const effStyle = (TB_PREVIEW_MAX && TB_MAX_ENABLED) ? TB_MAX_STYLE : TB_STYLE;
+    if (TB_TEXT_COLOR === 'white') tcHint.textContent = L.t.tb_tc_hint_white || 'Always uses light text and icons';
+    else if (TB_TEXT_COLOR === 'black') tcHint.textContent = L.t.tb_tc_hint_black || 'Always uses dark text and icons';
+    else if (effStyle === 'normal') tcHint.textContent = L.t.tb_tc_hint_normal || 'Follows native Windows theme color';
+    else if (TB_DOCK_STYLE && TB_DOCK_AUTOHIDE) tcHint.textContent = L.t.tb_tc_hint_hybrid || 'Desktop follows wallpaper · Apps follow screen brightness';
+    else tcHint.textContent = L.t.tb_tc_hint_wall || 'Adapts automatically to wallpaper brightness';
+  }
+
+  // Dock Corner Shape, Animation FPS & Auto-hide Delay rows shown cleanly only when relevant
+  const rDockShape = document.getElementById('tbRowDockShape');
+  if (rDockShape) rDockShape.style.display = TB_DOCK_STYLE ? 'flex' : 'none';
+  const rDockFps = document.getElementById('tbRowDockFps');
+  if (rDockFps) rDockFps.style.display = TB_DOCK_STYLE ? 'flex' : 'none';
+  const fpsV = document.getElementById('dockFpsV');
+  if (fpsV) fpsV.textContent = TB_DOCK_FPS === 0 ? 'VSync' : (TB_DOCK_FPS + ' Hz');
+
+  const rDockDelay = document.getElementById('tbRowDockDelay');
+  if (rDockDelay) rDockDelay.style.display = (TB_DOCK_STYLE && TB_DOCK_AUTOHIDE) ? 'flex' : 'none';
+  const delayV = document.getElementById('dockDelayV');
+  if (delayV) {
+    const unit = L.t.unit_sec || 's';
+    delayV.textContent = (TB_DOCK_DELAY / 1000).toFixed(1) + ' ' + unit;
+  }
+
+  // Glass Texture selector shown whenever Glass is active (base or maximized)
   const usesGlass = TB_STYLE === 'glass' || (TB_MAX_ENABLED && TB_MAX_STYLE === 'glass');
   const rGlassTex = document.getElementById('tbGlassTexRow');
   if (rGlassTex) rGlassTex.style.display = usesGlass ? 'flex' : 'none';
 
-  // Base & Maximized opacity slider availability
-  const baseOpOn = TB_ENABLED && styleUsesOpacity(TB_STYLE);
-  const maxOpOn = TB_ENABLED && TB_MAX_ENABLED && styleUsesOpacity(TB_MAX_STYLE);
+  // Opacity value readouts
   const opV = document.getElementById('opV');
-  if (opV) opV.textContent = TB_STYLE === 'normal' ? '—' : (TB_STYLE === 'clear' ? '0%' : TB_OP + '%');
+  if (opV) opV.textContent = TB_OP + '%';
   const maxOpV = document.getElementById('maxOpV');
-  if (maxOpV) maxOpV.textContent = TB_MAX_STYLE === 'normal' ? '—' : (TB_MAX_STYLE === 'clear' ? '0%' : TB_MAX_OP + '%');
+  if (maxOpV) maxOpV.textContent = TB_MAX_OP + '%';
 
   // Edge border switch only matters when at least one non-Normal style or Dock Style is active
   const borderApplies = TB_ENABLED && (TB_DOCK_STYLE || TB_STYLE !== 'normal' || (TB_MAX_ENABLED && TB_MAX_STYLE !== 'normal'));
@@ -2654,18 +3196,10 @@ function syncTbControls() {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('is-disabled', !!off);
   };
-  setDis('tbRowStyle', disAll);
-  setDis('tbRowOp', !baseOpOn);
-  setDis('tbGlassTexRow', disAll || !usesGlass);
-  setDis('tbRowMaxEn', disAll);
-  setDis('tbMaxStyleRow', disAll);
-  setDis('tbMaxOpRow', !maxOpOn);
-  setDis('tbRowText', disAll);
-  setDis('tbRowDock', disAll);
   setDis('tbRowDockHide', disAll || !TB_DOCK_STYLE);
   setDis('tbRowBorder', !borderApplies);
 
-  // Preview mode toggle pill (Desktop | Maximized) shown cleanly whenever Saat Maximized is active
+  // Preview mode toggle pill (Desktop | Maximized) + Preview Hide toggle
   const pm = document.getElementById('tbPrevMode');
   if (pm) {
     pm.classList.toggle('show', TB_ENABLED && TB_MAX_ENABLED);
@@ -2674,6 +3208,37 @@ function syncTbControls() {
     if (bDesk) bDesk.classList.toggle('active', !TB_PREVIEW_MAX);
     if (bMax) bMax.classList.toggle('active', !!TB_PREVIEW_MAX);
   }
+  if (!TB_ENABLED || !TB_DOCK_STYLE || !TB_DOCK_AUTOHIDE) TB_PREVIEW_HIDE = false;
+  const ph = document.getElementById('tbPrevHideBtn');
+  if (ph) {
+    ph.classList.toggle('show', TB_ENABLED && TB_DOCK_STYLE && TB_DOCK_AUTOHIDE);
+    ph.classList.toggle('active', TB_PREVIEW_HIDE);
+  }
+
+  // Hero Live Status Pill summary
+  const sp = document.getElementById('tbStatusPill');
+  const stTxt = document.getElementById('tbStatusTxt');
+  if (sp && stTxt) {
+    sp.classList.toggle('is-on', TB_ENABLED);
+    if (!TB_ENABLED) {
+      stTxt.textContent = L.t.tb_off || 'Off';
+    } else {
+      const curSt = (TB_PREVIEW_MAX && TB_MAX_ENABLED) ? TB_MAX_STYLE : TB_STYLE;
+      const curOp = (TB_PREVIEW_MAX && TB_MAX_ENABLED) ? TB_MAX_OP : TB_OP;
+      const parts = [];
+      if (curSt === 'glass') parts.push(`Glass · ${tbGlassTexLabel(TB_GLASS_TEX)}`);
+      else if (styleUsesOpacity(curSt)) parts.push(`${tbStyleLabel(curSt)} · ${curOp}%`);
+      else parts.push(tbStyleLabel(curSt));
+      if (TB_DOCK_STYLE) {
+        parts.push('Dock');
+        if (TB_DOCK_AUTOHIDE) parts.push(`${(TB_DOCK_DELAY / 1000).toFixed(1)} ${L.t.unit_sec || 's'}`);
+        if (TB_DOCK_FPS > 0) parts.push(`${TB_DOCK_FPS} FPS`);
+      }
+      stTxt.textContent = parts.join(' · ');
+    }
+  }
+
+  syncAllSliders();
 }
 
 function setTbPreviewMax(isMax) {
@@ -2682,11 +3247,40 @@ function setTbPreviewMax(isMax) {
   renderTb();
 }
 
+function setTbDockShape(sh, btn) {
+  if (!TB_ENABLED || !TB_DOCK_STYLE) return;
+  TB_DOCK_SHAPE = (sh === 'rounded' || sh === 'square') ? sh : 'round';
+  if (btn) pickSeg(btn);
+  pushTaskbarConfig();
+}
+
+function setTbDockFps(fps, btn) {
+  if (!TB_ENABLED || !TB_DOCK_STYLE) return;
+  TB_DOCK_FPS = parseInt(fps, 10) || 0;
+  if (btn) pickSeg(btn);
+  pushTaskbarConfig();
+}
+
+function onTbDockDelay(val) {
+  TB_DOCK_DELAY = Math.min(5000, Math.max(100, parseInt(val, 10) || 500));
+  const delayV = document.getElementById('dockDelayV');
+  if (delayV) {
+    const unit = getL().t.unit_sec || 's';
+    delayV.textContent = (TB_DOCK_DELAY / 1000).toFixed(1) + ' ' + unit;
+  }
+  updateSliderFill(document.getElementById('tbDockDelay'));
+  const stTxt = document.getElementById('tbStatusTxt');
+  if (stTxt && TB_ENABLED && TB_DOCK_STYLE && TB_DOCK_AUTOHIDE) {
+    syncTbControls();
+  }
+}
+
 function pushTaskbarConfig() {
   TB_ENABLED = document.getElementById('tbEnable').checked;
   TB_MAX_ENABLED = document.getElementById('tbMaxEnable').checked;
   TB_DOCK_STYLE = document.getElementById('tbDock').checked;
   TB_DOCK_AUTOHIDE = document.getElementById('tbDockHide').checked;
+  TB_DOCK_DELAY = Math.min(5000, Math.max(100, parseInt(document.getElementById('tbDockDelay').value, 10) || 500));
   TB_HIDE_BORDER = document.getElementById('tbLine').checked;
   syncTbControls();
   renderTb();
@@ -2700,7 +3294,10 @@ function pushTaskbarConfig() {
     maximized_opacity: TB_MAX_OP,
     text_color: TB_TEXT_COLOR,
     dock_style: TB_DOCK_STYLE,
+    dock_shape: TB_DOCK_SHAPE,
     dock_autohide: TB_DOCK_AUTOHIDE,
+    dock_autohide_delay_ms: TB_DOCK_DELAY,
+    dock_fps: TB_DOCK_FPS,
     hide_border: TB_HIDE_BORDER,
     auto_hide: false
   });
@@ -2849,27 +3446,36 @@ function applySurfaceStyle(el, effStyle, a, isBlackText, hideLine, isDockPill) {
     if (pillShadow) el.style.boxShadow = pillShadow;
   } else if (effStyle === 'glass') {
     if (TB_GLASS_TEX === 'realistic') {
-      const gRgb = isBlackText ? '248, 252, 255' : '216, 232, 252';
-      el.style.background = `linear-gradient(168deg, rgba(255, 255, 255, 0.14) 0%, rgba(${gRgb}, 0.02) 34%, rgba(240, 248, 255, 0.05) 100%)`;
-      el.style.backdropFilter = 'blur(1.5px) saturate(165%) brightness(1.06)';
-      const glassRim = !hideLine
-        ? 'inset 0 1.5px 0 rgba(255,255,255,0.78), inset 1px 0 0 rgba(195,238,255,0.38), inset -1px 0 0 rgba(255,224,248,0.26), inset 0 -1px 0 rgba(255,255,255,0.28)'
-        : '';
-      el.style.boxShadow = [pillShadow, glassRim].filter(Boolean).join(', ') || 'none';
+      const gRgb = isBlackText ? '252, 254, 255' : '226, 236, 250';
+      const ga = isBlackText ? 0.12 : 0.08;
+      el.style.background = `linear-gradient(175deg, rgba(255, 255, 255, ${(ga + 0.08).toFixed(2)}) 0%, rgba(${gRgb}, ${ga.toFixed(2)}) 46%, rgba(255, 255, 255, ${(ga + 0.05).toFixed(2)}) 100%)`;
+      el.style.backdropFilter = isDockPill
+        ? 'url(#naturalGlassLens) blur(3.6px) saturate(126%) brightness(1.03)'
+        : 'blur(4.2px) saturate(128%) brightness(1.03)';
+      const realRim = isBlackText
+        ? 'inset 0 1.2px 0 rgba(255,255,255,0.88), inset 0 -1px 0 rgba(255,255,255,0.52), inset 1.4px 0 2px rgba(255,212,168,0.28), inset -1.4px 0 2px rgba(176,226,255,0.26), 0 0 0 0.6px rgba(32,28,24,0.20)'
+        : 'inset 0 1.2px 0 rgba(255,255,255,0.72), inset 0 -1px 0 rgba(255,255,255,0.34), inset 1.4px 0 2px rgba(255,198,142,0.26), inset -1.4px 0 2px rgba(154,218,255,0.24), 0 0 0 0.6px rgba(255,255,255,0.18)';
+      if (isDockPill) el.style.border = isBlackText ? '1px solid rgba(255,255,255,0.82)' : '1px solid rgba(255,255,255,0.62)';
+      el.style.boxShadow = [pillShadow, realRim].filter(Boolean).join(', ') || 'none';
     } else if (TB_GLASS_TEX === 'natural') {
-      const gRgb = isBlackText ? '242, 245, 250' : '84, 92, 108';
-      const ga = isBlackText ? 0.24 : 0.20;
-      el.style.background = `linear-gradient(180deg, rgba(${gRgb}, ${(ga + 0.08).toFixed(2)}) 0%, rgba(${gRgb}, ${ga.toFixed(2)}) 100%)`;
-      el.style.backdropFilter = 'blur(26px) saturate(180%)';
-      const glassRim = !hideLine ? 'inset 0 1px 0 rgba(255,255,255,0.38), inset 0 -1px 0 rgba(255,255,255,0.08)' : '';
-      el.style.boxShadow = [pillShadow, glassRim].filter(Boolean).join(', ') || 'none';
+      const gRgb = isBlackText ? '248, 250, 254' : '64, 70, 84';
+      const ga = isBlackText ? 0.24 : 0.22;
+      el.style.background = `linear-gradient(180deg, rgba(${gRgb}, ${(ga + 0.07).toFixed(2)}) 0%, rgba(${gRgb}, ${ga.toFixed(2)}) 100%)`;
+      el.style.backdropFilter = 'blur(16px) saturate(135%)';
+      const natRim = !hideLine
+        ? (isBlackText ? 'inset 0 1px 0 rgba(255,255,255,0.52), inset 0 -1px 0 rgba(255,255,255,0.18)' : 'inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(255,255,255,0.10)')
+        : (isDockPill ? 'inset 0 0.8px 0 rgba(255,255,255,0.20)' : '');
+      el.style.boxShadow = [pillShadow, natRim].filter(Boolean).join(', ') || 'none';
     } else {
-      const gRgb = isBlackText ? '245, 246, 249' : '34, 36, 42';
-      const ga = isBlackText ? 0.46 : 0.44;
-      el.style.background = `rgba(${gRgb}, ${ga.toFixed(2)})`;
-      el.style.backdropFilter = 'blur(46px) saturate(135%)';
-      const glassRim = !hideLine ? 'inset 0 0.5px 0 rgba(255,255,255,0.14)' : '';
-      el.style.boxShadow = [pillShadow, glassRim].filter(Boolean).join(', ') || 'none';
+      // Soft: velvety smooth deep frosted blur (blurrier & softer than Natural, zero grain)
+      const gRgb = isBlackText ? '246, 247, 250' : '42, 45, 52';
+      const ga = isBlackText ? 0.36 : 0.36;
+      el.style.background = `linear-gradient(180deg, rgba(${gRgb}, ${(ga + 0.04).toFixed(2)}) 0%, rgba(${gRgb}, ${ga.toFixed(2)}) 100%)`;
+      el.style.backdropFilter = 'blur(30px) saturate(110%)';
+      const softRim = !hideLine
+        ? (isBlackText ? 'inset 0 1px 0 rgba(255,255,255,0.34)' : 'inset 0 1px 0 rgba(255,255,255,0.16)')
+        : (isDockPill ? 'inset 0 0.5px 0 rgba(255,255,255,0.12)' : '');
+      el.style.boxShadow = [pillShadow, softRim].filter(Boolean).join(', ') || 'none';
     }
   } else {
     el.style.background = `rgba(${baseRgb}, ${Math.max(0.15, a).toFixed(2)})`;
@@ -2901,13 +3507,17 @@ function renderTb() {
   const a = activeOp / 100;
 
   const isDock = TB_ENABLED && TB_DOCK_STYLE;
+  const sc = document.getElementById('tbScene');
+  if (sc) sc.classList.toggle('has-autohide', isDock && TB_DOCK_AUTOHIDE);
   wrap.classList.toggle('dock-mode', isDock);
-  wrap.classList.toggle('dock-slide-hide', isDock && TB_DOCK_AUTOHIDE);
+  wrap.classList.toggle('dock-shape-round', isDock && TB_DOCK_SHAPE === 'round');
+  wrap.classList.toggle('dock-shape-rounded', isDock && TB_DOCK_SHAPE === 'rounded');
+  wrap.classList.toggle('dock-shape-square', isDock && TB_DOCK_SHAPE === 'square');
+  wrap.classList.toggle('dock-slide-hide', isDock && TB_DOCK_AUTOHIDE && TB_PREVIEW_HIDE);
   wrap.classList.toggle('has-widgets', TB_WIDGETS_ACTIVE && TB_ALIGN !== 'left');
 
   const pills = [
     document.getElementById('tbDockWidget'),
-    document.getElementById('tbDockUtil'),
     document.getElementById('tbDockApps'),
     document.getElementById('tbDockTray')
   ];
@@ -2969,13 +3579,14 @@ function previewScale(v) {
   const val = Math.min(150, Math.max(75, Math.round((parseInt(v, 10) || 100) / 5) * 5));
   const lbl = document.getElementById('scaleV');
   if (lbl) lbl.textContent = val + '%';
+  updateSliderFill(document.getElementById('scaleSl'));
   if (!SCALE_DRAG) setScale(val);
 }
 function setScale(v) {
   UI_SCALE = Math.min(150, Math.max(75, Math.round((parseInt(v, 10) || 100) / 5) * 5));
   const sl = document.getElementById('scaleSl');
   const lbl = document.getElementById('scaleV');
-  if (sl) sl.value = UI_SCALE;
+  if (sl) { sl.value = UI_SCALE; updateSliderFill(sl); }
   if (lbl) lbl.textContent = UI_SCALE + '%';
   if (window.ipc) {
     sendSetting('ui_scale', UI_SCALE);
@@ -3003,10 +3614,48 @@ SYS_DARK_MQ.addEventListener('change', () => {
   }
 });
 
+(function buildNaturalGlassLensMap() {
+  const imgEl = document.getElementById('naturalGlassMap');
+  if (!imgEl) return;
+  const W = 256, H = 64;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const im = ctx.createImageData(W, H);
+  const d = im.data;
+  const hw = W * 0.5, hh = H * 0.5, rad = hh;
+  const straightX = hw - rad;
+  for (let y = 0; y < H; y++) {
+    const sy = (y + 0.5) - hh;
+    for (let x = 0; x < W; x++) {
+      const sx = (x + 0.5) - hw;
+      const cx = Math.max(-straightX, Math.min(straightX, sx));
+      const dx = sx - cx, dy = sy;
+      const len = Math.hypot(dx, dy);
+      const dist = len - rad;
+      const nx = len > 1e-3 ? dx / len : 0;
+      const ny = len > 1e-3 ? dy / len : (sy >= 0 ? 1 : -1);
+      const endCap = Math.max(0, Math.min(1, (Math.abs(sx) - straightX) / rad));
+      const depth = Math.max(0, -dist);
+      const bevelW = rad * (0.46 + 0.28 * endCap);
+      const u = Math.max(0, Math.min(1, 1 - depth / bevelW));
+      const dome = Math.pow(u, 2.15) * (0.62 + 0.38 * endCap);
+      const r = Math.max(0, Math.min(255, Math.round(128 - nx * dome * 124)));
+      const g = Math.max(0, Math.min(255, Math.round(128 - ny * dome * 124)));
+      const idx = (y * W + x) * 4;
+      d[idx] = r; d[idx + 1] = g; d[idx + 2] = 128; d[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(im, 0, 0);
+  imgEl.setAttribute('href', cv.toDataURL('image/png'));
+})();
+
 applyThemeDOM();
 applyLangDOM();
 syncSettingsDeps();
 renderTb();
+syncAllSliders();
 sendIpc('get_state');
 </script>
 </body>

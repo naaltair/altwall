@@ -1,6 +1,6 @@
 [package]
 name = "altwall_tap"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2021"
 authors = ["naaltair"]
 description = "Native Windows 11 XAML Diagnostics TAP for altwall taskbar transparency"

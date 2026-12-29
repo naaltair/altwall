@@ -162,7 +162,7 @@ fn main() {
         let x = ((sx - win_w) / 2).max(20);
         let y = ((sy - win_h) / 2).max(20);
 
-        let title = to_wide("Install ALTWALL v1.0");
+        let title = to_wide("Install ALTWALL v2.0");
         let hwnd = CreateWindowExW(
             Default::default(),
             PCWSTR(cls.as_ptr()),
@@ -559,7 +559,7 @@ unsafe extern "system" fn wnd_proc(
             // Title & subtitle
             let old = SelectObject(hdc, HGDIOBJ(f_t.0));
             SetTextColor(hdc, COLORREF(0x00F5F5F7));
-            let mut t1 = to_wide("Install ALTWALL v1.0");
+            let mut t1 = to_wide("Install ALTWALL v2.0");
             t1.pop();
             let mut r1 = RECT {
                 left: s(76),
@@ -687,7 +687,7 @@ unsafe extern "system" fn wnd_proc(
                     match perform_install(&install_dir, &wall_dir, mk_desk, mk_sm) {
                         Ok(exe_path) => {
                             let msg = to_wide(&format!(
-                                "ALTWALL v1.0 berhasil dipasang di:\n{}",
+                                "ALTWALL v2.0 berhasil dipasang di:\n{}",
                                 install_dir
                             ));
                             let cap = to_wide("Install ALTWALL");
@@ -983,7 +983,7 @@ fn register_uninstall_entry(root: &Path, exe: &Path, un: &Path, est_kb: u32) {
             let un_cmd = format!("\"{}\"", un.to_string_lossy());
             let pairs = [
                 ("DisplayName", "ALTWALL"),
-                ("DisplayVersion", "1.0"),
+                ("DisplayVersion", "2.0"),
                 ("Publisher", "naaltair"),
                 ("DisplayIcon", &exe.to_string_lossy()),
                 ("InstallLocation", &root.to_string_lossy()),

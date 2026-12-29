@@ -126,6 +126,8 @@ pub struct ItemPrefs {
     #[serde(default)]
     pub chosen_h: u32,
     #[serde(default)]
+    pub chosen_fps: u32,
+    #[serde(default)]
     pub applied: bool,
     #[serde(default)]
     pub hidden: bool,
@@ -153,8 +155,14 @@ pub struct TaskbarConfig {
     pub glass_texture: String, // "realistic" | "natural" | "soft"
     #[serde(default)]
     pub dock_style: bool,
+    #[serde(default = "default_dock_shape")]
+    pub dock_shape: String, // "round" | "rounded" | "square"
     #[serde(default)]
     pub dock_autohide: bool,
+    #[serde(default = "default_dock_hide_delay")]
+    pub dock_autohide_delay_ms: u16, // 100..5000 ms before hiding Dock (default 500ms)
+    #[serde(default)]
+    pub dock_fps: u16, // 0 = Auto (monitor VSync), or 30 | 60 | 90 | 120 | 144
     #[serde(default = "default_true")]
     pub hide_border: bool,
     #[serde(default)]
@@ -177,7 +185,10 @@ impl Default for TaskbarConfig {
             text_color: default_tb_text_color(),
             glass_texture: default_glass_tex(),
             dock_style: false,
+            dock_shape: default_dock_shape(),
             dock_autohide: false,
+            dock_autohide_delay_ms: default_dock_hide_delay(),
+            dock_fps: 0,
             hide_border: true,
             auto_hide: false,
             orig_auto_hide: None,
@@ -313,6 +324,8 @@ fn default_target() -> String { "desktop".to_string() }
 fn default_tb_style() -> String { "clear".to_string() }
 fn default_tb_max_style() -> String { "blur".to_string() }
 fn default_tb_text_color() -> String { "auto".to_string() }
+fn default_dock_shape() -> String { "round".to_string() }
+fn default_dock_hide_delay() -> u16 { 500 }
 fn default_wall_dir() -> String {
     // Portable fresh install: empty string resolves to `<app_dir>\wallpapers`
     String::new()

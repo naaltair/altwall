@@ -42,13 +42,13 @@ try {
     Compress-Deflate (Join-Path $repo "target\release\uninstall.exe") (Join-Path $payloadDir "uninstall.deflate")
     Compress-Deflate (Join-Path $repo "tap\target\release\altwall_tap.dll") (Join-Path $payloadDir "altwall_tap.deflate")
 
-    Write-Host "[4/4] Building standalone installer (altwall-v1.0-setup.exe)..." -ForegroundColor Cyan
+    Write-Host "[4/4] Building standalone installer (altwall-v2.0-setup.exe)..." -ForegroundColor Cyan
     cargo build --release --bin altwall-setup --features installer
     if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
 
     $outPath = if ([System.IO.Path]::IsPathRooted($OutDir)) { $OutDir } else { Join-Path $repo $OutDir }
     New-Item -ItemType Directory -Force -Path $outPath | Out-Null
-    $finalExe = Join-Path $outPath "altwall-v1.0-setup.exe"
+    $finalExe = Join-Path $outPath "altwall-v2.0-setup.exe"
     Copy-Item -LiteralPath (Join-Path $repo "target\release\altwall-setup.exe") -Destination $finalExe -Force
 
     $sizeKB = [Math]::Round((Get-Item $finalExe).Length / 1KB, 1)

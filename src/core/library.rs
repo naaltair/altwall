@@ -48,6 +48,7 @@ pub struct MediaItem {
     pub cropped_thumb_url: Option<String>,
     pub crop: CropSpec,
     pub chosen_h: u32,
+    pub chosen_fps: u32,
     pub applied: bool,
 }
 
@@ -97,6 +98,21 @@ fn file_mtime_secs(meta: &fs::Metadata) -> u64 {
         .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
         .map(|d| d.as_secs())
         .unwrap_or(0)
+}
+
+/// Instant (<0.1ms) aspect-ratio lookup from `cache/media_meta.json` without scanning directories
+/// or opening Media Foundation decoders (used on silent `--autostart` boot).
+pub fn cached_media_aspect_ratio(paths: &AppPaths, file_path: &Path) -> Option<f32> {
+    let meta_cache_path = paths.cache_dir.join("media_meta.json");
+    let raw = fs::read_to_string(&meta_cache_path).ok()?;
+    let cache: HashMap<String, CachedMediaMeta> = serde_json::from_str(&raw).ok()?;
+    let key = file_path.to_string_lossy().to_lowercase();
+    let entry = cache.get(&key)?;
+    if entry.disp_w > 0 && entry.disp_h > 0 {
+        Some((entry.disp_w as f32) / (entry.disp_h as f32))
+    } else {
+        None
+    }
 }
 
 pub fn scan_library(paths: &AppPaths, settings: &Settings) -> Vec<MediaItem> {
@@ -227,6 +243,7 @@ pub fn scan_library(paths: &AppPaths, settings: &Settings) -> Vec<MediaItem> {
             cropped_thumb_url,
             crop: prefs.crop,
             chosen_h: prefs.chosen_h,
+            chosen_fps: prefs.chosen_fps,
             applied: prefs.applied,
         });
     }

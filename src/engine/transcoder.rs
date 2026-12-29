@@ -8,36 +8,44 @@ use windows::Media::Transcoding::MediaTranscoder;
 use windows::Storage::{CreationCollisionOption, StorageFile, StorageFolder};
 use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED};
 
-/// Resolves the playable video path for the given source and optional lower resolution tier (`chosen_h`).
-/// - Cropping is now performed **instantaneously in hardware on the GPU** via EVR `SetVideoSourceRect`,
+/// Resolves the playable video path for the given source and optional lower resolution tier (`chosen_h`)
+/// and/or lower framerate cap (`chosen_fps`).
+/// - Cropping is performed **instantaneously in hardware on the GPU** via EVR `SetVideoSourceRect`,
 ///   so changing crop/ratio/zoom/manual bounds NEVER re-encodes the video, takes ~0.05s, and uses 0 disk cache!
-/// - Only when the user explicitly selects a lower resolution tier (`chosen_h > 0`) do we downscale once
-///   on a dedicated MTA thread into private `cache/media/` (reused across all future crop edits).
+/// - Only when the user explicitly selects a lower resolution (`chosen_h > 0`) or lower FPS (`chosen_fps > 0`)
+///   do we transcode once on a dedicated MTA thread into private `cache/media/` (reused across all future crop edits).
 pub fn prepare_video_for_playback(
     paths: &AppPaths,
     src_path: &Path,
     _crop: &CropSpec,
     chosen_h: u32,
+    chosen_fps: u32,
     _screen_ar: f32,
 ) -> Result<PathBuf, String> {
-    if chosen_h == 0 {
+    if chosen_h == 0 && chosen_fps == 0 {
         return Ok(src_path.to_path_buf());
     }
 
-    let (_stored_w, _stored_h, disp_w, disp_h, fps) =
+    let (_stored_w, _stored_h, disp_w, disp_h, src_fps) =
         probe_video_meta(src_path).unwrap_or((1920, 1080, 1920, 1080, 60));
 
-    if chosen_h >= disp_h {
+    let want_res = chosen_h > 0 && chosen_h < disp_h;
+    let want_fps = chosen_fps > 0 && chosen_fps < src_fps;
+    if !want_res && !want_fps {
         return Ok(src_path.to_path_buf());
     }
 
+    let target_h = ((if want_res { chosen_h } else { disp_h }) & !1).max(144);
+    let target_fps = (if want_fps { chosen_fps } else { src_fps }).clamp(15, 120);
+
     let cache_key = format!(
-        "scale|{}|{}",
+        "scale|{}|{}p|{}fps",
         src_path.to_string_lossy().to_lowercase(),
-        chosen_h
+        target_h,
+        target_fps
     );
     let hash = stable_id(&cache_key);
-    let out_name = format!("alt_{hash}_{chosen_h}p.mp4");
+    let out_name = format!("alt_{hash}_{target_h}p_{target_fps}fps.mp4");
     let out_path = paths.media_cache_dir.join(&out_name);
     if out_path.exists()
         && std::fs::metadata(&out_path)
@@ -50,7 +58,6 @@ pub fn prepare_video_for_playback(
     paths.ensure_dirs();
 
     let src_ar = (disp_w as f32) / (disp_h as f32).max(1.0);
-    let target_h = (chosen_h & !1).max(144);
     let target_w = (((target_h as f32 * src_ar).round() as u32) & !1).max(144);
 
     // Run WinRT MediaTranscoder on a clean MTA thread (calling .get() on STA deadlocks WinRT!)
@@ -69,7 +76,7 @@ pub fn prepare_video_for_playback(
                 &out_path_clone,
                 target_w,
                 target_h,
-                fps,
+                target_fps,
             );
             if hr.is_ok() {
                 CoUninitialize();
@@ -127,7 +134,7 @@ fn run_mta_downscale(
         let _ = vp.SetWidth(target_w);
         let _ = vp.SetHeight(target_h);
         if let Ok(fr) = vp.FrameRate() {
-            let _ = fr.SetNumerator(fps.clamp(24, 60));
+            let _ = fr.SetNumerator(fps.clamp(15, 120));
             let _ = fr.SetDenominator(1);
         }
         let bitrate: u32 = match target_h {

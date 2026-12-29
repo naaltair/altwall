@@ -2,7 +2,8 @@
 
 use altwall::core::config::{CropSpec, ItemPrefs, Settings, TaskbarConfig};
 use altwall::core::library::{
-    classify_ext, generate_cropped_jpeg, scan_library, stable_id, MediaItem,
+    cached_media_aspect_ratio, classify_ext, generate_cropped_jpeg, scan_library, stable_id,
+    MediaItem,
 };
 use altwall::core::memory::trim_working_set;
 use altwall::core::paths::{format_bytes, AppPaths};
@@ -13,7 +14,8 @@ use altwall::core::startup::{
 use altwall::engine::player::{PlayRequest, PlayerHandle, PowerRules};
 use altwall::engine::transcoder::{prepare_image_for_playback, prepare_video_for_playback};
 use altwall::taskbar::controller::{
-    apply_taskbar, detect_live_taskbar, restore_taskbar, shutdown_taskbar,
+    apply_taskbar, detect_live_taskbar, restore_taskbar, set_active_wallpaper_source,
+    shutdown_taskbar,
 };
 use altwall::ui::tray::create_tray;
 use altwall::ui::window::ActiveUi;
@@ -30,12 +32,18 @@ use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy};
 use tray_icon::menu::MenuEvent;
 use tray_icon::{MouseButton, MouseButtonState, TrayIconEvent};
 use windows::core::PCWSTR;
-use windows::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EXISTS, HANDLE};
-use windows::Win32::System::Threading::{
-    CreateEventW, CreateMutexW, OpenEventW, SetEvent, WaitForSingleObject, EVENT_MODIFY_STATE,
-    INFINITE,
+use windows::Win32::Foundation::{
+    CloseHandle, GetLastError, ERROR_ALREADY_EXISTS, HANDLE, LPARAM, WPARAM,
 };
-use windows::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXSCREEN, SM_CYSCREEN};
+use windows::Win32::System::SystemInformation::GetTickCount64;
+use windows::Win32::System::Threading::{
+    CreateEventW, CreateMutexW, GetCurrentThread, OpenEventW, SetEvent, SetThreadPriority,
+    WaitForSingleObject, EVENT_MODIFY_STATE, INFINITE, THREAD_PRIORITY_BELOW_NORMAL,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    FindWindowW, GetSystemMetrics, IsWindowVisible, SendMessageTimeoutW, SMTO_ABORTIFHUNG,
+    SM_CXSCREEN, SM_CYSCREEN, WM_NULL,
+};
 
 const MUTEX_NAME: &str = "Local\\altwall_SingleInstance_naaltair";
 const SHOW_EVENT_NAME: &str = "Local\\altwall_ShowUI_naaltair";
@@ -47,6 +55,7 @@ enum AppEvent {
     StopWallpaper,
     Quit,
     AutoStoppedByWindows,
+    ApplyBootTaskbar,
     IpcMessage(String),
     LibraryScanned {
         items: Vec<MediaItem>,
@@ -67,6 +76,7 @@ struct UiStatePayload {
     settings: Settings,
     items: Vec<MediaItem>,
     active_id: Option<String>,
+    last_active_id: Option<String>,
     paused: bool,
     live_taskbar: altwall::taskbar::controller::LiveTaskbarState,
     wallpaper_dir: String,
@@ -104,8 +114,9 @@ fn main() {
     let mut settings = Settings::load(&paths);
     let mut paused = false;
 
-    // Backup original static Windows wallpaper safely before doing anything
-    backup_original_wallpaper(&paths);
+    // Detect genuine Windows cold boot (system booted < 2 minutes ago during --autostart)
+    // so we NEVER fight Explorer/DWM/startup apps for CPU, SSD, GPU, and Explorer's UI thread!
+    let is_cold_boot = autostart && unsafe { GetTickCount64() } < 120_000;
 
     // Sync Fast Boot registry entry if enabled
     if let Ok(exe) = std::env::current_exe() {
@@ -153,26 +164,86 @@ fn main() {
         tap_ready: true,
     };
 
-    // Apply saved taskbar transparency style immediately on launch if enabled
-    if settings.taskbar.enabled {
+    // Seed adaptive Auto Text Color with active wallpaper preview before applying taskbar!
+    if settings.active_playing {
+        if let Some(ref active_path) = settings.active_path {
+            let p = PathBuf::from(active_path);
+            if p.exists() {
+                let id = stable_id(active_path);
+                let prefs = settings.items.get(&id);
+                let is_video = classify_ext(&p)
+                    .map(|(k, _)| k == "video")
+                    .unwrap_or(true);
+                let preview = prefs
+                    .and_then(|pr| pr.cropped_thumb.as_ref())
+                    .map(|f| paths.thumb_cache_dir.join(f))
+                    .filter(|cand| cand.exists())
+                    .or_else(|| {
+                        let base = paths.thumb_cache_dir.join(format!("t_{id}.jpg"));
+                        if base.exists() { Some(base) } else { None }
+                    })
+                    .or_else(|| if !is_video { Some(p) } else { None });
+                set_active_wallpaper_source(preview, is_video);
+            }
+        }
+    }
+
+    // Apply saved taskbar immediately on normal/warm launch; on cold Windows boot (--autostart
+    // right after login), stagger until Explorer's XAML shell is responsive so boot NEVER lags!
+    if settings.taskbar.enabled && !is_cold_boot {
         let prev_style = settings.taskbar.style.clone();
         let prev_max = settings.taskbar.maximized_style.clone();
+        let prev_orig = settings.taskbar.orig_system_light;
         apply_taskbar(&mut settings.taskbar);
-        if settings.taskbar.style != prev_style || settings.taskbar.maximized_style != prev_max {
+        if settings.taskbar.style != prev_style
+            || settings.taskbar.maximized_style != prev_max
+            || settings.taskbar.orig_system_light != prev_orig
+        {
             settings.save(&paths);
         }
     }
 
-    // Async startup library scan + auto-resume active wallpaper off the UI thread (0ms UI freeze!)
+    // Async startup orchestrator off the UI thread (0ms UI freeze & zero cold-boot choke!):
+    // - On cold boot: waits until Shell_TrayWnd responds cleanly to WM_NULL + calm 3s grace window,
+    //   gently attaches Taskbar/Dock first, then starts live wallpaper without scanning Collection,
+    //   and defers SPI_SETDESKWALLPAPER restore by 12s so WM_SETTINGCHANGE never stalls logon!
+    // - On silent warm --autostart: skips unneeded library scan until the user opens the UI window.
+    // - On manual launch (!autostart): runs immediately with 0ms artificial delay.
     {
         let paths_bg = paths.clone();
         let settings_bg = settings.clone();
         let player_bg = player.clone();
         let proxy_bg = proxy.clone();
         thread::spawn(move || {
-            let scanned = scan_library(&paths_bg, &settings_bg);
-            let csz = format_bytes(paths_bg.cache_size_bytes());
-            let ltb = detect_live_taskbar();
+            unsafe {
+                let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+            }
+
+            if is_cold_boot {
+                wait_for_explorer_shell_ready(Duration::from_secs(12));
+                // Calm grace window so Explorer XAML hydration, Defender, and other startup apps settle
+                // (meanwhile Windows already displays Instant Frame seamlessly with 0% CPU/GPU!).
+                thread::sleep(Duration::from_millis(3000));
+                if settings_bg.taskbar.enabled {
+                    let _ = proxy_bg.send_event(AppEvent::ApplyBootTaskbar);
+                    thread::sleep(Duration::from_millis(1200));
+                }
+            }
+
+            backup_original_wallpaper(&paths_bg);
+
+            // Only scan full media library upfront when UI is actually opening (!autostart);
+            // during silent --autostart, `get_state` scans lazily the instant the user opens ALTWALL!
+            let scanned_opt = if !autostart {
+                Some((
+                    scan_library(&paths_bg, &settings_bg),
+                    format_bytes(paths_bg.cache_size_bytes()),
+                    detect_live_taskbar(),
+                ))
+            } else {
+                None
+            };
+
             if settings_bg.active_playing {
                 if let Some(ref active_path) = settings_bg.active_path {
                     let p = PathBuf::from(active_path);
@@ -183,10 +254,15 @@ fn main() {
                             .map(|(k, _)| k.to_string())
                             .unwrap_or_else(|| "video".to_string());
                         let screen_ar = current_screen_ar();
-                        let src_ar = scanned
-                            .iter()
-                            .find(|x| x.id == id)
-                            .map(|x| (x.w as f32) / (x.h as f32).max(1.0))
+                        let src_ar = scanned_opt
+                            .as_ref()
+                            .and_then(|(items, _, _)| {
+                                items
+                                    .iter()
+                                    .find(|x| x.id == id)
+                                    .map(|x| (x.w as f32) / (x.h as f32).max(1.0))
+                            })
+                            .or_else(|| cached_media_aspect_ratio(&paths_bg, &p))
                             .unwrap_or(screen_ar);
                         let playable = if kind == "video" {
                             prepare_video_for_playback(
@@ -194,6 +270,7 @@ fn main() {
                                 &p,
                                 &prefs.crop,
                                 prefs.chosen_h,
+                                prefs.chosen_fps,
                                 screen_ar,
                             )
                             .unwrap_or_else(|_| p.clone())
@@ -212,6 +289,10 @@ fn main() {
                                 let base = paths_bg.thumb_cache_dir.join(format!("t_{id}.jpg"));
                                 if base.exists() { Some(base) } else { None }
                             });
+                        let preview_for_tb = backdrop_jpg
+                            .clone()
+                            .or_else(|| if kind == "image" { Some(playable.clone()) } else { None });
+                        set_active_wallpaper_source(preview_for_tb, kind == "video");
                         player_bg.play(PlayRequest {
                             path: playable,
                             kind: kind.clone(),
@@ -225,15 +306,36 @@ fn main() {
                             volume: settings_bg.active_volume,
                             backdrop_jpg,
                         });
-                        let _ = restore_wallpaper_if_ours(&paths_bg);
+
+                        // Defer restoring native static wallpaper behind the live video so
+                        // SPI_SETDESKWALLPAPER (SPIF_SENDCHANGE) NEVER broadcasts during Windows boot!
+                        let paths_restore = paths_bg.clone();
+                        let restore_delay = if is_cold_boot {
+                            Duration::from_secs(12)
+                        } else {
+                            Duration::from_secs(2)
+                        };
+                        thread::spawn(move || {
+                            unsafe {
+                                let _ = SetThreadPriority(
+                                    GetCurrentThread(),
+                                    THREAD_PRIORITY_BELOW_NORMAL,
+                                );
+                            }
+                            thread::sleep(restore_delay);
+                            let _ = restore_wallpaper_if_ours(&paths_restore);
+                        });
                     }
                 }
             }
-            let _ = proxy_bg.send_event(AppEvent::LibraryScanned {
-                items: scanned,
-                cache_size: csz,
-                live_taskbar: ltb,
-            });
+
+            if let Some((scanned, csz, ltb)) = scanned_opt {
+                let _ = proxy_bg.send_event(AppEvent::LibraryScanned {
+                    items: scanned,
+                    cache_size: csz,
+                    live_taskbar: ltb,
+                });
+            }
         });
     }
 
@@ -271,11 +373,11 @@ fn main() {
 
     let mut active_ui: Option<ActiveUi> = None;
 
-    // Open UI immediately unless launched silently at Windows boot (--autostart)
+    // Open UI immediately unless launched silently at Windows boot (--autostart).
+    // Note: Do NOT call trim_working_set() here — evicting working-set pages right as background
+    // threads initialize causes thousands of startup page faults! Player trims gently once settled.
     if !autostart {
         let _ = proxy.send_event(AppEvent::ShowUi);
-    } else {
-        trim_working_set();
     }
 
     event_loop.run(move |event, target, control_flow| {
@@ -289,6 +391,9 @@ fn main() {
                         ui.window.set_visible(true);
                         ui.window.set_focus();
                     } else {
+                        if items.is_empty() {
+                            spawn_library_scan_async(&paths, &settings, &proxy);
+                        }
                         let proxy_ipc = proxy.clone();
                         match ActiveUi::create(
                             target,
@@ -317,6 +422,7 @@ fn main() {
                 AppEvent::StopWallpaper => {
                     apply_gen.fetch_add(1, Ordering::SeqCst);
                     player.stop();
+                    set_active_wallpaper_source(None, false);
                     settings.active_playing = false;
                     paused = false;
                     let paths_bg = paths.clone();
@@ -327,10 +433,25 @@ fn main() {
                     push_state(&active_ui, &paths, &settings, &items, paused, &cached_size_str, &cached_live_tb);
                 }
                 AppEvent::AutoStoppedByWindows => {
+                    set_active_wallpaper_source(None, false);
                     settings.active_playing = false;
                     paused = false;
                     settings.save(&paths);
                     push_state(&active_ui, &paths, &settings, &items, paused, &cached_size_str, &cached_live_tb);
+                }
+                AppEvent::ApplyBootTaskbar => {
+                    if settings.taskbar.enabled {
+                        let prev_style = settings.taskbar.style.clone();
+                        let prev_max = settings.taskbar.maximized_style.clone();
+                        let prev_orig = settings.taskbar.orig_system_light;
+                        apply_taskbar(&mut settings.taskbar);
+                        if settings.taskbar.style != prev_style
+                            || settings.taskbar.maximized_style != prev_max
+                            || settings.taskbar.orig_system_light != prev_orig
+                        {
+                            settings.save(&paths);
+                        }
+                    }
                 }
                 AppEvent::LibraryScanned {
                     items: scanned,
@@ -353,6 +474,9 @@ fn main() {
                     player.shutdown();
                     let _ = restore_wallpaper_if_ours(&paths);
                     shutdown_taskbar(&settings.taskbar);
+                    if settings.taskbar.orig_system_light.take().is_some() {
+                        settings.save(&paths);
+                    }
                     *control_flow = ControlFlow::Exit;
                 }
                 AppEvent::ApplyDone {
@@ -422,6 +546,9 @@ fn main() {
                     player.shutdown();
                     let _ = restore_wallpaper_if_ours(&paths);
                     shutdown_taskbar(&settings.taskbar);
+                    if settings.taskbar.orig_system_light.take().is_some() {
+                        settings.save(&paths);
+                    }
                     *control_flow = ControlFlow::Exit;
                 }
             }
@@ -468,6 +595,7 @@ fn handle_ipc(
                         it,
                         prefs.crop,
                         prefs.chosen_h,
+                        prefs.chosen_fps,
                         speed,
                         volume,
                         settings.instant_frame,
@@ -492,12 +620,14 @@ fn handle_ipc(
                     .and_then(|v| serde_json::from_value(v.clone()).ok())
                     .unwrap_or_default();
                 let chosen_h = p.get("chosen_h").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
+                let chosen_fps = p.get("chosen_fps").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
                 let speed = p.get("speed").and_then(|v| v.as_f64()).unwrap_or(1.0) as f32;
                 let volume = p.get("volume").and_then(|v| v.as_u64()).unwrap_or(0) as u8;
 
                 let entry = settings.items.entry(id.to_string()).or_insert_with(ItemPrefs::default);
                 entry.crop = crop.clone();
                 entry.chosen_h = chosen_h;
+                entry.chosen_fps = chosen_fps;
                 entry.applied = true;
 
                 settings.active_path = Some(it.path.clone());
@@ -513,6 +643,7 @@ fn handle_ipc(
                     it,
                     crop,
                     chosen_h,
+                    chosen_fps,
                     speed,
                     volume,
                     settings.instant_frame,
@@ -540,6 +671,7 @@ fn handle_ipc(
         "stop_wallpaper" => {
             apply_gen.fetch_add(1, Ordering::SeqCst);
             player.stop();
+            set_active_wallpaper_source(None, false);
             settings.active_playing = false;
             *paused = false;
             let paths_bg = paths.clone();
@@ -548,6 +680,55 @@ fn handle_ipc(
             });
             settings.save(paths);
             push_state(active_ui, paths, settings, items, *paused, cached_size_str, cached_live_tb);
+        }
+        "set_wallpaper_enabled" => {
+            let enabled = p.get("enabled").and_then(|v| v.as_bool()).unwrap_or(false);
+            if !enabled {
+                apply_gen.fetch_add(1, Ordering::SeqCst);
+                player.stop();
+                set_active_wallpaper_source(None, false);
+                settings.active_playing = false;
+                *paused = false;
+                let paths_bg = paths.clone();
+                thread::spawn(move || {
+                    let _ = restore_wallpaper_if_ours(&paths_bg);
+                });
+                settings.save(paths);
+                push_state(active_ui, paths, settings, items, *paused, cached_size_str, cached_live_tb);
+            } else {
+                let target_it = settings
+                    .active_path
+                    .as_deref()
+                    .map(stable_id)
+                    .and_then(|id| items.iter().find(|x| x.id == id).cloned())
+                    .or_else(|| items.first().cloned());
+                if let Some(it) = target_it {
+                    let prefs = settings.items.get(&it.id).cloned().unwrap_or_default();
+                    let speed = settings.active_speed;
+                    let volume = settings.active_volume;
+                    let active_path = it.path.clone();
+                    let gen = apply_gen.fetch_add(1, Ordering::SeqCst) + 1;
+                    launch_apply_async(
+                        paths.clone(),
+                        it,
+                        prefs.crop,
+                        prefs.chosen_h,
+                        prefs.chosen_fps,
+                        speed,
+                        volume,
+                        settings.instant_frame,
+                        gen,
+                        apply_gen.clone(),
+                        player.clone(),
+                        proxy.clone(),
+                    );
+                    settings.active_path = Some(active_path);
+                    settings.active_playing = true;
+                    *paused = false;
+                    settings.save(paths);
+                }
+                push_state(active_ui, paths, settings, items, *paused, cached_size_str, cached_live_tb);
+            }
         }
         "set_speed" => {
             if let Some(s) = p.get("speed").and_then(|v| v.as_f64()) {
@@ -629,6 +810,7 @@ fn handle_ipc(
                         .unwrap_or(false)
                     {
                         player.stop();
+                        set_active_wallpaper_source(None, false);
                         settings.active_path = None;
                         settings.active_playing = false;
                         *paused = false;
@@ -714,8 +896,17 @@ fn handle_ipc(
                 incoming.orig_auto_hide = settings.taskbar.orig_auto_hide;
                 incoming.orig_system_light = settings.taskbar.orig_system_light;
                 apply_taskbar(&mut incoming);
+                let refresh_auto = incoming.enabled && incoming.text_color == "auto";
                 settings.taskbar = incoming;
                 settings.save(paths);
+                if refresh_auto {
+                    let pr = proxy.clone();
+                    thread::spawn(move || {
+                        thread::sleep(Duration::from_millis(450));
+                        let ltb = detect_live_taskbar();
+                        let _ = pr.send_event(AppEvent::LiveTaskbarReady(ltb));
+                    });
+                }
             }
         }
         "reset_taskbar" => {
@@ -809,6 +1000,7 @@ fn launch_apply_async(
     item: MediaItem,
     crop: CropSpec,
     chosen_h: u32,
+    chosen_fps: u32,
     speed: f32,
     volume: u8,
     instant_frame: bool,
@@ -862,7 +1054,7 @@ fn launch_apply_async(
         }
 
         let playable = if item.kind == "video" {
-            prepare_video_for_playback(&paths, &src_path, &crop, chosen_h, screen_ar)
+            prepare_video_for_playback(&paths, &src_path, &crop, chosen_h, chosen_fps, screen_ar)
         } else if item.kind == "image" {
             prepare_image_for_playback(&paths, &src_path, &crop, screen_ar)
         } else {
@@ -882,6 +1074,10 @@ fn launch_apply_async(
                 } else {
                     None
                 };
+                let preview_for_tb = backdrop_jpg
+                    .clone()
+                    .or_else(|| if item.kind == "image" { Some(final_path.clone()) } else { None });
+                set_active_wallpaper_source(preview_for_tb, item.kind == "video");
                 player.play(PlayRequest {
                     path: final_path,
                     kind: item.kind.clone(),
@@ -970,8 +1166,13 @@ fn push_state(
     let Some(ref ui) = active_ui else {
         return;
     };
+    let last_active_id = settings
+        .active_path
+        .as_deref()
+        .map(stable_id)
+        .filter(|id| items.iter().any(|x| x.id == *id));
     let active_id = if settings.active_playing {
-        settings.active_path.as_deref().map(stable_id)
+        last_active_id.clone()
     } else {
         None
     };
@@ -980,6 +1181,7 @@ fn push_state(
         settings: settings.clone(),
         items: items.to_vec(),
         active_id,
+        last_active_id,
         paused,
         live_taskbar: live_taskbar.clone(),
         wallpaper_dir: settings
@@ -1021,6 +1223,40 @@ fn current_screen_dims() -> (i32, i32) {
 fn current_screen_ar() -> f32 {
     let (w, h) = current_screen_dims();
     (w as f32) / (h as f32)
+}
+
+/// Waits gently until Windows Explorer's `Shell_TrayWnd` exists, is visible, and responds to
+/// `WM_NULL` within 150ms — ensuring we never inject XAML TAP or run UIA into a cold-booting shell.
+fn wait_for_explorer_shell_ready(max_wait: Duration) {
+    let start = std::time::Instant::now();
+    let cls = to_wide("Shell_TrayWnd");
+    while start.elapsed() < max_wait {
+        let ready = unsafe {
+            if let Ok(hwnd) = FindWindowW(PCWSTR(cls.as_ptr()), PCWSTR::null()) {
+                if !hwnd.0.is_null() && IsWindowVisible(hwnd).as_bool() {
+                    let mut res = 0usize;
+                    SendMessageTimeoutW(
+                        hwnd,
+                        WM_NULL,
+                        WPARAM(0),
+                        LPARAM(0),
+                        SMTO_ABORTIFHUNG,
+                        150,
+                        Some(&mut res),
+                    )
+                    .0 != 0
+                } else {
+                    false
+                }
+            } else {
+                false
+            }
+        };
+        if ready {
+            return;
+        }
+        thread::sleep(Duration::from_millis(300));
+    }
 }
 
 fn acquire_single_instance() -> Option<HANDLE> {
